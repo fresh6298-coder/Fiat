@@ -2,80 +2,345 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 11강 시장</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 11강 · 시장</h1>
-    <div class="sub">수요·공급 곡선 · 균형은 상태가 아니라 과정 · 생산재 가격의 원천 · 소비자 주권</div>
+    <div class="sub">자발적 협력 질서 · 수요와 공급 · 균형은 과정이다 · 가격의 두 기능 · 파생 수요 · 소비자 주권 · 경제계산</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 11강(<a href="https://www.youtube.com/watch?v=X_ednX6xAgw" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">11.0</span>지금까지의 조각을 조립하기</h2>
+      <p class="lead">Assembling the pieces</p>
+      <p>11강은 앞의 열 강의를 하나의 그림으로 합칩니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-1. 시장이라는 그림을 이루는 조각들</caption>
+          <thead>
+            <tr><th style="width:14%">출처</th><th style="width:30%">조각</th><th>시장에서 하는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2강</td><td>가치는 주관적·서수적이며 한계에서 결정된다</td><td>수요곡선의 근거</td></tr>
+            <tr><td>3강</td><td>모든 행동에 기회비용이 있다</td><td>공급곡선의 근거</td></tr>
+            <tr><td>4강</td><td>임금의 상한은 한계수입생산이다</td><td>생산요소 가격의 원리</td></tr>
+            <tr><td>9강</td><td>지식은 분산되어 있다</td><td>왜 중앙에서 계획할 수 없는가</td></tr>
+            <tr><td>10강</td><td>화폐가 있어야 계산할 수 있다</td><td>가격이라는 공통 언어</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>그리고 하나의 결론에 도달합니다 — <b>가격은 임의로 정해지는 숫자가 아니라, 수백만 명의 주관적 평가가 압축되어 생산 과정 전체로 전달되는 신호</b>라는 것입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.1</span>시장경제란 무엇인가</h2>
+      <p class="lead">Markets as large-scale voluntary cooperation</p>
+      <p>시장경제는 <b>강제하는 중앙 권위 없이 이루어지는 대규모 자발적 협력</b>입니다. 9강에서 본 두 가지 상호작용 중 <b>합의</b>만으로 조직된 사회 질서입니다.</p>
+      <p>여기서 이 강좌의 가장 인상적인 통찰 하나가 나옵니다.</p>
+      <p class="quote">시장에서는 <b>자신의 필요를 채우려면 먼저 남의 필요를 채워야 한다.</b></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-2. 두 가지 사회 질서에서 이기심이 향하는 방향</caption>
+          <thead>
+            <tr><th style="width:22%">질서</th><th style="width:32%">부를 얻는 방법</th><th>이기심이 이끄는 행동</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>시장 (합의)</b></td>
+              <td>남이 원하는 것을 만들어 제공</td>
+              <td><b>타인의 필요에 주의를 기울이고 협조적으로 행동</b></td>
+            </tr>
+            <tr>
+              <td><b>강압</b></td>
+              <td>남이 만든 것을 빼앗음</td>
+              <td>타인을 지배하고 감시하는 데 자원을 씀</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">문명의 정의</span>
+        같은 이기심이 어느 질서에 놓이느냐에 따라 정반대 행동을 낳습니다. 시장은 사람을 착하게 만드는 것이 아니라, <b>이기적인 사람조차 남을 이롭게 할 수밖에 없는 구조</b>를 만듭니다. 이 구조가 곧 문명이며, 18강에서 다시 다룹니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.2</span>수요곡선 — 가치 척도에서 곡선까지</h2>
+      <p class="lead">From value scale to demand curve</p>
+      <p>2강에서 인간은 필요에 <b>순위</b>를 매기며, 재화의 한계 단위에만 가치를 매긴다고 배웠습니다. 이것을 가격축에 늘어놓으면 수요곡선이 됩니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-3. 한 사람의 가치 척도 → 수요표 (커피 예시)</caption>
+          <thead>
+            <tr><th style="width:20%">단위</th><th style="width:34%">충족하는 필요</th><th style="width:22%">최대 지불의사</th><th>가격이 3,000원이면</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1잔째</td><td>아침에 깨어나기</td><td>6,000원</td><td>산다</td></tr>
+            <tr><td>2잔째</td><td>오후의 집중</td><td>4,000원</td><td>산다</td></tr>
+            <tr><td>3잔째</td><td>기분 전환</td><td>2,500원</td><td>안 산다</td></tr>
+            <tr><td>4잔째</td><td>딱히 없음</td><td>500원</td><td>안 산다</td></tr>
+            <tr><td colspan="4"><b>가격 3,000원에서 이 사람의 수요량은 2잔.</b> 가격이 2,000원으로 내리면 3잔이 된다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>가격이 내릴수록 수요량이 느는 이유는 심리가 아니라 <b>한계효용 체감의 논리적 귀결</b>입니다. 이것이 <b>수요의 법칙</b>이고, 곡선이 우하향하는 이유입니다. 개인의 수요를 모두 더하면 <b>시장 수요곡선</b>이 됩니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">곡선을 읽을 때의 주의</span>
+        수요곡선은 <b>기수적 효용을 그린 것이 아닙니다.</b> 2강에서 가치는 잴 수 없다고 배웠는데 곡선을 그리는 것이 모순처럼 보일 수 있습니다. 그렇지 않습니다. 곡선 위의 점들은 만족의 <b>크기</b>가 아니라 <b>실제 선택</b>(현시선호)을 기록한 것입니다. "이 가격에서는 산다/안 산다"는 서수적 판단만으로 곡선이 그려집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.3</span>공급곡선과 균형</h2>
+      <p class="lead">Supply, and the meeting point</p>
+      <p>공급곡선이 우상향하는 이유도 기회비용(3강)에서 나옵니다. 생산을 한 단위 늘리려면 점점 더 <b>가치 있는 다른 용도</b>에서 자원을 빼와야 하므로, 더 높은 가격이 보장되어야만 그렇게 할 유인이 생깁니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-4. 가격이 균형에서 벗어날 때</caption>
+          <thead>
+            <tr><th style="width:24%">상황</th><th style="width:26%">결과</th><th>시장이 보내는 신호</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>가격이 균형보다 <b>높음</b></td><td><b>잉여</b> — 팔리지 않는 재고</td><td>"너무 비싸다. 내려라 / 덜 만들어라"</td></tr>
+            <tr><td>가격이 균형보다 <b>낮음</b></td><td><b>부족</b> — 품절, 줄서기</td><td>"싸다. 올려라 / 더 만들어라"</td></tr>
+            <tr><td>균형</td><td>수요량 = 공급량</td><td>현재 배분이 맞다</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>중요한 것은 잉여와 부족이 <b>실패가 아니라 정보</b>라는 점입니다. 재고와 품절은 생산자에게 "무엇을 잘못 짐작했는지"를 알려주는 신호입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">가격을 강제로 고정하면</span>
+        정부가 가격 하한을 강제하면 <b>영구적 잉여</b>가, 상한을 강제하면 <b>영구적 부족</b>이 생깁니다. 그런데 진짜 손실은 잉여나 부족 자체가 아닙니다. 가격이 고정되면 <b>그 신호가 전달되지 않아</b> 아무도 무엇을 조정해야 할지 알 수 없게 된다는 점입니다. 최저임금(4강)과 임대료 상한이 대표적 사례입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.4</span>균형은 상태가 아니라 과정이다</h2>
+      <p class="lead">Equilibrium as an ongoing process, not a destination</p>
+      <p>교과서의 그림은 오해를 부릅니다. 두 곡선이 교차하는 <b>한 점</b>이 그려져 있으면, 시장이 그곳에 도달해 멈추는 것처럼 보입니다. 강의는 이를 강하게 부정합니다.</p>
+
+      <h3>왜 균형점에 머물 수 없는가</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-5. 균형점이 끊임없이 움직이는 이유</caption>
+          <thead>
+            <tr><th style="width:26%">움직이는 것</th><th style="width:30%">원인</th><th>결과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>수요곡선</b></td><td>선호 변화, 소득 변화, 대체재·보완재 가격 변화, 인구·계절</td><td>어제의 균형가가 오늘은 틀림</td></tr>
+            <tr><td><b>공급곡선</b></td><td>생산비 변화, 신기술, 원자재·에너지 가격, 규제</td><td>같은 가격에 다른 수량</td></tr>
+            <tr><td><b>생산자의 지식</b></td><td>애초에 아무도 균형가를 <b>모른다</b></td><td>시행착오로만 접근 가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>실제로 벌어지는 일은 이렇습니다.</p>
+      <ol class="steps">
+        <li>생산자가 가격을 <b>추측</b>한다 (균형가를 아는 사람은 없다)</li>
+        <li>너무 높으면 재고가 쌓이고, 너무 낮으면 품절이 난다</li>
+        <li>그 신호를 보고 가격과 생산량을 조정한다</li>
+        <li>그 사이 수요와 공급 조건이 또 바뀐다 → 다시 ①</li>
+      </ol>
+
+      <div class="callout">
+        <span class="lbl">"균형화 과정(equilibrating process)"</span>
+        시장은 균형에 <b>도달</b>하는 것이 아니라 언제나 균형을 <b>향해 움직이는 중</b>입니다. 그리고 이것이 결함이 아니라 <b>기능</b>입니다. 만약 세상이 멈춰 있다면 균형점에 도달하겠지만, 그런 세상에는 기업가도 필요 없고 발견할 것도 없습니다. 시장의 가치는 정답을 알고 있다는 데 있는 것이 아니라, <b>아무도 정답을 모르는 상태에서 계속 틀린 것을 걸러낸다</b>는 데 있습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.5</span>가격의 두 가지 기능</h2>
+      <p class="lead">Prices as information and incentive</p>
+      <p>가격이 하는 일은 두 가지이며, 어느 하나도 다른 것으로 대체할 수 없습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-6. 가격의 두 기능</caption>
+          <thead>
+            <tr><th style="width:18%">기능</th><th style="width:34%">내용</th><th>없으면 벌어지는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>정보</b></td>
+              <td>세계 어딘가의 희소성 변화를 <b>하나의 숫자</b>로 압축해 전달합니다. 왜 올랐는지 몰라도 됩니다 — 숫자만 보면 됩니다.</td>
+              <td>무엇이 부족하고 남는지 아무도 알 수 없음</td>
+            </tr>
+            <tr>
+              <td><b>유인</b></td>
+              <td>그 정보에 따라 <b>행동할 이유</b>를 함께 줍니다. 아끼면 돈이 남고, 더 만들면 돈을 법니다.</td>
+              <td>정보를 알아도 아무도 움직이지 않음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">주석 광산 사례</span>
+        어딘가에서 주석 광산이 무너졌다고 합시다. 세계의 주석 사용자 수백만 명은 그 사고를 알 필요가 없습니다. <b>주석 값이 올랐다</b>는 사실만으로 각자 주석을 아끼고 대체재를 찾기 시작합니다. 그리고 그 절약은 <b>주석을 가장 절실하게 쓰는 용도부터</b> 보전하는 방향으로 일어납니다. 어떤 위원회도 이 조정을 이만큼 빠르고 정확하게 해낼 수 없습니다 — 필요한 정보가 <b>수백만 명에게 흩어져 있기</b> 때문입니다(9강).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.6</span>생산재의 가격은 어디서 오는가</h2>
+      <p class="lead">Derived demand: producer goods are priced backwards from consumers</p>
+      <p>소비재의 가격은 소비자의 직접적 평가에서 나옵니다. 그런데 <b>노동·기계·원자재·토지</b> 같은 생산재는 그 자체로 소비되지 않습니다. 그럼 그 가격은 어디서 올까요?</p>
+      <p class="quote">생산재의 가격은 <b>그것이 최종적으로 만들어낼 소비재를 소비자가 얼마나 높게 평가하는가</b>에서 거꾸로 파생된다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-7. 가치는 소비자에서 거꾸로 흐른다</caption>
+          <thead>
+            <tr><th style="width:12%">방향</th><th style="width:38%">통념 (비용에서 가격으로)</th><th>실제 (가격에서 비용으로)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>순서</td>
+              <td>원자재비 + 인건비 + 이윤 = 판매가</td>
+              <td>소비자 평가 → 판매가 → 그 안에서 지불 가능한 <b>인건비·원자재비의 상한</b></td>
+            </tr>
+            <tr>
+              <td>함의</td>
+              <td>비용이 오르면 가격을 올리면 된다</td>
+              <td>소비자가 지불하지 않으면 <b>올릴 수 없고</b>, 감당 못 하면 사업이 사라진다</td>
+            </tr>
+            <tr>
+              <td>4강과의 연결</td>
+              <td>—</td>
+              <td>임금의 상한이 MRP인 이유가 바로 이것</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">2강이 여기서 완결된다</span>
+        2강에서 <b>노동가치설</b>을 반박하며 "노동이 가치를 만드는 것이 아니라, 원하는 산출물이 있을 때 그것을 만드는 노동에 가치가 <b>역으로</b> 부여된다"고 했습니다. 11강의 파생 수요가 그 명제를 가격 이론으로 정식화한 것입니다. 인과는 <b>비용 → 가격</b>이 아니라 <b>가격 → 비용</b> 방향으로 흐릅니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.7</span>소비자 주권</h2>
+      <p class="lead">Consumer sovereignty: who actually gives the orders</p>
+      <p>흔한 그림은 자본가가 사회를 좌우한다는 것입니다. 강의는 정반대로 봅니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-8. 자본가는 무엇에 복종하는가</caption>
+          <thead>
+            <tr><th style="width:26%">자본가의 선택</th><th style="width:28%">소비자의 반응</th><th>자본의 운명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>소비자가 원하는 것을 만듦</td><td>구매</td><td><b>이윤</b> — 자본이 늘고 그에게 더 많은 자원을 맡기게 됨</td></tr>
+            <tr><td>소비자가 원하지 않는 것을 만듦</td><td>외면</td><td><b>손실</b> — 자본이 줄고 결국 통제권을 잃음</td></tr>
+            <tr><td>아무것도 하지 않고 보유만 함</td><td>—</td><td>감가상각과 진부화로 <b>조용히 소각됨</b>(6강)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>즉 자본가는 자원의 <b>소유자</b>이지만 <b>관리자</b>일 뿐이며, 그 관리 권한은 소비자가 매일 갱신해줍니다. 소비자가 갱신을 멈추면 권한이 사라집니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">이 명제의 조건</span>
+        소비자 주권은 <b>진입이 자유롭고 손실이 실제로 발생하는</b> 조건에서만 성립합니다. 규제로 경쟁이 차단되거나, 손실이 나도 구제받는다면 그 자본가는 소비자의 판정을 우회하게 됩니다. 그래서 이 논지는 시장 자체에 대한 옹호이기 이전에 <b>손실이 제대로 작동해야 한다</b>는 요구이기도 합니다. 이 지점이 15강에서 다시 중요해집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.8</span>경제계산 — 왜 중앙계획은 실패하는가</h2>
+      <p class="lead">The economic calculation problem</p>
+      <p>지금까지의 논의를 합치면 20세기 경제학에서 가장 중요한 논증 하나가 도출됩니다. 미제스의 <b>경제계산 논쟁</b>입니다.</p>
+
+      <ol class="steps">
+        <li>자원을 배분하려면 <b>어떤 용도가 더 가치 있는지</b> 비교할 수 있어야 한다</li>
+        <li>가치는 주관적·서수적이라 직접 잴 수 없다(2강)</li>
+        <li>비교가 가능한 것은 오직 <b>화폐 가격</b>이라는 공통 단위 덕분이다(10강)</li>
+        <li>가격은 <b>사적 소유자들이 실제로 자기 것을 걸고 거래</b>할 때만 생겨난다(5강)</li>
+        <li>생산수단이 모두 국가 소유라면 생산재 시장이 없고, <b>따라서 생산재 가격이 없다</b></li>
+        <li>가격이 없으면 <b>계산할 수 없고</b>, 계산할 수 없으면 어느 배분이 나은지 알 방법이 없다</li>
+      </ol>
+
+      <div class="callout">
+        <span class="lbl">이 논증의 성격</span>
+        이것은 계획자의 <b>의도</b>나 <b>능력</b>에 대한 비판이 아닙니다. 계획자가 완벽히 선하고 무한한 계산력을 가졌다 해도 문제는 남습니다 — <b>입력할 데이터 자체가 존재하지 않기 때문</b>입니다. 가격은 어딘가에 숨겨진 정보가 아니라, <b>거래라는 행위가 일어날 때 비로소 생겨나는 것</b>입니다. 그래서 이것은 정보 부족의 문제가 아니라 <b>정보 부재</b>의 문제입니다.
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-9. 두 가지 반론과 그에 대한 답</caption>
+          <thead>
+            <tr><th style="width:34%">반론</th><th>답</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"컴퓨터가 충분히 강력하면 계산할 수 있다"</td>
+              <td>계산력의 문제가 아니라 <b>입력값의 문제</b>입니다. 가격이 없으면 계산기에 넣을 숫자가 없습니다.</td>
+            </tr>
+            <tr>
+              <td>"사람들에게 무엇을 원하는지 물어보면 된다"</td>
+              <td>2강의 <b>현시선호</b>가 답합니다 — 가치평가는 말이 아니라 <b>자기 것을 실제로 거는 선택</b>으로만 드러납니다. 설문의 답은 아무것도 걸지 않은 진술입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>7강의 <b>기업가적 시행착오</b>가 여기서 완결됩니다. 어떤 배분이 옳은지는 미리 알 수 없고, 오직 <b>이윤과 손실</b>이라는 사후 판정으로만 드러납니다. 시장은 정답을 아는 기계가 아니라 <b>틀린 답을 걸러내는 절차</b>입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">11.9</span>정리 — 11강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 11</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-10. 11강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>시장은 이기심의 방향을 바꾼다</td><td>남을 이롭게 해야 내가 얻는다</td><td>12강 자본주의 · 18강 문명</td></tr>
+            <tr><td>수요곡선은 한계효용의 귀결이다</td><td>기수적 효용 없이도 그려진다</td><td>가격 이론의 기초</td></tr>
+            <tr><td>잉여와 부족은 실패가 아니라 정보다</td><td>가격 통제의 진짜 비용은 신호의 차단</td><td>15강 · 16강</td></tr>
+            <tr><td>균형은 과정이다</td><td>도달점이 아니라 향해 가는 운동</td><td>기업가 정신의 자리</td></tr>
+            <tr><td>가격은 정보이자 유인이다</td><td>둘 중 하나만으로는 작동하지 않음</td><td>계산 논쟁의 전제</td></tr>
+            <tr><td>가치는 소비자에서 거꾸로 흐른다</td><td>가격 → 비용, 비용 → 가격이 아님</td><td>4강 MRP의 완성</td></tr>
+            <tr><td>소비자 주권</td><td>자본가는 소유자이자 관리자일 뿐</td><td>12강 자본주의</td></tr>
+            <tr><td>계산 없이는 배분할 수 없다</td><td>가격은 거래에서만 생겨난다</td><td><b>12강 · 15강의 핵심 논거</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        12강 <b>자본주의</b>는 11강까지 쌓아온 것들에 <b>이름을 붙이는</b> 강의입니다. 자본주의는 어떤 이념이나 정책 묶음이 아니라, <b>사유재산 · 자발적 교환 · 이윤과 손실</b>이라는 세 요소가 함께 작동하는 상태를 가리키는 이름입니다. 그리고 이 강좌의 후반부 — 시간선호, 신용, 통화팽창, 폭력 — 는 모두 <b>그 세 요소 중 하나가 훼손될 때 무슨 일이 벌어지는가</b>에 대한 이야기입니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>시장경제란 무엇인가</h2>
@@ -117,14 +382,39 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">수요의 법칙 (Law of Demand)</div><div class="d">가격이 오르면 수요량이 줄어드는 관계. 수요곡선은 우하향.</div></div>
-        <div class="term"><div class="t">공급의 법칙 (Law of Supply)</div><div class="d">가격이 오르면 공급량이 늘어나는 관계. 공급곡선은 우상향.</div></div>
-        <div class="term"><div class="t">균형 (Equilibrium)</div><div class="d">수요곡선과 공급곡선이 만나 수요량=공급량이 되는 지점. 고정된 상태가 아니라 지속적 조정 과정.</div></div>
-        <div class="term"><div class="t">잉여 / 부족 (Surplus / Shortage)</div><div class="d">가격이 균형보다 높으면 잉여, 낮으면 부족이 발생.</div></div>
-        <div class="term"><div class="t">파생 수요 (Derived Demand)</div><div class="d">생산재(노동·자본)의 가치가 그것으로 만든 소비재에 대한 소비자 평가에서 파생되는 것.</div></div>
-        <div class="term"><div class="t">소비자 주권 (Consumer Sovereignty)</div><div class="d">궁극적으로 소비자의 주관적 평가가 생산 전반의 가격과 자원 배분을 결정한다는 개념.</div></div>
+        <div class="term"><div class="t">시장경제 (Market Economy)</div><div class="d">강제하는 중앙 권위 없이 이루어지는 대규모 자발적 협력 질서. 9강의 "합의"만으로 조직된 사회.</div></div>
+        <div class="term"><div class="t">수요의 법칙 (Law of Demand)</div><div class="d">가격이 오르면 수요량이 줄어드는 관계. 심리가 아니라 한계효용 체감의 논리적 귀결이다.</div></div>
+        <div class="term"><div class="t">공급의 법칙 (Law of Supply)</div><div class="d">가격이 오르면 공급량이 늘어나는 관계. 생산을 늘리려면 점점 더 가치 있는 다른 용도에서 자원을 빼와야 하기 때문.</div></div>
+        <div class="term"><div class="t">균형 (Equilibrium)</div><div class="d">수요량과 공급량이 일치하는 지점. 도달해 머무는 상태가 아니라 계속 향해 움직이는 과정이다.</div></div>
+        <div class="term"><div class="t">균형화 과정 (Equilibrating Process)</div><div class="d">아무도 균형가를 모르는 상태에서 시행착오로 틀린 답을 걸러내는 지속적 운동. 시장의 본질.</div></div>
+        <div class="term"><div class="t">잉여와 부족 (Surplus / Shortage)</div><div class="d">가격이 균형보다 높으면 재고가, 낮으면 품절이 생긴다. 실패가 아니라 생산자에게 전달되는 <b>정보</b>다.</div></div>
+        <div class="term"><div class="t">가격의 정보 기능</div><div class="d">세계 어딘가의 희소성 변화를 하나의 숫자로 압축해 전달하는 기능. 이유를 몰라도 숫자만 보면 된다.</div></div>
+        <div class="term"><div class="t">가격의 유인 기능</div><div class="d">정보에 따라 행동할 이유를 함께 주는 기능. 정보만 있고 유인이 없으면 아무도 움직이지 않는다.</div></div>
+        <div class="term"><div class="t">파생 수요 (Derived Demand)</div><div class="d">생산재의 가격이 그것으로 만들 소비재에 대한 소비자 평가에서 거꾸로 파생되는 것. 인과는 가격 → 비용 방향이다.</div></div>
+        <div class="term"><div class="t">소비자 주권 (Consumer Sovereignty)</div><div class="d">자본가는 자원의 소유자이자 관리자일 뿐이며, 그 관리 권한을 소비자가 매일 갱신해준다는 관점.</div></div>
+        <div class="term"><div class="t">경제계산 (Economic Calculation)</div><div class="d">화폐 가격이라는 공통 단위로 서로 다른 용도의 가치를 비교하는 것. 자원 배분 판단의 유일한 수단.</div></div>
+        <div class="term"><div class="t">계산 논쟁 (Calculation Debate)</div><div class="d">생산수단이 모두 국가 소유이면 생산재 가격이 없고, 가격이 없으면 계산이 불가능하다는 미제스의 논증.</div></div>
+        <div class="term"><div class="t">정보 부재 vs 정보 부족</div><div class="d">계산 논쟁의 핵심. 가격은 어딘가 숨어 있는 정보가 아니라 <b>거래가 일어날 때 비로소 생겨나는 것</b>이므로, 모으려 해도 모을 대상이 없다.</div></div>
+        <div class="term"><div class="t">현시선호 (Demonstrated Preference)</div><div class="d">가치평가는 말이 아니라 자기 것을 실제로 거는 선택으로만 드러난다는 원리. 설문이 가격을 대신할 수 없는 이유.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 11-11. 11강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>루트비히 폰 미제스</b><br>(Ludwig von Mises)</td><td>오스트리아학파 2세대</td><td><b>경제계산 논쟁</b>의 제기자. 중앙계획이 도덕 문제 이전에 계산 문제에 부딪힌다는 논증.</td></tr>
+            <tr><td><b>프리드리히 하이에크</b><br>(F. A. Hayek)</td><td>오스트리아학파 3세대</td><td>지식의 분산과 가격의 정보 전달 기능을 정식화. 9강 <i>나는 연필</i>의 이론적 배경.</td></tr>
+            <tr><td><b>카를 멩거</b><br>(Carl Menger)</td><td>오스트리아학파 창시자</td><td>한계효용과 고차 재화 개념이 수요곡선·파생 수요의 뿌리.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -133,12 +423,96 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 시장경제에서 "자기이익이 협력을 이끈다"는 말의 의미는?</summary><div class="a"><b>정답:</b> 시장에서는 자신의 필요를 채우려면 먼저 남의 필요를 채워야 하기 때문에, 이기심이 오히려 사람들을 평화롭고 협조적으로 행동하게 만든다는 것.</div></details>
-      <details class="q"><summary>Q2. 수요곡선과 공급곡선이 각각 우하향·우상향하는 이유는?</summary><div class="a"><b>정답:</b> 수요는 가격이 오를수록 줄어들고(한계효용 체감), 공급은 가격이 오를수록 생산 유인이 커져 늘어나기 때문.</div></details>
-      <details class="q"><summary>Q3. 가격이 균형보다 높게 고정되면 어떤 일이 일어나는가?</summary><div class="a"><b>정답:</b> 공급량이 수요량을 초과해 잉여(팔리지 않는 재고)가 발생한다.</div></details>
-      <details class="q"><summary>Q4. 강의가 균형을 "상태가 아니라 과정"이라고 말하는 이유는?</summary><div class="a"><b>정답:</b> 생산자가 가격을 시행착오로 계속 조정하고, 수요·공급 곡선 자체도 선호·소득·비용 변화로 끊임없이 이동하기 때문에, 시장은 고정된 균형에 도달해 멈추는 게 아니라 지속적인 조정 과정에 있다는 것.</div></details>
-      <details class="q"><summary>Q5. 노동자의 임금이 생산재(파생) 시장에서 결정되는 방식은?</summary><div class="a"><b>정답:</b> 노동자 자신의 효용이 아니라, 그 노동이 만들어내는 최종 소비재를 소비자가 얼마나 가치 있게 여기는지에서 파생되어 결정된다.</div></details>
-      <details class="q"><summary>Q6. "소비자 주권"이 뜻하는 바는?</summary><div class="a"><b>정답:</b> 자본가가 사회를 지배하는 것이 아니라, 소비자의 주관적 평가가 궁극적으로 생산 전반의 가격과 자원 배분을 결정한다는 것.</div></details>
+
+      <details class="q">
+        <summary>Q1. 시장에서 이기심이 협력을 낳는 구조를 설명하라.</summary>
+        <div class="a"><b>정답:</b> 시장에서는 <b>자신의 필요를 채우려면 먼저 남의 필요를 채워야 한다.</b> 부를 얻는 유일한 방법이 남이 원하는 것을 제공하는 것이므로, 이기심이 타인의 필요에 주의를 기울이는 행동으로 이어진다. 반면 강압 질서에서는 같은 이기심이 남을 지배하고 감시하는 데 쓰인다. 시장은 사람을 착하게 만드는 것이 아니라 <b>이기적인 사람조차 남을 이롭게 할 수밖에 없는 구조</b>를 만든다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 수요곡선이 우하향하는 이유는 심리 때문인가?</summary>
+        <div class="a"><b>정답:</b> 아니다. <b>한계효용 체감의 논리적 귀결</b>이다. 커피 1잔째는 6,000원까지 낼 의사가 있지만 3잔째는 2,500원, 4잔째는 500원이다. 가격이 3,000원이면 2잔을 사고 2,000원으로 내리면 3잔을 산다. 각 단위가 점점 덜 시급한 필요에 배정되기 때문에 가격이 내려야만 추가 단위를 사게 된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. 2강에서 "가치는 잴 수 없다"고 했는데 수요곡선을 그리는 것은 모순 아닌가?</summary>
+        <div class="a"><b>정답:</b> 모순이 아니다. 수요곡선은 <b>기수적 효용을 그린 것이 아니다.</b> 곡선 위의 점들은 만족의 <b>크기</b>가 아니라 <b>실제 선택</b>(현시선호)을 기록한 것이다. "이 가격에서는 산다/안 산다"는 서수적 판단만으로 곡선이 그려진다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. 공급곡선이 우상향하는 이유를 기회비용으로 설명하라.</summary>
+        <div class="a"><b>정답:</b> 생산을 한 단위 늘리려면 점점 더 <b>가치 있는 다른 용도</b>에서 자원을 빼와야 한다. 따라서 더 높은 가격이 보장되어야만 그렇게 할 유인이 생긴다. 3강의 기회비용이 공급곡선의 근거다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 잉여와 부족이 "실패가 아니라 정보"라는 말의 뜻은?</summary>
+        <div class="a"><b>정답:</b> 재고가 쌓이는 것은 "너무 비싸다, 내려라 / 덜 만들어라"는 신호이고, 품절은 "싸다, 올려라 / 더 만들어라"는 신호다. 생산자는 균형가를 모르는 상태에서 추측했으므로, 잉여와 품절이 <b>무엇을 잘못 짐작했는지</b> 알려주는 유일한 피드백이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 가격을 강제로 고정할 때 발생하는 "진짜 손실"은 무엇인가?</summary>
+        <div class="a"><b>정답:</b> 영구적 잉여나 부족 자체가 아니라, 가격이 고정되면 <b>그 신호가 전달되지 않아</b> 아무도 무엇을 조정해야 할지 알 수 없게 된다는 점이다. 시장은 정답을 아는 기계가 아니라 신호로 틀린 답을 걸러내는 절차인데, 신호를 끊으면 그 절차 자체가 멈춘다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 균형점에 머물 수 없는 세 가지 이유는?</summary>
+        <div class="a"><b>정답:</b> ① <b>수요곡선이 움직인다</b> — 선호·소득·대체재 가격·인구·계절 변화. ② <b>공급곡선이 움직인다</b> — 생산비·신기술·원자재 가격·규제 변화. ③ <b>아무도 균형가를 모른다</b> — 생산자는 추측하고 시행착오로만 접근할 수 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. "균형은 과정"이라는 것이 왜 결함이 아니라 기능인가?</summary>
+        <div class="a"><b>정답:</b> 세상이 멈춰 있다면 균형점에 도달하겠지만, 그런 세상에는 기업가도 필요 없고 발견할 것도 없다. 시장의 가치는 정답을 알고 있다는 데 있는 것이 아니라 <b>아무도 정답을 모르는 상태에서 계속 틀린 것을 걸러낸다</b>는 데 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 가격의 두 기능은? 하나만 있으면 왜 안 되는가?</summary>
+        <div class="a"><b>정답:</b> ① <b>정보</b> — 세계 어딘가의 희소성 변화를 하나의 숫자로 압축해 전달한다. ② <b>유인</b> — 그 정보에 따라 행동할 이유를 함께 준다. 정보만 있으면 알아도 아무도 움직이지 않고, 유인만 있으면 어느 방향으로 움직여야 할지 알 수 없다. 두 기능이 <b>같은 숫자에 함께 실려 있다</b>는 것이 가격의 핵심이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 주석 광산 사례가 보여주는 것은?</summary>
+        <div class="a"><b>정답:</b> 광산이 무너져도 세계의 주석 사용자 수백만 명은 그 사고를 알 필요가 없다. <b>주석 값이 올랐다</b>는 사실만으로 각자 아끼고 대체재를 찾으며, 그 절약은 <b>가장 절실한 용도부터 보전하는</b> 방향으로 일어난다. 어떤 위원회도 이만큼 빠르고 정확할 수 없는데, 필요한 정보가 <b>수백만 명에게 흩어져 있기</b> 때문이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 생산재(노동·기계·원자재)의 가격은 어디서 오는가?</summary>
+        <div class="a"><b>정답:</b> 그 자체로 소비되지 않으므로 직접 평가받을 수 없다. 가격은 <b>그것이 최종적으로 만들어낼 소비재를 소비자가 얼마나 높게 평가하는가</b>에서 거꾸로 파생된다(파생 수요). 그래서 인과는 <b>비용 → 가격</b>이 아니라 <b>가격 → 비용</b> 방향으로 흐른다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. "비용이 오르면 가격을 올리면 된다"는 통념은 왜 틀렸는가?</summary>
+        <div class="a"><b>정답:</b> 소비자가 그 가격을 지불하지 않으면 <b>올릴 수 없기</b> 때문이다. 소비자 평가가 판매가를 정하고, 그 판매가 안에서 지불 가능한 인건비·원자재비의 <b>상한</b>이 정해진다. 그 상한을 감당하지 못하는 사업은 사라진다. 4강에서 임금의 상한이 MRP인 이유가 바로 이것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 파생 수요가 2강의 노동가치설 반박을 어떻게 완결시키는가?</summary>
+        <div class="a"><b>정답:</b> 2강은 "노동이 가치를 만드는 것이 아니라, 원하는 산출물이 있을 때 그것을 만드는 노동에 가치가 <b>역으로</b> 부여된다"고 했다. 11강의 파생 수요는 그 명제를 가격 이론으로 정식화한 것이다 — 가치는 소비자에서 생산 단계를 거슬러 올라가며 배분된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. 소비자 주권이란? 자본가의 세 가지 선택과 각각의 결과는?</summary>
+        <div class="a"><b>정답:</b> 자본가는 자원의 소유자이자 <b>관리자</b>일 뿐이며, 그 관리 권한을 소비자가 매일 갱신해준다는 것이다. ① 소비자가 원하는 것을 만들면 <b>이윤</b> — 자본이 늘고 더 많은 자원을 맡게 된다. ② 원하지 않는 것을 만들면 <b>손실</b> — 자본이 줄고 통제권을 잃는다. ③ 아무것도 하지 않으면 감가상각과 진부화로 <b>조용히 소각된다</b>(6강).</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 소비자 주권이 성립하려면 어떤 조건이 필요한가?</summary>
+        <div class="a"><b>정답:</b> <b>진입이 자유롭고 손실이 실제로 발생해야</b> 한다. 규제로 경쟁이 차단되거나 손실이 나도 구제받는다면 그 자본가는 소비자의 판정을 우회하게 된다. 그래서 이 논지는 시장 옹호이기 이전에 <b>손실이 제대로 작동해야 한다</b>는 요구이기도 하다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. 미제스의 경제계산 논증을 여섯 단계로 서술하라.</summary>
+        <div class="a"><b>정답:</b> ① 자원 배분에는 어떤 용도가 더 가치 있는지 비교가 필요하다. ② 가치는 주관적·서수적이라 직접 잴 수 없다(2강). ③ 비교가 가능한 것은 오직 <b>화폐 가격</b>이라는 공통 단위 덕분이다(10강). ④ 가격은 <b>사적 소유자들이 자기 것을 걸고 거래</b>할 때만 생겨난다(5강). ⑤ 생산수단이 전부 국가 소유면 생산재 시장이 없어 <b>생산재 가격이 없다</b>. ⑥ 가격이 없으면 계산할 수 없고, 어느 배분이 나은지 알 방법이 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 계산 논쟁이 계획자의 "의도나 능력"에 대한 비판이 아닌 이유는?</summary>
+        <div class="a"><b>정답:</b> 계획자가 완벽히 선하고 무한한 계산력을 가졌다 해도 문제가 남기 때문이다. <b>입력할 데이터 자체가 존재하지 않는다.</b> 가격은 어딘가 숨겨진 정보가 아니라 <b>거래라는 행위가 일어날 때 비로소 생겨나는 것</b>이므로, 이것은 정보 부족이 아니라 <b>정보 부재</b>의 문제다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q18. "컴퓨터가 강력하면 계산할 수 있다", "사람들에게 물어보면 된다"는 두 반론에 어떻게 답하는가?</summary>
+        <div class="a"><b>정답:</b> 전자에는 <b>계산력이 아니라 입력값의 문제</b>라고 답한다 — 가격이 없으면 계산기에 넣을 숫자가 없다. 후자에는 2강의 <b>현시선호</b>로 답한다 — 가치평가는 말이 아니라 <b>자기 것을 실제로 거는 선택</b>으로만 드러나며, 설문의 답은 아무것도 걸지 않은 진술이다.</div>
+      </details>
     </div>
   </section>
 
@@ -146,12 +520,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>수요·공급 곡선은 이상화된 모형이다. 실제 시장에서는 가격 정보가 불완전하거나 지연되는 경우가 많은데, 이 모형은 그런 현실을 얼마나 잘 반영할까?</li>
-        <li>"소비자 주권"이 성립하려면 소비자가 합리적으로 정보를 갖고 선택한다는 전제가 필요하다. 광고나 정보 비대칭이 심한 시장에서도 이 개념이 그대로 적용될 수 있을까?</li>
-        <li>최저임금이나 가격 상한제 같은 정책은 이 강의의 논리로 보면 항상 잉여나 부족을 낳는다. 그럼에도 이런 정책이 유지되는 정치적·사회적 이유는 무엇일까?</li>
-        <li>파생 수요 개념은 노동시장에도 적용된다. 그렇다면 독점적 지위를 가진 소수 기업이 노동 수요를 좌우하는 "수요독점(monopsony)" 상황에서는 이 논리가 어떻게 달라질까?</li>
+        <li>수요·공급 곡선은 이상화된 모형이다. 실제 시장에서는 가격 정보가 불완전하고 지연된다. 그런데 강의는 "균형은 과정"이라고 말한다 — 그렇다면 모형의 불완전성은 이 강좌의 논지에 결함인가, 아니면 오히려 논지와 잘 맞는가?</li>
+        <li>"소비자 주권"이 성립하려면 소비자가 정보를 갖고 선택한다는 전제가 필요하다. 광고나 정보 비대칭이 심한 시장에서도 이 개념이 그대로 적용될까? 반복 구매와 평판은 그 문제를 얼마나 해결하는가?</li>
+        <li>계산 논쟁은 <b>완전한</b> 중앙계획을 겨냥한다. 그렇다면 부분적 개입(특정 산업 보조금, 가격 규제)에는 같은 논증이 어느 정도까지 적용될까? 정도의 문제인가 종류의 문제인가?</li>
+        <li>가격이 "정보이자 유인"이라면, 가격에 반영되지 않는 것들(환경 비용, 소음, 혼잡)은 잘못된 신호를 보내게 된다. 이것을 재산권 문제(5강)로 환원할 수 있을까, 아니면 가격 체계 자체의 한계로 봐야 할까?</li>
+        <li>파생 수요 논리는 노동시장에도 적용된다. 그렇다면 소수 기업이 노동 수요를 좌우하는 <b>수요독점</b> 상황에서는 임금이 MRP보다 낮게 형성될 수 있는가? 그것은 이 이론의 반례인가 특수 사례인가?</li>
+        <li>최저임금이나 임대료 상한이 잉여·부족을 낳는다는 것이 이론적으로 명확한데도 이런 정책이 널리 유지되는 이유는 무엇일까? 그 이유 자체를 경제학으로 설명할 수 있을까?</li>
+        <li>"손실이 실제로 발생해야 소비자 주권이 작동한다"면, 대규모 구제금융은 시장 경제의 어떤 기능을 정지시키는 것인가? 그것이 15강과 어떻게 연결될지 미리 추측해보자.</li>
+        <li>자신이 최근에 산 물건 하나의 가격을 보고, 그 숫자가 어떤 희소성 정보를 압축하고 있을지 세 가지만 추측해보자.</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의는 4강(노동)의 한계수입생산 논의를 시장 전체로 확장한 것입니다. 두 강의를 함께 복습하면 "가격이 어떻게 정해지는가"에 대한 오스트리아학파의 전체 그림이 잡힙니다.</p>
+      <p class="quote">💡 학습 팁: 11강은 이 강좌의 이론적 정점입니다. 특히 <b>계산 논쟁</b>은 "중앙계획은 나쁘다"는 가치 판단이 아니라 "계산에 필요한 숫자가 존재하지 않는다"는 <b>논리적 불가능성</b> 주장이라는 점을 정확히 구분해두면, 뒤의 12·15·16강이 훨씬 명료해집니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        12강 <b>자본주의</b>는 11강까지 쌓아온 것들에 <b>이름을 붙이는</b> 강의입니다. 자본주의는 이념이나 정책 묶음이 아니라 <b>사유재산 · 자발적 교환 · 이윤과 손실</b>이 함께 작동하는 상태의 이름입니다. 그리고 강좌 후반부는 모두 <b>그 세 요소 중 하나가 훼손될 때 무슨 일이 벌어지는가</b>에 대한 이야기입니다.
+      </div>
     </div>
   </section>
 
