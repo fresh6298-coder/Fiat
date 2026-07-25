@@ -2,85 +2,330 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 6강 자본</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 6강 · 자본</h1>
-    <div class="sub">생산구조의 연장 · 저축은 자본의 어머니 · 자본의 네 가지 비용 · 시간선호와 자본축적</div>
+    <div class="sub">생산구조의 연장 · 저축은 자본의 어머니 · 생산성 격차 · 자본의 네 가지 비용 · 문명화 과정 · 절약의 역설 반박</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 6강(<a href="https://www.youtube.com/watch?v=gvPF39pnqD8" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">6.0</span>자본 — 인류가 가난에서 벗어난 유일한 방법</h2>
+      <p class="lead">Capital: the only way out of poverty</p>
+      <p>이 강좌의 앞 다섯 강의는 모두 이 지점을 향해 달려왔습니다. 3강에서 시간이 궁극의 자원임을, 4강에서 모든 자본재가 <b>포기된 소비</b>임을, 5강에서 재산권이 그 포기를 가능하게 하는 조건임을 배웠습니다. 6강은 그 조각들을 하나의 메커니즘으로 조립합니다.</p>
+      <p>답하려는 질문은 단 하나입니다 — <b>같은 인간이 왜 어떤 곳에서는 하루 몇 마리를 잡고, 어떤 곳에서는 하루 몇 톤을 잡는가?</b></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-1. 6강의 논증 사슬</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:32%">명제</th><th>다음으로 이어지는 것</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>자본은 생산 과정을 <b>길게</b> 만든다</td><td>총 시간은 늘지만 한계 시간은 준다</td></tr>
+            <tr><td>②</td><td>길어진 기간을 버티려면 <b>저축</b>이 필요하다</td><td>저축 없이 자본 없음</td></tr>
+            <tr><td>③</td><td>저축을 결정하는 것은 <b>시간선호</b>다</td><td>3강 · 13강과 직결</td></tr>
+            <tr><td>④</td><td>시간선호를 결정하는 것은 <b>제도</b>다</td><td>5강 재산권 · 15강 화폐</td></tr>
+            <tr><td>⑤</td><td>자본 축적은 <b>선순환</b>을 만든다</td><td>18강 문명</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6.1</span>자본은 생산 과정을 길게 만든다</h2>
+      <p class="lead">Capital lengthens the structure of production</p>
+      <p>가장 유명한 사고실험인 <b>어부의 예</b>로 시작합니다. 처음에는 직관에 반하는 결론이 나옵니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-2. 어부의 자본 단계별 생산성 (예시 수치)</caption>
+          <thead>
+            <tr><th style="width:20%">방식</th><th style="width:20%">초기 투자</th><th style="width:24%">이후 한 마리당 시간</th><th>하루 어획량 (개략)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>맨손</td><td>없음</td><td>약 2시간</td><td>몇 마리</td></tr>
+            <tr><td>낚싯대</td><td>제작에 며칠</td><td>크게 단축</td><td>10~30마리</td></tr>
+            <tr><td>작은 배 + 그물</td><td>몇 주~몇 달</td><td>훨씬 짧음</td><td>100~300마리</td></tr>
+            <tr><td><b>대형 트롤선</b></td><td>수년, 막대한 자본</td><td>극히 짧음</td><td><b>1인당 하루 약 5톤</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>겉보기 역설과 그 해소</h3>
+      <p>맨손으로 잡으면 첫 물고기까지 2시간입니다. 낚싯대를 만들어 잡으면 <b>첫 물고기까지 걸린 총 시간은 오히려 더 깁니다</b> — 낚싯대 제작 시간이 포함되기 때문입니다. 그렇다면 왜 낚싯대를 만들까요?</p>
+      <p>여기서 <b>2강의 한계 분석</b>이 결정적으로 작동합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-3. 총 시간과 한계 시간을 구분하라</caption>
+          <thead>
+            <tr><th style="width:26%">척도</th><th style="width:26%">자본 투입의 효과</th><th>의미</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>총 생산 시간</b><br>(도구 제작 포함, 첫 산출까지)</td><td><b>길어진다</b></td><td>그래서 자본 축적에는 <b>버틸 여력</b>이 필요하다</td></tr>
+            <tr><td><b>한계 생산 시간</b><br>(도구 완성 후 다음 한 단위)</td><td><b>짧아진다</b></td><td>그래서 자본은 <b>생산성</b>을 높인다</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 구조를 <b>생산구조의 연장(lengthening of the structure of production)</b>이라 부릅니다. 자본이 늘어난다는 것은 최종 소비재가 나오기까지 거치는 <b>단계의 수</b>가 늘어난다는 뜻입니다.</p>
+
+      <div class="callout">
+        <span class="lbl">현대 생산구조의 실제 모습</span>
+        빵 한 덩이가 나오기까지의 단계를 거슬러 올라가 보십시오 — 빵집, 제분소, 농기계, 농기계를 만든 공장, 그 공장의 공작기계, 강철, 제철소, 철광석 채굴 장비, 그 장비를 만든 설비, 그 설비를 설계한 소프트웨어… 각 단계마다 <b>완성되기까지 수익이 나오지 않는 기간</b>이 있었고, 그 기간을 누군가의 저축이 버텨주었습니다. 부유한 경제란 이 단계가 <b>아주 많이 쌓인</b> 경제입니다.
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">동시에, 길수록 취약하다</span>
+        생산구조가 길어질수록 생산성은 오르지만 <b>이자율 변화에 민감</b>해집니다. 먼 미래의 산출에 의존하는 단계일수록 할인의 영향을 크게 받기 때문입니다. 그래서 인위적으로 조작된 저금리는 <b>가장 먼 단계</b>부터 과잉 투자를 유발하고, 금리가 정상화되면 그 단계부터 무너집니다. 이것이 4강에서 언급된 경기순환의 정체이며, 14~15강에서 본격적으로 다뤄집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6.2</span>저축은 자본의 어머니</h2>
+      <p class="lead">Saving is the mother of capital</p>
+      <p>§6.1에서 나온 "총 시간은 길어진다"는 사실이 곧바로 제약 조건을 만듭니다. <b>그 기간 동안 먹고 살아야 합니다.</b></p>
+      <p class="quote">자본재를 만드는 동안에는 소비재가 나오지 않는다. 그 공백을 메우는 것이 <b>저축</b>이다.</p>
+      <p>어부가 낚싯대를 만드는 사흘 동안 그는 물고기를 잡지 못합니다. 그 사흘을 버티려면 미리 잡아둔 물고기가 있어야 합니다. 저축 없이는 그 사흘을 시작조차 할 수 없습니다.</p>
+
+      <h3>사례 · 보잉 787</h3>
+      <p>강의가 드는 현대적 사례는 대형 여객기 개발입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-4. 787 개발 기간의 경제 구조</caption>
+          <thead>
+            <tr><th style="width:26%">항목</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>수익이 없던 기간</td><td>첫 상업 비행까지 약 <b>9년</b></td></tr>
+            <tr><td>그 기간 동안 소비된 것</td><td>엔지니어·노동자의 생계, 설비, 시험 비행, 자재</td></tr>
+            <tr><td>그것을 가능하게 한 것</td><td><b>투자자들의 포기된 소비</b> — 9년간 자금을 묶어둠</td></tr>
+            <tr><td>실패했다면</td><td>그 소비는 영영 회수되지 않음 (위험 부담)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 사례가 보여주는 것은 자본주의 경제에서 <b>저축이 하는 진짜 일</b>입니다. 저축은 돈이 은행에 잠들어 있는 상태가 아니라, <b>미래의 생산을 위해 현재의 자원을 배치하는 행위</b>입니다.</p>
+
+      <div class="callout">
+        <span class="lbl">"저축은 소비를 죽인다"는 오해</span>
+        저축한 자원은 사라지지 않습니다. 그것은 <b>소비재 부문에서 자본재 부문으로 이동</b>합니다. 소비를 줄이면 식당 종업원 한 명이 덜 필요해질 수 있지만, 그 저축은 공장·연구소·설비 부문에서 일자리를 만듭니다. 소비가 줄어드는 것이 아니라 <b>소비의 시점이 미래로 옮겨가는</b> 것입니다. 이 논점은 §6.5에서 정면으로 다룹니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6.3</span>자본이 만드는 생산성 격차</h2>
+      <p class="lead">Capital explains the gap between rich and poor</p>
+      <p>표 6-2를 다시 보십시오. 맨손 어부와 트롤선 노동자는 <b>같은 인간</b>입니다. 지능도, 성실함도, 노동시간도 크게 다르지 않을 수 있습니다. 그런데 산출은 수천 배 차이가 납니다.</p>
+      <p>강의의 결론은 명확합니다 — <b>부와 빈곤을 가르는 핵심 변수는 사람이 아니라 그 사람이 다루는 자본의 양</b>입니다. 이것은 4강의 한계수입생산(MRP)과 정확히 맞물립니다. 임금은 MRP를 넘을 수 없고, MRP를 올리는 가장 강력한 수단이 자본이기 때문입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-5. 자본이 없는 삶의 구조적 특징</caption>
+          <thead>
+            <tr><th style="width:24%">특징</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>하루살이 생존</b></td><td>오늘 일해야 오늘 먹습니다. 산출 전부가 즉시 소비되므로 잉여가 남지 않습니다.</td></tr>
+            <tr><td><b>저축 불가</b></td><td>잉여가 없으니 저축이 없고, 저축이 없으니 자본을 만들 기간을 버틸 수 없습니다.</td></tr>
+            <tr><td><b>빈곤의 덫</b></td><td>자본이 없어 생산성이 낮고, 생산성이 낮아 잉여가 없고, 잉여가 없어 자본을 못 만드는 <b>순환</b>이 성립합니다.</td></tr>
+            <tr><td><b>충격에 취약</b></td><td>완충 장치가 없어 작은 사고·질병·흉작 하나로 파산합니다. 그리고 그 위험 자체가 시간선호를 더 높입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">덫을 끊는 지점은 어디인가</span>
+        빈곤의 덫을 끊으려면 <b>어느 한 번</b>은 소비를 넘어서는 잉여를 만들고 그것을 소비하지 않아야 합니다. 그 첫 도약을 가능하게 하는 것이 ① 안전 — 만든 것을 뺏기지 않는다는 보장(5강), ② 낮은 시간선호 — 참을 이유가 있음, ③ 외부 자본의 유입 — 남의 저축을 빌려옴(14강 신용)입니다. 세 가지 모두 <b>제도</b>의 문제입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6.4</span>자본은 특권이 아니라 비용이 드는 책임이다</h2>
+      <p class="lead">The four costs of owning capital</p>
+      <p>자본을 "가만히 앉아서 수익을 걷는 지위"로 보는 이미지가 널리 퍼져 있습니다. 강의는 이를 정면으로 반박하며, 자본 소유에 따르는 <b>네 가지 비용</b>을 제시합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-6. 자본 소유의 네 가지 비용</caption>
+          <thead>
+            <tr><th style="width:20%">비용</th><th style="width:34%">내용</th><th>사례</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 지연된 만족</b></td>
+              <td><b>확실한</b> 현재 소비를 <b>불확실한</b> 미래 산출과 맞바꿉니다. 이것이 자본의 근원적 대가입니다.</td>
+              <td>787의 9년</td>
+            </tr>
+            <tr>
+              <td><b>② 파괴 위험</b></td>
+              <td>자본은 저절로 유지되지 않습니다. 계속 생산에 투입되고 수익을 내야 존속하며, 사고 한 번에 사라질 수 있습니다.</td>
+              <td>화재, 침몰, 설비 고장</td>
+            </tr>
+            <tr>
+              <td><b>③ 감가상각</b></td>
+              <td>쓰든 안 쓰든 시간이 지나면 마모·노후화됩니다. <b>가만히 두는 것도 손실</b>입니다.</td>
+              <td>녹, 부품 노후, 건물 노후</td>
+            </tr>
+            <tr>
+              <td><b>④ 경제적 진부화</b></td>
+              <td>물리적으로 멀쩡해도 <b>더 나은 방식이 등장하면</b> 가치가 급락합니다. 가장 예측하기 어려운 위험입니다.</td>
+              <td>필름 공장, 구형 서버, 사라진 통신 설비</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>④가 특별히 중요한 이유</h3>
+      <p>①~③은 물리적·시간적 비용이지만, ④는 <b>2강의 주관적 가치론이 자본에 적용된 결과</b>입니다. 자본재의 가치는 그 물건의 물리적 상태가 아니라 <b>소비자가 그 산출물을 여전히 원하는가</b>에 달려 있습니다. 소비자의 평가가 바뀌면, 아무리 잘 관리된 공장이라도 가치가 0으로 갑니다.</p>
+
+      <div class="callout">
+        <span class="lbl">이것이 뜻하는 바</span>
+        자본 소유자는 <b>계속해서 소비자에게 가치를 제공해야만</b> 자본을 유지할 수 있습니다. 자본은 "가진 상태"가 아니라 <b>계속 증명해야 하는 지위</b>입니다. 제공을 멈추는 순간, 감가상각과 진부화가 그 자본을 조용히 소각합니다. 4강의 착취론 반박이 여기서 한 겹 더 깊어집니다 — 자본가의 이윤은 무위의 수취가 아니라 이 네 가지 비용을 감당하고 <b>남았을 때만</b> 생기는 잔여입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6.5</span>절약의 역설 반박</h2>
+      <p class="lead">Refuting the paradox of thrift</p>
+      <p>케인지언 경제학의 유명한 주장이 <b>절약의 역설(paradox of thrift)</b>입니다. 구조는 이렇습니다.</p>
+      <ol class="steps">
+        <li>사람들이 저축을 늘린다</li>
+        <li>그만큼 소비가 줄어든다</li>
+        <li>소비가 줄면 기업 매출이 줄고 해고가 발생한다</li>
+        <li>소득이 줄어 소비가 더 줄어든다 → 불황</li>
+        <li>따라서 개인에게 미덕인 절약이 <b>사회 전체에는 해롭다</b></li>
+      </ol>
+
+      <p>강의의 반박은 <b>2번 단계에서 3번으로 넘어가는 지점</b>을 겨눕니다. 이 논증은 저축된 돈이 <b>사라진다</b>고 암묵적으로 가정하고 있습니다. 그러나 저축은 소멸이 아니라 <b>이동</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-7. 저축이 늘어날 때 실제로 벌어지는 일</caption>
+          <thead>
+            <tr><th style="width:24%">국면</th><th style="width:32%">절약의 역설이 보는 것</th><th>강의가 보는 것</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>소비재 부문</td><td>수요 감소 → 해고</td><td>수요 감소 → 일부 축소 <b>(여기까지는 동의)</b></td></tr>
+            <tr><td>저축된 자금</td><td>언급 없음 — 사실상 소멸 취급</td><td>대출 가능 자금 증가 → <b>이자율 하락</b></td></tr>
+            <tr><td>자본재 부문</td><td>언급 없음</td><td>자금 조달이 쉬워짐 → <b>투자·고용 증가</b></td></tr>
+            <tr><td>총 고용</td><td>순감소</td><td>부문 간 <b>재배치</b> — 총량이 아니라 구성이 바뀜</td></tr>
+            <tr><td>미래</td><td>언급 없음</td><td>자본 축적 → 생산성 상승 → <b>미래의 소비 여력 증가</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>즉 식당 종업원 자리가 하나 줄어드는 대신, 그 저축은 공장·연구소에서 일자리를 만듭니다. 노동의 <b>비특정성</b>(4강) 덕분에 사람은 그쪽으로 이동할 수 있습니다. 저축이 하는 일은 소비를 없애는 것이 아니라 <b>소비의 시점을 미래로 옮기고, 그 대가로 미래의 소비량을 키우는 것</b>입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">공정하게 짚을 점</span>
+        케인지언 쪽에서 제기하는 반론은 "저축이 항상 자동으로 투자로 연결되지는 않는다"는 것입니다. 극심한 불확실성 속에서 은행이 대출을 꺼리고 기업이 투자를 미루면, 자금이 어느 쪽으로도 흐르지 않는 구간이 생길 수 있다는 지적입니다. 강의의 답은 그런 구간이 존재하더라도 그것은 <b>저축 자체의 문제가 아니라 불확실성과 제도의 문제</b>라는 것입니다. 어느 쪽 진단이 옳은지는 결국 <b>왜 그런 극심한 불확실성이 생겼는가</b>를 어떻게 설명하느냐에 달려 있습니다 — 이 강좌는 그 원인을 통화·신용 제도에서 찾으며 14~15강에서 다룹니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6.6</span>시간선호와 문명화 과정</h2>
+      <p class="lead">Time preference and the civilizing process</p>
+      <p>이제 마지막 조각입니다. 투자 결정은 언제나 다음 형태를 갖습니다.</p>
+      <p class="quote">지금의 100을 포기하면 미래에 얼마를 기대할 수 있는가? 그리고 그 미래의 값을 <b>내 시간선호</b>와 <b>불확실성</b>으로 할인하면, 지금의 100보다 큰가?</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-8. 시간선호가 투자 결정을 바꾸는 방식</caption>
+          <thead>
+            <tr><th style="width:24%">시간선호</th><th style="width:26%">미래 산출의 할인</th><th>결과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>높음</b></td><td>크게 할인 → 미래 가치가 작게 보임</td><td>짧은 생산구조만 선택. 자본 축적 정체</td></tr>
+            <tr><td><b>낮음</b></td><td>덜 할인 → 미래 가치가 크게 보임</td><td>긴 생산구조도 감당. <b>자본 축적 가속</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>호페의 문명화 과정</h3>
+      <p>한스-헤르만 호페는 시간선호가 낮아지는 과정을 <b>문명화 과정(civilizing process)</b>이라 부릅니다. 핵심은 이것이 <b>자기 강화적 순환</b>이라는 점입니다.</p>
+
+      <ol class="steps">
+        <li><b>시간선호 하락</b> — 미래가 안전해 보이므로 참을 이유가 생김</li>
+        <li><b>저축 증가</b> — 소비를 미룸</li>
+        <li><b>자본 축적</b> — 더 긴 생산구조를 감당할 수 있게 됨</li>
+        <li><b>생산성 상승</b> — 같은 노동이 더 많은 산출을 냄</li>
+        <li><b>생활수준 개선</b> — 잉여가 늘고 충격에 대한 완충이 생김</li>
+        <li><b>미래가 더 안정적으로 느껴짐</b> → 다시 ①로</li>
+      </ol>
+
+      <div class="callout">
+        <span class="lbl">순환은 반대로도 돈다</span>
+        이 순환은 <b>대칭적</b>입니다. 재산이 몰수되거나, 폭력이 만연하거나, 화폐 가치가 급락하면 미래가 불안해지고 → 시간선호가 오르고 → 저축이 사라지고 → 자본이 소모되고 → 생산성이 떨어지고 → 생활이 불안정해져 → 시간선호가 더 오릅니다. 문명의 축적과 붕괴가 <b>같은 바퀴의 양방향 회전</b>이라는 것이 이 강좌의 큰 그림이며, 18강에서 완성됩니다.
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-9. 시간선호를 좌우하는 제도적 조건</caption>
+          <thead>
+            <tr><th style="width:28%">조건</th><th style="width:30%">시간선호를 낮추는 방향</th><th>높이는 방향</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>재산권 (5강)</td><td>안정적으로 보장됨</td><td>몰수·수탈의 위험</td></tr>
+            <tr><td>화폐 (10 · 15강)</td><td>가치가 유지되는 건전한 화폐</td><td>지속적 구매력 하락</td></tr>
+            <tr><td>폭력 (16 · 17강)</td><td>평화와 예측 가능한 법</td><td>전쟁·범죄·자의적 권력</td></tr>
+            <tr><td>기대수명</td><td>길고 안정적</td><td>짧고 불확실</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6.7</span>정리 — 6강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 6</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-10. 6강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>자본은 생산구조를 길게 한다</td><td>총 시간은 늘고 한계 시간은 준다</td><td>7강 기술 · 14강 이자</td></tr>
+            <tr><td>저축은 자본의 어머니다</td><td>공백 기간을 버티는 유일한 방법</td><td>13강 시간선호 · 14강 신용</td></tr>
+            <tr><td>자본이 생산성 격차를 만든다</td><td>같은 사람도 자본에 따라 수천 배 차이</td><td>9강 무역 · 12강 자본주의</td></tr>
+            <tr><td>자본에는 네 가지 비용이 있다</td><td>지연·파괴·감가상각·진부화</td><td>이윤이 잔여인 이유</td></tr>
+            <tr><td>저축은 소멸이 아니라 이동이다</td><td>절약의 역설에 대한 반박</td><td>15강 통화팽창</td></tr>
+            <tr><td>시간선호가 자본 축적의 조절 손잡이다</td><td>제도가 시간선호를 정한다</td><td><b>18강 문명과 자본주의</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        7강 <b>기술</b>은 6강과 짝을 이룹니다. 자본이 "얼마나 많이 쌓였는가"의 문제라면, 기술은 "그 자본을 어떻게 배치하는가"의 문제입니다. 핵심 질문은 이것입니다 — <b>기술은 자본 없이도 부를 만들 수 있는가?</b> 답은 아니오이며, 그 이유가 7강의 내용입니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>자본은 생산 과정을 "길게" 만든다</h2>
       <p class="lead">Capital lengthens the structure of production</p>
-      <p>맨손으로 물고기를 잡으면 한 마리에 2시간, 낚싯대를 만들어(3시간) 쓰면 한 마리에 4시간이 걸리지만, 그중 대부분은 낚싯대를 만드는 일회성 투자입니다. 낚싯대가 있으면 이후 물고기를 잡는 <b>한계 시간은 오히려 짧아집니다.</b> 배를 만들면 처음엔 일주일이 걸리지만 이후엔 훨씬 빠르고 많이 잡을 수 있습니다. 즉 자본은 <b>전체 생산 과정은 길어지지만, 그 다음 단위를 만드는 한계 시간은 짧아지는</b> 방식으로 생산성을 높입니다.</p>
+      <p>맨손으로 물고기를 잡으면 한 마리에 2시간, 낚싯대를 만들어 쓰면 첫 물고기까지는 오히려 더 오래 걸리지만, 그중 대부분은 낚싯대를 만드는 일회성 투자입니다. 낚싯대가 있으면 이후 물고기를 잡는 <b>한계 시간은 오히려 짧아집니다.</b> 배를 만들면 처음엔 오래 걸리지만 이후엔 훨씬 빠르고 많이 잡을 수 있습니다. 즉 자본은 <b>전체 생산 과정은 길어지지만, 그 다음 단위를 만드는 한계 시간은 짧아지는</b> 방식으로 생산성을 높입니다.</p>
     </div>
 
     <div class="card">
@@ -109,13 +354,13 @@
 
     <div class="card">
       <h2><span class="num">5</span>시간선호와 자본축적: 문명의 선순환</h2>
-      <p class="lead">Time preference as the "control knob" of capital formation</p>
+      <p class="lead">Time preference as the control knob of capital formation</p>
       <p>투자 결정은 "현재 100을 포기하면 미래에 얼마를 받을 것으로 기대하는가"를 <b>시간선호와 불확실성으로 할인</b>해 판단하는 문제입니다. 시간선호가 낮을수록(미래를 덜 할인할수록) 더 많은 투자를 하게 됩니다. 호페는 이 시간선호 하락 과정을 "문명화 과정"이라 부릅니다. 자본이 쌓이면 생산성이 오르고, 생산성이 오르면 생활수준이 개선되며, 생활수준이 개선되면 미래가 더 안정적으로 느껴져 시간선호가 더 낮아지는 <b>선순환</b>이 만들어진다는 것입니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">6</span>케인지언의 저축 비판에 대한 반박</h2>
-      <p class="lead">Refuting the "paradox of thrift"</p>
+      <p class="lead">Refuting the paradox of thrift</p>
       <p>케인지언 경제학은 저축을 늘리면 소비가 줄어 실업과 불황이 온다는 "절약의 역설"을 주장합니다. 강의는 이를 저축과 투자를 인위적으로 분리해서 생기는 오류라고 반박합니다. <b>소비를 줄이는 것은 한계적으로 저축을 늘리는 것이고, 저축이 늘면 그만큼 대출 가능 자금이 늘어 투자(자본재 생산)가 늘어난다</b>는 것입니다. 즉 식당 종업원 한 명이 덜 필요해지는 대신, 그 저축된 돈이 공장에서 일할 새로운 일자리를 만든다는 논리입니다.</p>
     </div>
 
@@ -123,14 +368,39 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">자본재 (Capital Good)</div><div class="d">소비되지 않고 다른 재화의 생산에 쓰이는 재산.</div></div>
-        <div class="term"><div class="t">생산구조 (Structure of Production)</div><div class="d">최종 소비재가 나오기까지 거치는 생산 단계들의 연쇄. 자본 투입으로 길어짐.</div></div>
-        <div class="term"><div class="t">한계 생산시간</div><div class="d">자본 투입 이후, 다음 한 단위를 추가 생산하는 데 드는 시간. 자본이 늘면 짧아짐.</div></div>
-        <div class="term"><div class="t">시간선호 (Time Preference)</div><div class="d">현재 소비를 미래 소비보다 선호하는 정도. 낮을수록 자본축적이 촉진됨.</div></div>
-        <div class="term"><div class="t">절약의 역설 (Paradox of Thrift)</div><div class="d">저축 증가가 소비 감소→불황을 부른다는 케인지언 주장. 강의는 저축=투자 재원 증가로 반박.</div></div>
-        <div class="term"><div class="t">경제적 진부화</div><div class="d">더 나은 생산 방식의 등장으로 기존 자본재의 가치가 급락하는 위험.</div></div>
+        <div class="term"><div class="t">자본재 (Capital Good)</div><div class="d">소비되지 않고 다른 재화의 생산에 쓰이는 재산. 모든 자본재는 포기된 소비의 결과다.</div></div>
+        <div class="term"><div class="t">생산구조 (Structure of Production)</div><div class="d">최종 소비재가 나오기까지 거치는 생산 단계들의 연쇄. 자본 투입으로 길어진다.</div></div>
+        <div class="term"><div class="t">생산구조의 연장</div><div class="d">자본이 늘어 단계 수가 늘어나는 것. 총 생산시간은 길어지고 한계 생산시간은 짧아진다.</div></div>
+        <div class="term"><div class="t">총 생산시간 vs 한계 생산시간</div><div class="d">전자는 도구 제작을 포함해 첫 산출까지 걸리는 시간(길어짐), 후자는 도구 완성 후 다음 한 단위에 드는 시간(짧아짐).</div></div>
+        <div class="term"><div class="t">저축 (Saving)</div><div class="d">소비 가능한 것을 소비하지 않고 남기는 행위. 자본재 제작 기간의 공백을 메우는 유일한 수단.</div></div>
+        <div class="term"><div class="t">빈곤의 덫</div><div class="d">자본이 없어 생산성이 낮고 → 잉여가 없어 저축을 못하고 → 자본을 만들 수 없는 자기 강화적 순환.</div></div>
+        <div class="term"><div class="t">지연된 만족</div><div class="d">확실한 현재 소비를 불확실한 미래 산출과 맞바꾸는 것. 자본의 근원적 대가.</div></div>
+        <div class="term"><div class="t">감가상각 (Depreciation)</div><div class="d">사용 여부와 무관하게 시간 경과로 자본재가 마모·노후화되는 것. 가만히 두는 것도 손실이다.</div></div>
+        <div class="term"><div class="t">경제적 진부화 (Obsolescence)</div><div class="d">물리적으로 멀쩡해도 더 나은 방식의 등장으로 가치가 급락하는 위험. 주관적 가치론이 자본에 적용된 결과.</div></div>
+        <div class="term"><div class="t">절약의 역설 (Paradox of Thrift)</div><div class="d">저축 증가가 소비 감소를 통해 불황을 부른다는 케인지언 주장. 저축된 자금이 사라진다고 가정하는 것이 오류.</div></div>
+        <div class="term"><div class="t">대출 가능 자금 (Loanable Funds)</div><div class="d">저축이 모여 투자에 쓰일 수 있게 된 자금. 저축이 늘면 이자율이 내려 자본재 부문의 투자가 늘어난다.</div></div>
+        <div class="term"><div class="t">문명화 과정 (Civilizing Process)</div><div class="d">호페의 개념. 시간선호 하락 → 저축 → 자본축적 → 생산성 → 생활수준 개선 → 다시 시간선호 하락으로 이어지는 자기 강화적 선순환.</div></div>
+        <div class="term"><div class="t">잔여 (Residual)</div><div class="d">임금·비용·감가상각을 모두 치르고 남는 것. 이윤은 확정된 수취가 아니라 남았을 때만 생기는 잔여다.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6-11. 6강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>한스-헤르만 호페</b><br>(Hans-Hermann Hoppe)</td><td>오스트리아학파 현대 이론가</td><td>시간선호 하락과 자본축적의 선순환을 "문명화 과정"으로 정식화.</td></tr>
+            <tr><td><b>오이겐 폰 뵘바베르크</b><br>(Eugen von Böhm-Bawerk)</td><td>오스트리아학파 1세대</td><td>"우회 생산"과 생산구조의 길이 개념의 원류. 자본이 왜 생산성을 높이는지에 대한 고전적 설명.</td></tr>
+            <tr><td><b>루트비히 폰 미제스</b><br>(Ludwig von Mises)</td><td>오스트리아학파 2세대</td><td>소비재·자본재 구분과 자본이 저축의 산물이라는 논지의 이론적 근거.</td></tr>
+            <tr><td><b>존 메이너드 케인스</b><br>(J. M. Keynes)</td><td>케인스학파</td><td>절약의 역설의 원천. §6.5의 비판 대상.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -139,12 +409,91 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 자본이 생산 과정 전체를 길게 만들면서도 생산성을 높이는 이유는?</summary><div class="a"><b>정답:</b> 전체 생산 과정(도구 제작 포함)은 길어지지만, 도구가 완성된 뒤 다음 단위를 생산하는 한계 시간은 훨씬 짧아지기 때문.</div></details>
-      <details class="q"><summary>Q2. "저축은 자본의 어머니"라는 말의 의미는?</summary><div class="a"><b>정답:</b> 소비를 미루지 않고는 자본재를 만들 수 없다는 뜻. 모든 자본재는 소비될 수도 있었던 자원이 대신 생산에 투입된 결과다.</div></details>
-      <details class="q"><summary>Q3. 강의가 자본 소유의 비용으로 꼽는 네 가지는?</summary><div class="a"><b>정답:</b> 지연된 만족, 파괴 위험, 감가상각, 경제적 진부화를 포함한 여러 위험.</div></details>
-      <details class="q"><summary>Q4. 호페가 말하는 "문명화 과정"의 선순환 구조는?</summary><div class="a"><b>정답:</b> 시간선호 하락 → 자본축적 증가 → 생산성 상승 → 생활수준 개선 → 시간선호 추가 하락 → 자본축적 추가 증가로 이어지는 순환.</div></details>
-      <details class="q"><summary>Q5. 강의는 케인지언의 "절약의 역설"을 어떻게 반박하는가?</summary><div class="a"><b>정답:</b> 소비 감소는 한계적으로 저축 증가를 의미하고, 저축 증가는 대출 가능 자금과 투자를 늘려 소비재 부문의 일자리 감소를 자본재 부문의 일자리 증가로 상쇄한다는 논리.</div></details>
-      <details class="q"><summary>Q6. 자본이 "특권이 아니라 책임"이라는 말의 의미는?</summary><div class="a"><b>정답:</b> 자본을 소유했다고 저절로 부가 유지되는 것이 아니라, 계속 고객에게 가치를 제공하도록 생산적으로 관리하지 않으면 자본이 가치를 잃고 사라지기 때문.</div></details>
+
+      <details class="q">
+        <summary>Q1. 자본이 생산 과정 전체를 길게 만들면서도 생산성을 높이는 이유는?</summary>
+        <div class="a"><b>정답:</b> 두 개의 시간을 구분해야 한다. <b>총 생산시간</b>(도구 제작을 포함한 첫 산출까지)은 길어지지만, <b>한계 생산시간</b>(도구 완성 후 다음 한 단위)은 훨씬 짧아진다. 생산성은 후자로 결정되므로, 한 번의 긴 투자가 이후의 모든 단위를 값싸게 만든다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. "생산구조의 연장"이란 무엇인가? 부유한 경제의 특징은?</summary>
+        <div class="a"><b>정답:</b> 최종 소비재가 나오기까지 거치는 생산 단계의 수가 늘어나는 것이다. 빵 하나를 거슬러 올라가면 제분소·농기계·공작기계·제철소·채굴 장비로 이어지는 긴 사슬이 나온다. 부유한 경제란 이 <b>단계가 아주 많이 쌓인</b> 경제다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. 생산구조가 길어질수록 어떤 취약성이 생기는가?</summary>
+        <div class="a"><b>정답:</b> <b>이자율 변화에 민감</b>해진다. 먼 미래의 산출에 의존하는 단계일수록 할인의 영향을 크게 받기 때문이다. 인위적으로 낮춘 금리는 가장 먼 단계부터 과잉 투자를 유발하고, 금리가 정상화되면 그 단계부터 무너진다 — 이것이 경기순환의 구조다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. "저축은 자본의 어머니"라는 말의 의미는?</summary>
+        <div class="a"><b>정답:</b> 자본재를 만드는 동안에는 소비재가 나오지 않으므로, 그 공백 기간을 버틸 <b>저축</b>이 반드시 있어야 한다. 어부가 낚싯대를 만드는 사흘을 버티려면 미리 잡아둔 물고기가 있어야 한다. 저축 없이는 그 사흘을 시작조차 할 수 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 보잉 787 사례는 저축의 어떤 역할을 보여주는가?</summary>
+        <div class="a"><b>정답:</b> 첫 상업 비행까지 약 9년간 수익이 없었는데, 그동안 엔지니어·노동자·설비를 유지할 수 있었던 것은 투자자들이 <b>9년치 소비를 포기하고</b> 자금을 묶어두었기 때문이다. 저축은 돈이 잠들어 있는 상태가 아니라 <b>미래의 생산을 위해 현재의 자원을 배치하는 행위</b>다. 실패했다면 그 소비는 영영 회수되지 않았을 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 같은 사람이 맨손 어부일 때와 트롤선에 탔을 때 산출이 수천 배 차이 나는 이유는? 이것이 4강과 어떻게 연결되는가?</summary>
+        <div class="a"><b>정답:</b> 차이를 만드는 것은 사람이 아니라 <b>그 사람이 다루는 자본의 양</b>이다. 4강의 한계수입생산(MRP)과 정확히 맞물린다 — 임금은 MRP를 넘을 수 없고, MRP를 올리는 가장 강력한 수단이 자본이기 때문이다. 그래서 임금 상승의 근원은 협상이 아니라 자본 축적이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. "빈곤의 덫"의 구조를 설명하고, 그것을 끊는 세 가지 방법을 들라.</summary>
+        <div class="a"><b>정답:</b> 자본이 없어 생산성이 낮고 → 잉여가 없어 저축을 못하고 → 저축이 없어 자본 제작 기간을 버틸 수 없는 자기 강화적 순환이다. 끊으려면 어느 한 번은 잉여를 만들고 그것을 소비하지 않아야 하며, 이를 가능하게 하는 것은 ① <b>재산권</b> — 만든 것을 뺏기지 않는다는 보장, ② <b>낮은 시간선호</b> — 참을 이유, ③ <b>외부 자본의 유입</b> — 남의 저축을 빌려오는 것(신용)이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 자본 소유의 네 가지 비용은?</summary>
+        <div class="a"><b>정답:</b> ① <b>지연된 만족</b> — 확실한 현재 소비를 불확실한 미래 산출과 맞바꿈. ② <b>파괴 위험</b> — 사고 한 번에 사라질 수 있음. ③ <b>감가상각</b> — 쓰든 안 쓰든 마모·노후화됨. ④ <b>경제적 진부화</b> — 물리적으로 멀쩡해도 더 나은 방식이 등장하면 가치가 급락함.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 네 가지 비용 중 경제적 진부화가 특별한 이유는?</summary>
+        <div class="a"><b>정답:</b> 나머지 셋은 물리적·시간적 비용이지만, 진부화는 <b>2강의 주관적 가치론이 자본에 적용된 결과</b>다. 자본재의 가치는 물리적 상태가 아니라 <b>소비자가 그 산출물을 여전히 원하는가</b>에 달려 있으므로, 소비자의 평가가 바뀌면 잘 관리된 공장도 가치가 0으로 간다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 자본이 "특권이 아니라 책임"이라는 말의 의미는? 이것이 4강의 착취론 반박을 어떻게 심화시키는가?</summary>
+        <div class="a"><b>정답:</b> 자본은 "가진 상태"가 아니라 <b>계속 증명해야 하는 지위</b>다. 소비자에게 가치 제공을 멈추는 순간 감가상각과 진부화가 그 자본을 조용히 소각한다. 따라서 자본가의 이윤은 무위의 수취가 아니라, <b>네 가지 비용을 모두 감당하고 남았을 때만</b> 생기는 잔여다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 절약의 역설의 논증 구조는 어느 단계에서 무너지는가?</summary>
+        <div class="a"><b>정답:</b> "소비가 줄면 매출이 줄고 해고가 발생한다"로 넘어가는 단계다. 이 논증은 저축된 돈이 <b>사라진다</b>고 암묵적으로 가정하지만, 저축은 소멸이 아니라 <b>이동</b>이다. 저축은 대출 가능 자금을 늘려 이자율을 내리고, 그 자금은 자본재 부문의 투자와 고용으로 흘러간다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 저축이 늘 때 고용에는 어떤 일이 벌어지는가?</summary>
+        <div class="a"><b>정답:</b> 총량이 아니라 <b>구성</b>이 바뀐다. 소비재 부문(예: 식당)에서는 자리가 줄지만 자본재 부문(공장·연구소·설비)에서는 자리가 늘어난다. 노동의 <b>비특정성</b>(4강) 덕분에 사람이 그쪽으로 이동할 수 있다. 저축은 소비를 없애는 것이 아니라 <b>소비의 시점을 미래로 옮기고 그 대가로 미래의 소비량을 키우는 것</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 절약의 역설에 대한 케인지언 측의 가장 강한 재반론은? 강의는 어떻게 답하는가?</summary>
+        <div class="a"><b>정답:</b> 재반론은 "저축이 항상 자동으로 투자로 연결되지는 않는다"는 것이다 — 극심한 불확실성 속에서는 은행이 대출을 꺼리고 기업이 투자를 미뤄 자금이 어느 쪽으로도 흐르지 않을 수 있다. 강의의 답은 그런 구간이 있더라도 그것은 <b>저축 자체의 문제가 아니라 불확실성과 제도의 문제</b>라는 것이며, 그 불확실성의 원인을 통화·신용 제도에서 찾는다(14~15강).</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. 투자 결정의 일반 형태를 서술하라. 시간선호는 어떻게 개입하는가?</summary>
+        <div class="a"><b>정답:</b> "지금의 100을 포기하면 미래에 얼마를 기대할 수 있는가"를 <b>시간선호</b>와 <b>불확실성</b>으로 할인해 지금의 100과 비교하는 것이다. 시간선호가 높으면 미래 산출을 크게 할인해 짧은 생산구조만 선택하고, 낮으면 덜 할인해 긴 생산구조도 감당한다. 그래서 시간선호는 자본 축적의 <b>조절 손잡이</b>다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 호페의 "문명화 과정" 선순환을 여섯 단계로 서술하라.</summary>
+        <div class="a"><b>정답:</b> ① 시간선호 하락 → ② 저축 증가 → ③ 자본 축적 → ④ 생산성 상승 → ⑤ 생활수준 개선과 완충 형성 → ⑥ 미래가 더 안정적으로 느껴짐 → 다시 ①. 각 단계가 다음 단계를 강화하는 자기 강화적 순환이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. 문명화 과정이 "대칭적"이라는 것은 무슨 뜻인가?</summary>
+        <div class="a"><b>정답:</b> 같은 바퀴가 반대 방향으로도 돈다는 뜻이다. 재산이 몰수되거나 폭력이 만연하거나 화폐 가치가 급락하면 → 미래가 불안해지고 → 시간선호가 오르고 → 저축이 사라지고 → 자본이 소모되고 → 생산성이 떨어지고 → 생활이 더 불안정해져 시간선호가 더 오른다. 문명의 축적과 붕괴는 같은 메커니즘의 양방향 회전이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 시간선호를 좌우하는 제도적 조건 네 가지는?</summary>
+        <div class="a"><b>정답:</b> ① <b>재산권</b>(5강) — 보장되면 낮아지고 몰수 위험이 있으면 높아진다. ② <b>화폐</b>(10·15강) — 가치가 유지되면 낮아지고 구매력이 계속 하락하면 높아진다. ③ <b>폭력의 부재</b>(16·17강) — 평화와 예측 가능한 법이 낮추고 전쟁·자의적 권력이 높인다. ④ <b>기대수명</b> — 길고 안정적일수록 낮아진다.</div>
+      </details>
     </div>
   </section>
 
@@ -152,12 +501,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>저축과 투자가 항상 자동으로 연결된다는 주장에 동의하는가? 은행이 대출을 꺼리거나 불확실성이 매우 클 때도 이 연결이 항상 성립할까?</li>
-        <li>"자본이 부와 빈곤의 격차를 설명하는 핵심 요인"이라는 주장은 제도(재산권, 법치)나 지리적 요인 등 다른 설명과 어떻게 종합될 수 있을까?</li>
-        <li>강의는 자본 소유를 "책임"으로 규정하는데, 상속된 자본이나 독점적 지위에서 나온 자본에도 이 논리가 똑같이 적용될까?</li>
-        <li>시간선호가 낮아지는 "문명화 과정"이 항상 일방향으로 진행되는 것은 아니다. 어떤 사회적·경제적 충격이 시간선호를 다시 높일 수 있을까?</li>
+        <li>저축과 투자가 항상 자동으로 연결된다는 주장에 동의하는가? 은행이 대출을 꺼리거나 불확실성이 매우 클 때, 그 단절은 "저축의 문제"인가 "제도의 문제"인가? 이 구분이 정책적으로 무엇을 바꾸는가?</li>
+        <li>"자본이 부와 빈곤의 격차를 설명하는 핵심 요인"이라는 주장은 제도(재산권·법치), 지리, 인적 자본 같은 다른 설명과 어떻게 종합될 수 있을까? 자본 자체가 제도의 결과라면, 진짜 원인은 어느 쪽인가?</li>
+        <li>강의는 자본 소유를 "책임"으로 규정한다. 상속받은 자본이나 규제로 보호받는 독점적 지위에서 나온 자본에도 네 가지 비용의 논리가 똑같이 적용될까? 적용되지 않는다면 그것은 자본인가 다른 무엇인가?</li>
+        <li>생산구조가 길수록 생산성이 높지만 금리 변화에 취약해진다. 그렇다면 "적정한 생산구조의 길이"를 판단할 수 있는 주체가 있을까? 없다면 그 판단은 무엇이 대신하는가?</li>
+        <li>문명화 과정이 항상 일방향은 아니다. 오늘날 시간선호를 다시 높이는 방향으로 작동하는 요인은 무엇이 있을까?</li>
+        <li>"모든 자본재는 포기된 소비"라면, 중앙은행이 창출한 신용으로 만들어진 자본재는 <b>누구의</b> 포기된 소비인가? 아무도 포기하지 않았다면 그 자본은 무엇으로 지탱되는가?</li>
+        <li>경제적 진부화 위험이 극도로 큰 산업(반도체, 소프트웨어)에서는 자본의 성격이 어떻게 달라질까? 그런 산업에서 이윤율이 높은 이유를 네 가지 비용으로 설명할 수 있는가?</li>
+        <li>자신의 일에서 "총 생산시간이 길어지지만 한계 생산시간이 짧아지는" 투자에 해당하는 것은 무엇인가? 그 투자를 미루고 있다면 그 이유는 시간선호인가, 불확실성인가?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의에서 다룬 "저축=투자 재원"이라는 논리는 10강(화폐)의 시간선호 논의, 15강(통화팽창) 논의와 직접 연결됩니다.</p>
+      <p class="quote">💡 학습 팁: 6강의 "저축 = 투자 재원" 논리는 10강(화폐), 13강(시간선호), 14~15강(신용과 통화팽창)에서 계속 소환됩니다. 특히 <b>"자본은 저축에서만 나온다"</b>는 명제를 기억해두면, 뒤에서 신용팽창이 왜 문제인지가 한 번에 이해됩니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        7강 <b>기술</b>은 6강의 짝입니다. 자본이 "얼마나 쌓였는가"의 문제라면 기술은 "그것을 어떻게 배치하는가"의 문제입니다. 핵심 질문은 <b>기술만으로 자본 없이 부를 만들 수 있는가</b>이며, 답이 아니오인 이유가 7강의 내용입니다.
+      </div>
     </div>
   </section>
 

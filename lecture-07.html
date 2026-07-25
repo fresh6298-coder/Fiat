@@ -2,80 +2,367 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 7강 기술</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 7강 · 기술</h1>
-    <div class="sub">비물질 자본 · 러다이트 오류 · 기술과 노예제의 종말 · 시장주도형 혁신 · 소프트웨어</div>
+    <div class="sub">비물질 자본 · 수확체감의 극복 · 러다이트 오류 · 기술과 노예제 · 비경쟁재 · 시장주도형 혁신</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 7강(<a href="https://www.youtube.com/watch?v=S1zwzegj_LI" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">7.0</span>기술 — 자본의 짝</h2>
+      <p class="lead">Technology: the counterpart of capital</p>
+      <p>6강은 <b>얼마나 많은 자본이 쌓였는가</b>를 다뤘습니다. 7강은 <b>그 자본을 어떻게 배치하는가</b>를 다룹니다. 두 개념은 짝을 이루며, 어느 한쪽만으로는 부가 생기지 않습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-1. 자본과 기술은 서로를 필요로 한다</caption>
+          <thead>
+            <tr><th style="width:26%">조합</th><th style="width:26%">결과</th><th>이유</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>자본만 있고 기술 없음</td><td>수확체감에 갇힘</td><td>같은 방식을 반복해봐야 추가 산출이 줄어듦</td></tr>
+            <tr><td>기술만 있고 자본 없음</td><td>실현되지 않음</td><td>설계도만으로는 아무것도 생산되지 않음</td></tr>
+            <tr><td><b>자본 + 기술</b></td><td><b>지속적 생산성 상승</b></td><td>새 방식이 자본 투자를 다시 생산적으로 만듦</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 강의의 핵심 명제는 하나입니다 — <b>아이디어는 희소하지 않다.</b> 이 강좌에서 다루는 다른 모든 것(시간·노동·자본·에너지)은 희소하지만, 기술만은 예외입니다. 그리고 그 예외성이 장기 성장의 근원입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7.1</span>기술이란 무엇인가 — 비물질 자본</h2>
+      <p class="lead">Technology as non-physical capital</p>
+      <p>기술은 기계가 아닙니다. 기술은 <b>생산이 일어나기 전에 행위자의 머릿속에 있는 계획</b>입니다.</p>
+      <p class="quote">레시피는 요리가 아니다. 그러나 레시피 없이는 요리가 나오지 않는다.</p>
+      <p>이 정의는 4강의 미제스 생산 정의(<b>이성의 설계에 따라 주어진 것을 변형하는 것</b>)와 정확히 맞물립니다. "이성의 설계"에 해당하는 부분이 바로 기술입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-2. 물리적 자본과 기술의 차이</caption>
+          <thead>
+            <tr><th style="width:22%">항목</th><th style="width:32%">물리적 자본재</th><th>기술(비물질 자본)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>존재 형태</td><td>물리적 실체</td><td>정보·계획·지식</td></tr>
+            <tr><td>희소성</td><td><b>희소함</b> — 하나를 쓰면 다른 데 못 씀</td><td><b>희소하지 않음</b> — 동시에 무한히 쓸 수 있음</td></tr>
+            <tr><td>복제 비용</td><td>새로 만드는 만큼의 비용</td><td>거의 0</td></tr>
+            <tr><td>감가상각</td><td>물리적으로 마모됨</td><td>마모되지 않음 (다만 진부화는 있음)</td></tr>
+            <tr><td>수확체감</td><td>같은 것을 늘리면 체감</td><td><b>체감을 우회시켜 주는 요인</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>수확체감과 그 돌파</h3>
+      <p>6강의 어부로 돌아가 봅시다. 낚싯대가 하나 있으면 생산성이 크게 오릅니다. 두 개면 조금 더 낫습니다. 그런데 스무 개째 낚싯대는 아무 소용이 없습니다. 손이 두 개뿐이기 때문입니다. 이것이 <b>수확체감(diminishing returns)</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-3. 자본만 늘릴 때 vs 기술이 개입할 때</caption>
+          <thead>
+            <tr><th style="width:24%">상황</th><th style="width:30%">추가 낚싯대 한 개의 효과</th><th>결론</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>낚싯대 1 → 2개</td><td>어느 정도 증가</td><td>아직 여지가 있음</td></tr>
+            <tr><td>낚싯대 5 → 6개</td><td>거의 0</td><td>수확체감의 벽</td></tr>
+            <tr><td><b>그물이라는 새 아이디어 등장</b></td><td>—</td><td><b>같은 자본이 전혀 다른 배치로 재구성됨. 벽이 옮겨감</b></td></tr>
+            <tr><td><b>배 + 소나 + 냉동 설비</b></td><td>—</td><td>벽이 또 옮겨감. 이 과정이 무한히 반복될 수 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">핵심 정리</span>
+        기술은 수확체감을 <b>없애지</b> 않습니다. 새로운 기술 안에서도 다시 수확체감이 나타납니다. 기술이 하는 일은 <b>수확체감의 벽을 계속 뒤로 밀어내는 것</b>입니다. 그래서 자본만으로는 성장이 언젠가 멈추지만, 기술이 함께 가면 멈추지 않습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7.2</span>러다이트 오류 — 기술은 일자리를 없애는가</h2>
+      <p class="lead">The Luddite fallacy</p>
+      <p>19세기 초 영국의 <b>러다이트</b> 운동은 방직기계를 부수며 저항했습니다. 그 두려움 — 기계가 인간의 일자리를 영구히 빼앗는다는 두려움 — 은 그 뒤 200년 동안 형태만 바꿔 반복되어 왔습니다.</p>
+
+      <h3>실증적 반박</h3>
+      <p>가장 단순한 반박은 사실 확인입니다. 산업화가 시작된 지 200년이 지난 지금, 영국의 <b>고용 인구는 역사상 어느 때보다도 많습니다.</b> 기계는 그 200년 내내 도입되었는데도 그렇습니다.</p>
+
+      <h3>이론적 반박 — 왜 그런가</h3>
+      <p>단지 데이터가 그렇다는 것이 아니라, <b>그럴 수밖에 없는 이유</b>가 있습니다. 세 겹의 논거가 앞선 강의에서 이미 준비되어 있습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-4. 러다이트 오류에 대한 세 겹의 반박</caption>
+          <thead>
+            <tr><th style="width:22%">논거</th><th style="width:14%">출처</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 인간의 필요는 무한하다</b></td><td>2강</td>
+              <td>한 층위의 필요가 채워지면 다음 층위가 나타납니다. 채워지지 않은 필요가 언제나 남아 있으므로, 그것을 채울 일이 언제나 남아 있습니다.</td>
+            </tr>
+            <tr>
+              <td><b>② 노동은 비특정적이다</b></td><td>4강</td>
+              <td>기계는 용도가 사라지면 고철이 되지만, 인간은 배우고 옮기고 다시 배웁니다. 사라진 직무의 노동은 재배치됩니다.</td>
+            </tr>
+            <tr>
+              <td><b>③ 기계는 MRP를 올린다</b></td><td>4 · 6강</td>
+              <td>기계는 노동을 <b>대체</b>하는 것이 아니라 노동의 <b>한계수입생산을 끌어올립니다.</b> 그래서 기계는 임금 하락이 아니라 임금 상승의 원천입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>운송의 역사가 보여주는 것</h3>
+      <p>가장 명료한 사례는 운송입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-5. 운송 기술의 발전과 "일자리"의 변화</caption>
+          <thead>
+            <tr><th style="width:26%">단계</th><th style="width:24%">사라진 일</th><th>생겨난 일</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>등짐 → 바퀴</td><td>짐꾼</td><td>수레 제작, 바퀴 제작, 도로</td></tr>
+            <tr><td>수레 → 말·마차</td><td>수레 끌기</td><td>마부, 마구간, 사육, 편자공</td></tr>
+            <tr><td>마차 → 기차·자동차</td><td>마부, 편자공</td><td>기관사, 정비, 정유, 도로·철도 건설, 물류</td></tr>
+            <tr><td>자동차 → 항공·컨테이너</td><td>일부 육상 운송</td><td>항공, 항만, 국제 물류, 통관, 공급망 관리</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>여기서 결정적인 통찰이 나옵니다.</p>
+      <p class="quote">사람들이 원하는 것은 <b>어떤 방식으로 일하는가</b>가 아니라, 그 일이 충족시키는 <b>필요</b> 그 자체다. 우리가 원하는 것은 마부가 아니라 <b>이동</b>이다.</p>
+      <p>즉 "일자리"를 목적으로 놓는 순간 논의가 뒤집힙니다. 일자리는 목적이 아니라 <b>필요를 충족시키는 수단</b>입니다. 같은 필요를 더 적은 노동으로 충족시킬 수 있게 되면, 남은 노동은 <b>아직 충족되지 않은 다른 필요</b>로 갑니다. 그것이 바로 사회가 부유해진다는 말의 뜻입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">그러나 전환 비용은 실재한다</span>
+        위 논증은 <b>총량</b>에 대한 것이지 개인에 대한 것이 아닙니다. 마차 편자공이 자동차 정비공으로 옮겨가는 데는 시간·비용·고통이 실제로 듭니다. 이 강좌의 논지는 그 고통이 없다는 것이 아니라, 그것이 <b>일시적 전환 비용</b>이지 영구적 실업의 원인이 아니라는 것입니다. 다만 전환이 얼마나 빠르고 덜 아프게 이뤄지는지는 자본 축적의 속도와 제도의 유연성에 달려 있으며, 이 부분은 강의가 상대적으로 짧게 다루는 지점입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7.3</span>기술은 왜 노예제를 무의미하게 만들었는가</h2>
+      <p class="lead">Technology and the economic end of slavery</p>
+      <p>산업화가 진행된 곳마다 노예제가 빠르게 폐지되었습니다. 도덕적 각성이 결정적이었지만, 강의는 여기에 <b>경제적 논리</b>가 함께 작동했다고 봅니다.</p>
+
+      <h3>완력에서 지능·협조로</h3>
+      <p>노동의 성격이 바뀌었습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-6. 노동의 성격 변화와 강제의 경제성</caption>
+          <thead>
+            <tr><th style="width:22%">항목</th><th style="width:30%">완력 중심 노동</th><th>지능·협조 중심 노동</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>필요한 것</td><td>물리적 힘과 시간</td><td>판단·주의·숙련·성실</td></tr>
+            <tr><td>감시 가능성</td><td>비교적 쉬움 (일한 양이 보임)</td><td><b>거의 불가능</b> (성의는 감시로 확인 불가)</td></tr>
+            <tr><td>다루는 자본의 가치</td><td>낮음 (곡괭이, 삽)</td><td><b>매우 높음</b> (기계, 설비)</td></tr>
+            <tr><td>불만이 만드는 손실</td><td>작음 — 게으름 정도</td><td><b>파괴적</b> — 값비싼 설비 손상</td></tr>
+            <tr><td>강제 노동의 경제성</td><td>가능</td><td><b>불가능</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">핵심 논리</span>
+        노동자 한 명이 다루는 자본이 비싸질수록, 그 노동자의 <b>협조와 신뢰</b>가 결정적으로 중요해집니다. 강제로 부려지는 사람은 자기 노동력 수십 년치 가치를 지닌 기계를 망가뜨릴 수 있고, 그럴 유인도 있습니다. 반면 보수를 받고 자발적으로 일하는 사람은 그 기계가 잘 돌아가는 것이 자기 이익이기도 합니다. <b>자본이 쌓일수록 강제는 비싸지고 자발성은 싸집니다.</b>
+      </div>
+
+      <p>여기에 4강의 MRP 논리를 겹치면 그림이 완성됩니다. 자본이 쌓이면 자유로운 노동자의 MRP가 급등하고, 그만큼 임금을 지불해도 여전히 이익이 남습니다. 즉 자본 축적은 <b>자유 노동을 강제 노동보다 유리하게 만드는</b> 방향으로 작동합니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7.4</span>아이디어는 희소하지 않다</h2>
+      <p class="lead">Ideas are non-rival</p>
+      <p>이 절이 7강의 이론적 심장입니다. 2강에서 배운 경제재의 정의를 떠올려 봅시다 — 경제재란 <b>수요가 이용 가능량보다 많은 것</b>입니다. 아이디어는 이 정의를 충족하지 않습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-7. 경쟁재와 비경쟁재</caption>
+          <thead>
+            <tr><th style="width:22%">구분</th><th style="width:30%">정의</th><th style="width:20%">사례</th><th>내가 쓰면</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>경쟁재</b><br>(rival good)</td>
+              <td>한 사람이 쓰면 다른 사람이 쓸 수 없음</td>
+              <td>빵, 토지, 시간, 원유</td>
+              <td>남이 못 씀 → 배분 문제 발생</td>
+            </tr>
+            <tr>
+              <td><b>비경쟁재</b><br>(non-rival good)</td>
+              <td>동시에 무한히 많은 사람이 쓸 수 있음</td>
+              <td>바퀴, 수학 정리, 레시피, 코드</td>
+              <td><b>남도 그대로 쓸 수 있음</b> → 배분 문제 없음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>바퀴를 만드는 법을 내가 안다고 해서 발명자가 그 지식을 잃지는 않습니다. 아이디어는 <b>쓸수록 줄지 않고, 퍼질수록 총량이 커집니다.</b> 이것이 왜 중요한가 하면 —</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-8. 왜 기술만이 장기 성장의 동력인가</caption>
+          <thead>
+            <tr><th style="width:22%">경제화 수단</th><th style="width:16%">희소한가</th><th>장기적 한계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>노동</td><td>예</td><td>인구·시간에 물리적 상한</td></tr>
+            <tr><td>토지·재산</td><td>예</td><td>물리적으로 유한</td></tr>
+            <tr><td>자본</td><td>예</td><td>수확체감에 부딪힘</td></tr>
+            <tr><td>에너지</td><td>예</td><td>추출·변환에 시간과 자본이 듦</td></tr>
+            <tr><td><b>기술(아이디어)</b></td><td><b>아니오</b></td><td><b>원리적 상한이 없음</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>인구와 혁신 — 크레머의 관찰</h3>
+      <p>경제학자 마이클 크레머의 연구는 장기 역사에서 <b>인구가 많은 사회일수록 더 빠르게 성장했다</b>는 관찰을 제시합니다. 강의는 이를 아이디어의 비경쟁성으로 설명합니다.</p>
+      <ol class="steps">
+        <li>사람이 많을수록 새로운 아이디어를 내는 사람도 많아진다</li>
+        <li>아이디어는 비경쟁재이므로, 한 사람의 발명이 <b>모두에게</b> 이익이 된다</li>
+        <li>따라서 인구는 "나눠 먹을 입"이 아니라 <b>문제를 푸는 머리</b>다</li>
+      </ol>
+      <p>이것은 3강의 사이먼과 정확히 같은 논지입니다 — 인구 증가가 자원을 고갈시키는 것이 아니라 <b>궁극의 자원</b>을 늘린다는 것입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">이 논지의 한계도 함께 볼 것</span>
+        인구만으로는 설명되지 않는 부분이 큽니다. 인구가 비슷하거나 훨씬 많은데도 혁신 수준이 크게 다른 나라들이 있기 때문입니다. 아이디어가 비경쟁재라는 것은 <b>잠재력</b>에 대한 명제이고, 그 잠재력이 실현되려면 재산권(5강), 자본(6강), 시장의 검증(11강)이 함께 있어야 합니다. 인구는 필요조건에 가깝지 충분조건은 아닙니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7.5</span>혁신은 과학이 아니라 시장이 이끈다</h2>
+      <p class="lead">Market-driven innovation vs. the linear model of science</p>
+      <p>널리 퍼진 통념이 있습니다 — <b>선형 모델</b>입니다.</p>
+      <p class="quote">기초 과학의 발견 → 엔지니어의 응용 → 기술 혁신 → 경제 성장</p>
+      <p>강의는 실제 역사가 자주 이 순서의 <b>반대</b>였다고 주장합니다(테런스 킬리의 연구를 인용).</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-9. 선형 모델이 뒤집힌 사례들</caption>
+          <thead>
+            <tr><th style="width:22%">사례</th><th style="width:34%">통념</th><th>실제 순서</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>증기기관</b></td>
+              <td>열역학 이론이 증기기관을 낳았다</td>
+              <td>현장 기술자들이 물 퍼내기 문제를 풀며 먼저 기관을 만들었고, <b>열역학은 이미 돌아가던 기관을 설명하기 위해 나중에 정립</b>되었다</td>
+            </tr>
+            <tr>
+              <td><b>비행</b></td>
+              <td>공기역학 이론이 비행기를 낳았다</td>
+              <td>라이트 형제가 시행착오로 먼저 날았다. 당시 저명한 과학자들 중에는 <b>인간의 동력 비행은 불가능하다</b>고 주장한 이들도 있었다</td>
+            </tr>
+            <tr>
+              <td><b>야금·농업</b></td>
+              <td>화학·생물학이 먼저였다</td>
+              <td>수천 년의 경험적 시행착오가 먼저였고, 과학적 설명은 훨씬 뒤에 붙었다</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>그렇다면 혁신은 어떻게 일어나는가</h3>
+      <p>강의가 제시하는 대안 모델은 <b>기업가적 시행착오</b>입니다.</p>
+
+      <ol class="steps">
+        <li><b>충족되지 않은 필요</b>가 시장에 존재한다 (소비자의 주관적 평가 — 2강)</li>
+        <li>기업가가 그 필요를 채울 방법을 <b>추측</b>한다 (아직 아무도 모름)</li>
+        <li>자본을 투입해 시도한다 (6강 — 저축이 필요하며, 실패하면 잃는다)</li>
+        <li>시장이 <b>이윤 또는 손실</b>로 판정한다</li>
+        <li>이윤이 났다면 그것은 "사람들이 실제로 원하는 것을 만들었다"는 <b>검증</b>이다</li>
+      </ol>
+
+      <div class="callout">
+        <span class="lbl">"혁신"의 정의</span>
+        이 모델에서 혁신은 <b>새롭고 기발한 것</b>이 아닙니다. 새롭고 기발했지만 아무도 원하지 않은 것은 혁신이 아니라 <b>낭비된 자본</b>입니다. 혁신이란 <b>시장의 검증을 통과한 새로운 방법</b>입니다. 이윤은 그 검증의 성적표이며, 손실도 마찬가지로 정보를 담고 있습니다 — "이 방향은 아니다"라는 정보입니다.
+      </div>
+
+      <p>이 관점은 11강(시장)의 계산 논쟁으로 곧장 이어집니다. 어떤 기술이 가치 있는지는 <b>미리 알 수 없고</b>, 실제 시도와 이윤·손실을 통해서만 드러납니다. 중앙에서 계획한다는 것은 이 발견 과정 자체를 건너뛰겠다는 뜻이고, 그것이 왜 불가능한지가 11강의 주제입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">공정하게 볼 지점</span>
+        선형 모델 비판은 산업혁명기 사례에는 잘 맞지만, 현대의 반도체·의약품·항공우주에서는 <b>기초 이론이 없으면 시작조차 불가능한</b> 경우가 많습니다. 더 정확한 그림은 둘 중 하나를 고르는 것이 아니라, 과학과 시장이 <b>양방향으로 서로를 끌어당기는</b> 관계로 보는 것일 수 있습니다. 강의의 핵심 주장은 "과학이 무의미하다"가 아니라, <b>어느 방향이 가치 있는지를 판정하는 것은 이론이 아니라 시장</b>이라는 것으로 읽는 편이 정확합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7.6</span>소프트웨어 — 가장 순수한 기술재</h2>
+      <p class="lead">Software as the purest technological good</p>
+      <p>소프트웨어는 이 강의의 모든 개념이 극단적 형태로 실현된 사례입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-10. 소프트웨어가 기술의 성질을 극대화하는 방식</caption>
+          <thead>
+            <tr><th style="width:26%">기술의 성질</th><th>소프트웨어에서의 모습</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>비물질성</td><td>물리적 실체가 전혀 없는 <b>순수한 정보</b></td></tr>
+            <tr><td>비경쟁성</td><td>복제 비용이 사실상 0. 백만 명이 동시에 써도 줄지 않음</td></tr>
+            <tr><td>전달 가능성</td><td>지구 반대편으로 즉시 이동. 물류·관세·부패 없음</td></tr>
+            <tr><td>자본의 지휘</td><td>기계에 정확한 지시를 내려 <b>같은 하드웨어에서 전혀 다른 산출</b>을 뽑아냄</td></tr>
+            <tr><td>감가상각 없음</td><td>마모되지 않음. 다만 <b>진부화</b>는 매우 빠름</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>같은 컴퓨터가 소프트웨어에 따라 계산기가 되기도 하고, 설계 도구가 되기도 하고, 통신망이 되기도 합니다. 물리적 자본은 하나도 바뀌지 않았는데 산출이 완전히 달라집니다. 이것이 <b>기술이 곧 배치의 문제</b>라는 §7.0의 명제를 가장 선명하게 보여줍니다.</p>
+
+      <div class="callout">
+        <span class="lbl">18강으로 가는 다리</span>
+        이 관점은 강좌의 마지막을 겨냥합니다. 만약 소프트웨어가 물리적 제약 없이 규칙을 정확히 집행할 수 있다면, <b>화폐라는 제도 자체를 소프트웨어로 구현할 수 있는가</b>라는 질문이 생깁니다. 10강(화폐)에서 화폐의 조건을 배우고, 15강에서 그 조건이 어떻게 무너지는지를 본 뒤, 18강에서 이 질문으로 돌아옵니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">7.7</span>정리 — 7강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 7</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-11. 7강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>기술은 비물질 자본이다</td><td>생산 이전에 존재하는 계획</td><td>8강 에너지 · 11강 시장</td></tr>
+            <tr><td>기술은 수확체감의 벽을 민다</td><td>없애지는 않지만 계속 뒤로 밀어냄</td><td>18강 장기 성장</td></tr>
+            <tr><td>러다이트 오류</td><td>일자리는 목적이 아니라 필요 충족의 수단</td><td>9강 무역(같은 논리의 국제판)</td></tr>
+            <tr><td>자본이 쌓이면 강제가 비싸진다</td><td>협조와 신뢰의 가치 상승</td><td>16강 폭력 · 12강 자본주의</td></tr>
+            <tr><td>아이디어는 비경쟁재다</td><td>희소하지 않은 유일한 경제화 수단</td><td>장기 성장의 근원</td></tr>
+            <tr><td>혁신은 시장이 판정한다</td><td>이윤·손실이 검증 장치</td><td><b>11강 시장 · 계산 논쟁</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        8강 <b>에너지와 권력</b>은 기술과 자본이 실제로 작동하려면 무엇이 필요한지를 다룹니다. 아무리 좋은 설계도와 기계가 있어도 그것을 <b>움직일 힘</b>이 없으면 아무 일도 일어나지 않습니다. 인류가 자기 근육에서 벗어나 얼마나 많은 에너지를 지휘하게 되었는지가 곧 생활수준이라는 것이 8강의 논지입니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>기술이란 무엇인가: 비물질 자본</h2>
@@ -86,14 +373,14 @@
     <div class="card">
       <h2><span class="num">2</span>기술은 일자리를 없애지 않는다: 러다이트의 오류</h2>
       <p class="lead">The Luddite fallacy</p>
-      <p>기계가 일자리를 빼앗는다는 두려움은 마르크스부터 러다이트 운동(공장 기계를 파괴한 19세기 노동자 집단)까지 이어져왔지만, 강의는 200년이 지난 지금 영국의 고용 인구가 오히려 역사상 최대라는 사실을 근거로 이를 반박합니다. <b>기계는 노동을 대체하는 게 아니라 노동의 생산성을 높인다</b>는 것입니다. 인간의 시간은 늘 희소하고 다양한 용도로 재배치 가능하기 때문에(4강의 노동의 비특정성), 수요는 사라지지 않고 더 생산적인 형태로 옮겨갑니다.</p>
-      <p>운송 산업을 예로 들면: 사람을 등에 업고 나르던 일 → 바퀴 → 말과 수레 → 자동차·기차·트럭·비행기로 발전하면서, 일자리가 사라진 게 아니라 <b>같은 서비스(운송)를 훨씬 더 생산적인 방식으로 제공하는 일자리</b>로 바뀌었습니다. 즉 우리는 어떤 특정한 "일하는 방식"을 원하는 게 아니라, 그 일이 만족시키는 필요(예: 운송 자체) 를 원한다는 것이 핵심입니다.</p>
+      <p>기계가 일자리를 빼앗는다는 두려움은 러다이트 운동(공장 기계를 파괴한 19세기 노동자 집단) 이래 계속 이어져왔지만, 강의는 200년이 지난 지금 영국의 고용 인구가 오히려 역사상 최대라는 사실을 근거로 이를 반박합니다. <b>기계는 노동을 대체하는 게 아니라 노동의 생산성을 높인다</b>는 것입니다. 인간의 시간은 늘 희소하고 다양한 용도로 재배치 가능하기 때문에(4강의 노동의 비특정성), 수요는 사라지지 않고 더 생산적인 형태로 옮겨갑니다.</p>
+      <p>운송 산업을 예로 들면: 사람을 등에 업고 나르던 일 → 바퀴 → 말과 수레 → 자동차·기차·트럭·비행기로 발전하면서, 일자리가 사라진 게 아니라 <b>같은 서비스(운송)를 훨씬 더 생산적인 방식으로 제공하는 일자리</b>로 바뀌었습니다. 즉 우리는 어떤 특정한 "일하는 방식"을 원하는 게 아니라, 그 일이 만족시키는 필요(예: 운송 자체)를 원한다는 것이 핵심입니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">3</span>기술이 노예제를 경제적으로 무의미하게 만든 이유</h2>
       <p class="lead">Technology and the end of slavery</p>
-      <p>산업화가 진행된 곳마다 노예제가 빠르게 폐지되었습니다. 강의는 이를 도덕적 각성뿐 아니라 <b>경제적 논리</b>로도 설명합니다. 기계가 값비싸질수록, 그 기계를 다루는 노동자의 <b>협조와 신뢰</b>가 훨씬 중요해집니다. 화난 노예는 자기 노동력의 100년치 가치를 가진 기계를 망가뜨릴 수 있지만, 보수를 받는 자발적 노동자는 그럴 유인이 없습니다. 그래서 일이 "완력(bronze)"보다 "지능과 협조(brains)"의 문제가 될수록, 강제 노동은 비경제적이 됩니다.</p>
+      <p>산업화가 진행된 곳마다 노예제가 빠르게 폐지되었습니다. 강의는 이를 도덕적 각성뿐 아니라 <b>경제적 논리</b>로도 설명합니다. 기계가 값비싸질수록, 그 기계를 다루는 노동자의 <b>협조와 신뢰</b>가 훨씬 중요해집니다. 화난 노예는 자기 노동력의 수십 년치 가치를 가진 기계를 망가뜨릴 수 있지만, 보수를 받는 자발적 노동자는 그럴 유인이 없습니다. 그래서 일이 "완력"보다 "지능과 협조"의 문제가 될수록, 강제 노동은 비경제적이 됩니다.</p>
     </div>
 
     <div class="card">
@@ -104,28 +391,53 @@
 
     <div class="card">
       <h2><span class="num">5</span>혁신은 과학이 아니라 시장이 이끈다</h2>
-      <p class="lead">Market-driven innovation vs. the "linear model of science"</p>
-      <p>흔히 "과학자의 발견 → 엔지니어의 응용 → 기술 혁신"이라는 순서(선형 모델)로 생각하지만, 강의는 실제 역사는 정반대인 경우가 많다고 주장합니다. 증기기관을 발명한 것은 과학 이론이 아니라, 문제를 해결하려던 현장 기술자들이었고, <b>열역학 법칙은 오히려 이미 작동하던 증기기관을 설명하기 위해 나중에 정립</b>되었다는 것입니다(테런스 킬리의 연구 인용). 라이트 형제가 처음 비행에 성공했을 때도 저명한 과학자들은 비행이 불가능하다고 주장했습니다. 즉 <b>시장의 필요에 대응하는 기업가적 시행착오</b>가 혁신을 이끌고, 그 혁신이 시장의 검증(이윤)을 통과해야 비로소 "혁신"으로 인정받는다는 것이 강의의 핵심 주장입니다.</p>
+      <p class="lead">Market-driven innovation vs. the linear model of science</p>
+      <p>흔히 "과학자의 발견 → 엔지니어의 응용 → 기술 혁신"이라는 순서(선형 모델)로 생각하지만, 강의는 실제 역사는 정반대인 경우가 많다고 주장합니다. 증기기관을 발명한 것은 과학 이론이 아니라 문제를 해결하려던 현장 기술자들이었고, <b>열역학 법칙은 오히려 이미 작동하던 증기기관을 설명하기 위해 나중에 정립</b>되었다는 것입니다(테런스 킬리의 연구 인용). 라이트 형제가 처음 비행에 성공했을 때도 당시 저명한 과학자들 중에는 비행이 불가능하다고 주장한 이들이 있었습니다. 즉 <b>시장의 필요에 대응하는 기업가적 시행착오</b>가 혁신을 이끌고, 그 혁신이 시장의 검증(이윤)을 통과해야 비로소 "혁신"으로 인정받는다는 것이 강의의 핵심 주장입니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">6</span>소프트웨어: 가장 순수한 형태의 기술재</h2>
       <p class="lead">Software as the purest technological good</p>
-      <p>소프트웨어는 물리적 형태가 없는 순수한 정보(코드)로, 기계에 정확한 지시를 내려 원하는 대로 동작하게 만듭니다. 복제 비용이 거의 없고(비경쟁재), 전 세계 어디로든 쉽게 전달할 수 있어, 강의는 소프트웨어를 <b>인류가 만든 기술적 성취의 정점</b>에 가까운 형태로 봅니다. (이 주제는 18강에서 비트코인을 "화폐의 소프트웨어적 대안"으로 연결짓는 논의로 이어집니다.)</p>
+      <p>소프트웨어는 물리적 형태가 없는 순수한 정보(코드)로, 기계에 정확한 지시를 내려 원하는 대로 동작하게 만듭니다. 복제 비용이 거의 없고(비경쟁재), 전 세계 어디로든 쉽게 전달할 수 있어, 강의는 소프트웨어를 <b>인류가 만든 기술적 성취의 정점</b>에 가까운 형태로 봅니다. (이 주제는 18강에서 화폐를 소프트웨어로 구현하는 문제로 연결됩니다.)</p>
     </div>
 
   </section>
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">기술 (Technology)</div><div class="d">생산 행위 이전에 존재하는 계획·아이디어. 비물질적이며 비희소적인 자본 형태.</div></div>
-        <div class="term"><div class="t">수확체감 (Diminishing Returns)</div><div class="d">기술 개선 없이 같은 자본을 계속 늘려도 생산성 증가가 점점 둔화되는 현상.</div></div>
-        <div class="term"><div class="t">러다이트 오류 (Luddite Fallacy)</div><div class="d">기계가 일자리를 영구적으로 파괴한다는 잘못된 믿음. 실제로는 생산성을 높여 더 나은 일자리를 만듦.</div></div>
-        <div class="term"><div class="t">비경쟁재 (Non-rival Good)</div><div class="d">한 사람이 사용해도 다른 사람의 사용 가능성이 줄지 않는 재화. 아이디어·소프트웨어가 대표적.</div></div>
-        <div class="term"><div class="t">선형 과학 모델</div><div class="d">과학적 발견이 기술 혁신으로 이어진다는 통념. 강의는 실제로는 반대 순서가 흔하다고 반박.</div></div>
-        <div class="term"><div class="t">노동의 브론즈 vs 브레인</div><div class="d">완력(bronze) 중심 노동에서 지능·협조(brains) 중심 노동으로 옮겨가면서 강제노동이 비경제적이 됨.</div></div>
+        <div class="term"><div class="t">기술 (Technology)</div><div class="d">생산 행위 이전에 존재하는 계획·아이디어. 미제스의 생산 정의에서 "이성의 설계"에 해당하는 부분.</div></div>
+        <div class="term"><div class="t">비물질 자본</div><div class="d">물리적 실체가 없으면서 생산성을 높이는 자본. 마모되지 않고 복제 비용이 거의 0이다.</div></div>
+        <div class="term"><div class="t">수확체감 (Diminishing Returns)</div><div class="d">기술 개선 없이 같은 자본을 계속 늘려도 추가 산출이 점점 줄어드는 현상.</div></div>
+        <div class="term"><div class="t">수확체감의 벽 이동</div><div class="d">기술은 수확체감을 없애지 않고, 그 벽을 계속 뒤로 밀어낸다는 개념.</div></div>
+        <div class="term"><div class="t">러다이트 오류 (Luddite Fallacy)</div><div class="d">기계가 일자리를 영구히 파괴한다는 믿음. 일자리를 목적으로 착각한 데서 오는 오류.</div></div>
+        <div class="term"><div class="t">전환 비용 (Transition Cost)</div><div class="d">기술 변화로 특정 직무가 사라질 때 개인이 실제로 치르는 재훈련·이동의 비용. 총량 논증과 별개로 실재한다.</div></div>
+        <div class="term"><div class="t">경쟁재 (Rival Good)</div><div class="d">한 사람이 쓰면 다른 사람이 쓸 수 없는 재화. 빵·토지·시간이 여기 속한다.</div></div>
+        <div class="term"><div class="t">비경쟁재 (Non-rival Good)</div><div class="d">동시에 무한히 많은 사람이 쓸 수 있는 재화. 아이디어·수학 정리·코드가 대표적.</div></div>
+        <div class="term"><div class="t">선형 과학 모델</div><div class="d">기초 과학 → 응용 → 혁신의 순서로 진보가 일어난다는 통념. 강의는 반대 순서의 사례가 많다고 반박한다.</div></div>
+        <div class="term"><div class="t">기업가적 시행착오</div><div class="d">충족되지 않은 필요를 추측해 자본을 걸고 시도하고, 이윤·손실로 판정받는 발견 과정.</div></div>
+        <div class="term"><div class="t">혁신 (Innovation)</div><div class="d">새롭고 기발한 것이 아니라, <b>시장의 검증을 통과한</b> 새로운 방법. 아무도 원하지 않은 새로움은 낭비된 자본이다.</div></div>
+        <div class="term"><div class="t">완력에서 지능·협조로</div><div class="d">노동의 성격이 물리적 힘에서 판단·주의·숙련으로 옮겨가면서 강제 노동이 비경제적이 되는 변화.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 7-12. 7강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>마이클 크레머</b><br>(Michael Kremer)</td><td>개발경제학</td><td>장기 역사에서 인구가 많은 사회일수록 성장이 빨랐다는 관찰. 아이디어의 비경쟁성 논거로 인용된다.</td></tr>
+            <tr><td><b>테런스 킬리</b><br>(Terence Kealey)</td><td>과학정책 연구자</td><td>선형 과학 모델 비판. 기술이 과학을 앞선 역사적 사례들의 근거.</td></tr>
+            <tr><td><b>라이트 형제</b><br>(Wright brothers)</td><td>항공 개척자</td><td>이론이 아니라 시행착오로 먼저 성공한 사례. 당대 권위와 실제 성취의 어긋남을 보여준다.</td></tr>
+            <tr><td><b>줄리안 사이먼</b><br>(Julian Simon)</td><td>3강에서 등장</td><td>인구를 "먹을 입"이 아니라 "문제 푸는 머리"로 보는 관점의 원류.</td></tr>
+            <tr><td><b>러다이트</b><br>(Luddites)</td><td>19세기 초 영국</td><td>기계 파괴 운동. 기술 공포의 원형이자 §7.2의 논박 대상.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -134,12 +446,96 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 기술이 "수확체감을 피하게 해주는 요인"이라는 말의 의미는?</summary><div class="a"><b>정답:</b> 같은 방식의 자본 투자는 결국 생산성 증가가 둔화되지만, 새로운 기술(더 나은 방법)은 자본 투자를 다시 생산적으로 만들어 수확체감을 극복하게 해준다는 뜻.</div></details>
-      <details class="q"><summary>Q2. 러다이트 운동이 틀렸다는 근거로 강의가 제시하는 실증적 사실은?</summary><div class="a"><b>정답:</b> 산업화 이후 200년이 지난 오늘날, 영국의 고용 인구가 역사상 어느 때보다도 많다는 사실. 기계는 일자리를 없앤 게 아니라 더 생산적인 일자리로 바꿨다.</div></details>
-      <details class="q"><summary>Q3. 기술 발전이 노예제를 경제적으로 무의미하게 만든 이유는?</summary><div class="a"><b>정답:</b> 기계가 비싸질수록 그것을 다루는 노동자의 협조와 신뢰가 중요해지는데, 강제로 부리는 노예는 비싼 기계를 파손할 유인이 있어 위험하고 비경제적이기 때문.</div></details>
-      <details class="q"><summary>Q4. 왜 기술(아이디어)만이 장기적으로 수확체감에서 자유로운가?</summary><div class="a"><b>정답:</b> 노동·자본·에너지 등은 모두 희소하지만 아이디어는 비경쟁재라 복제해도 원래 소유자에게서 빼앗기지 않으며, 계속 생산성을 밀어올릴 수 있기 때문.</div></details>
-      <details class="q"><summary>Q5. "선형 과학 모델"에 대해 강의가 제시하는 반박 사례는?</summary><div class="a"><b>정답:</b> 증기기관은 과학 이론(열역학)에서 나온 게 아니라 현장 기술자들의 시행착오에서 나왔고, 열역학 법칙은 오히려 이미 작동하던 증기기관을 설명하기 위해 나중에 정립되었다.</div></details>
-      <details class="q"><summary>Q6. 강의가 소프트웨어를 "가장 순수한 형태의 기술재"로 보는 이유는?</summary><div class="a"><b>정답:</b> 물리적 형태가 없고 복제 비용이 거의 없으며(비경쟁재), 전 세계 어디로든 쉽게 전달되어 기계의 생산성을 극대화하는 순수한 정보이기 때문.</div></details>
+
+      <details class="q">
+        <summary>Q1. 기술의 정의는? 이것이 4강의 생산 정의와 어떻게 연결되는가?</summary>
+        <div class="a"><b>정답:</b> 기술은 기계가 아니라 <b>생산이 일어나기 전에 행위자의 머릿속에 있는 계획</b>이다. 미제스는 생산을 "이성의 설계에 따라 주어진 것을 변형하는 것"으로 정의했는데, 여기서 <b>"이성의 설계"에 해당하는 부분이 곧 기술</b>이다. 레시피는 요리가 아니지만 레시피 없이는 요리가 나오지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 자본과 기술 중 하나만 있을 때 각각 어떤 일이 벌어지는가?</summary>
+        <div class="a"><b>정답:</b> 자본만 있고 기술이 없으면 <b>수확체감에 갇힌다</b> — 같은 방식을 반복해봐야 추가 산출이 줄어든다. 기술만 있고 자본이 없으면 <b>실현되지 않는다</b> — 설계도만으로는 아무것도 생산되지 않는다. 둘이 함께 있을 때만 지속적 생산성 상승이 가능하다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. 기술이 "수확체감을 피하게 해준다"는 말은 정확히 어떤 뜻인가?</summary>
+        <div class="a"><b>정답:</b> 기술은 수확체감을 <b>없애지 않는다.</b> 새 기술 안에서도 다시 체감이 나타난다. 기술이 하는 일은 <b>체감의 벽을 계속 뒤로 밀어내는 것</b>이다. 낚싯대만 늘리면 곧 벽에 부딪히지만, 그물이라는 새 아이디어가 나오면 같은 자본이 전혀 다른 배치로 재구성되어 벽이 옮겨간다. 그래서 자본만으로는 성장이 언젠가 멈추지만 기술이 함께 가면 멈추지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. 러다이트 오류에 대한 실증적 반박은?</summary>
+        <div class="a"><b>정답:</b> 산업화가 시작된 지 200년이 지난 지금 영국의 <b>고용 인구는 역사상 어느 때보다도 많다.</b> 그 200년 내내 기계가 계속 도입되었는데도 그렇다. 기계는 일자리를 없앤 것이 아니라 더 생산적인 일자리로 바꿨다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 러다이트 오류에 대한 세 겹의 이론적 반박은?</summary>
+        <div class="a"><b>정답:</b> ① <b>인간의 필요는 무한하다</b>(2강) — 채워지지 않은 필요가 언제나 남아 있으므로 할 일도 남는다. ② <b>노동은 비특정적이다</b>(4강) — 기계는 용도가 사라지면 고철이 되지만 인간은 배우고 옮긴다. ③ <b>기계는 MRP를 올린다</b>(4·6강) — 기계는 노동을 대체하는 것이 아니라 한계수입생산을 끌어올려 임금 상승의 원천이 된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 운송의 역사가 보여주는 핵심 통찰은?</summary>
+        <div class="a"><b>정답:</b> 사람들이 원하는 것은 <b>어떤 방식으로 일하는가</b>가 아니라 그 일이 충족시키는 <b>필요</b> 그 자체다. 우리가 원한 것은 마부가 아니라 <b>이동</b>이었다. 일자리는 목적이 아니라 필요 충족의 수단이므로, 같은 필요를 더 적은 노동으로 채울 수 있게 되면 남은 노동은 아직 충족되지 않은 다른 필요로 간다. 그것이 사회가 부유해진다는 말의 뜻이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 러다이트 논증이 다루지 못하는 것은 무엇인가?</summary>
+        <div class="a"><b>정답:</b> <b>전환 비용</b>이다. 위 논증은 고용 <b>총량</b>에 대한 것이지 개인에 대한 것이 아니다. 편자공이 자동차 정비공이 되는 데는 실제로 시간·비용·고통이 든다. 강의의 논지는 그 고통이 없다는 것이 아니라 <b>일시적 전환 비용</b>이지 영구적 실업의 원인이 아니라는 것이며, 전환의 속도와 아픔은 자본 축적 속도와 제도의 유연성에 달려 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 기술 발전이 노예제를 경제적으로 무의미하게 만든 논리는?</summary>
+        <div class="a"><b>정답:</b> 노동자 한 명이 다루는 자본이 비싸질수록 그의 <b>협조와 신뢰</b>가 결정적으로 중요해진다. 강제로 부려지는 사람은 자기 노동력 수십 년치 가치의 기계를 망가뜨릴 수 있고 그럴 유인도 있다. 반면 보수를 받는 자발적 노동자는 그 기계가 잘 돌아가는 것이 자기 이익이다. 즉 <b>자본이 쌓일수록 강제는 비싸지고 자발성은 싸진다.</b></div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 완력 중심 노동과 지능·협조 중심 노동의 결정적 차이는?</summary>
+        <div class="a"><b>정답:</b> <b>감시 가능성</b>이다. 완력 노동은 일한 양이 눈에 보이므로 감시로 어느 정도 강제할 수 있지만, 판단·주의·숙련은 <b>감시로 확인할 수 없다.</b> 성의 없이 일하는 것과 성실히 일하는 것을 외부에서 구분할 수 없으므로, 자발적 유인 없이는 그 노동을 얻을 수 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 경쟁재와 비경쟁재의 차이는? 아이디어는 왜 경제재가 아닌가?</summary>
+        <div class="a"><b>정답:</b> 경쟁재는 한 사람이 쓰면 다른 사람이 쓸 수 없어(빵·토지·시간) 배분 문제가 생긴다. 비경쟁재는 동시에 무한히 많은 사람이 쓸 수 있다(바퀴·수학 정리·코드). 2강의 경제재 정의는 "수요가 이용 가능량보다 많은 것"인데, 아이디어는 아무리 많이 써도 줄지 않으므로 이 정의를 충족하지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 왜 기술만이 장기 성장의 동력이 될 수 있는가?</summary>
+        <div class="a"><b>정답:</b> 노동(인구·시간의 상한), 토지(물리적 유한), 자본(수확체감), 에너지(추출 비용)는 모두 희소하여 장기적 한계가 있다. 기술만이 비경쟁재이므로 <b>원리적 상한이 없다.</b> 쓸수록 줄지 않고 퍼질수록 총량이 커진다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 크레머의 인구-성장 관찰을 아이디어의 비경쟁성으로 설명하라. 3강과 어떻게 연결되는가?</summary>
+        <div class="a"><b>정답:</b> ① 사람이 많을수록 새 아이디어를 내는 사람도 많아진다. ② 아이디어는 비경쟁재이므로 한 사람의 발명이 <b>모두에게</b> 이익이 된다. ③ 따라서 인구는 "나눠 먹을 입"이 아니라 <b>문제를 푸는 머리</b>다. 이것은 3강 사이먼의 논지 — 인구 증가가 자원을 고갈시키는 것이 아니라 <b>궁극의 자원</b>을 늘린다 — 와 정확히 같다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 인구만으로 혁신을 설명할 수 없는 이유는?</summary>
+        <div class="a"><b>정답:</b> 인구가 비슷하거나 훨씬 많은데도 혁신 수준이 크게 다른 나라들이 있기 때문이다. 아이디어의 비경쟁성은 <b>잠재력</b>에 대한 명제이고, 그 잠재력이 실현되려면 재산권(5강), 자본(6강), 시장의 검증(11강)이 함께 있어야 한다. 인구는 필요조건에 가깝지 충분조건이 아니다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. "선형 과학 모델"이란? 강의가 드는 반례 두 가지는?</summary>
+        <div class="a"><b>정답:</b> 기초 과학 발견 → 엔지니어의 응용 → 기술 혁신 → 성장의 순서로 진보가 일어난다는 통념이다. 반례는 ① <b>증기기관</b> — 현장 기술자들이 문제를 풀며 먼저 만들었고 열역학은 이미 돌아가던 기관을 설명하려고 나중에 정립되었다. ② <b>비행</b> — 라이트 형제가 시행착오로 먼저 날았고, 당대 일부 저명한 과학자들은 동력 비행이 불가능하다고 주장했다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 기업가적 시행착오 모델의 다섯 단계는?</summary>
+        <div class="a"><b>정답:</b> ① 충족되지 않은 필요가 시장에 존재한다. ② 기업가가 그것을 채울 방법을 <b>추측</b>한다(아직 아무도 모른다). ③ 자본을 투입해 시도한다(저축이 필요하고 실패하면 잃는다). ④ 시장이 <b>이윤 또는 손실</b>로 판정한다. ⑤ 이윤이 났다면 그것은 "사람들이 실제로 원하는 것을 만들었다"는 검증이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. 이 모델에서 "혁신"의 정의는? 손실은 무엇을 의미하는가?</summary>
+        <div class="a"><b>정답:</b> 혁신은 새롭고 기발한 것이 아니라 <b>시장의 검증을 통과한 새로운 방법</b>이다. 새롭지만 아무도 원하지 않은 것은 혁신이 아니라 <b>낭비된 자본</b>이다. 이윤은 검증의 성적표이고, 손실도 정보를 담고 있다 — "이 방향은 아니다"라는 정보다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 선형 모델 비판에서 공정하게 짚어야 할 점은?</summary>
+        <div class="a"><b>정답:</b> 산업혁명기 사례에는 잘 맞지만, 현대의 반도체·의약품·항공우주에서는 <b>기초 이론 없이는 시작조차 불가능한</b> 경우가 많다. 더 정확한 그림은 과학과 시장이 <b>양방향으로 서로를 끌어당기는</b> 관계다. 강의의 주장은 "과학이 무의미하다"가 아니라 <b>어느 방향이 가치 있는지를 판정하는 것은 이론이 아니라 시장</b>이라는 뜻으로 읽는 편이 정확하다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q18. 소프트웨어가 기술의 성질을 극단적으로 보여주는 방식은?</summary>
+        <div class="a"><b>정답:</b> ① 물리적 실체가 전혀 없는 <b>순수한 정보</b>다. ② 복제 비용이 사실상 0이어서 백만 명이 동시에 써도 줄지 않는다. ③ 지구 반대편으로 즉시 이동한다. ④ <b>같은 하드웨어에서 전혀 다른 산출</b>을 뽑아낸다 — 같은 컴퓨터가 계산기도, 설계 도구도, 통신망도 된다. 물리적 자본은 하나도 바뀌지 않았는데 산출이 달라지므로, "기술은 곧 배치의 문제"라는 명제를 가장 선명하게 보여준다.</div>
+      </details>
     </div>
   </section>
 
@@ -147,12 +543,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>"기술은 일자리를 없애지 않고 옮길 뿐"이라는 주장은 장기적으로는 맞을 수 있지만, 전환 과정에서 일자리를 잃은 개인에게는 여전히 큰 고통일 수 있다. 이 전환 비용을 어떻게 다뤄야 할까?</li>
-        <li>인공지능처럼 "지능 노동" 자체를 대체할 수 있는 기술이 등장한다면, "인간 노동은 항상 재배치될 수 있다"는 강의의 전제가 여전히 성립할까?</li>
-        <li>선형 과학 모델에 대한 비판은 설득력 있지만, 현대의 반도체·백신·항공우주 산업처럼 과학 이론이 먼저 기술을 이끄는 사례도 많다. 이 두 모델은 어떻게 공존할까?</li>
-        <li>인구가 많을수록 혁신이 늘어난다는 주장은, 왜 인구가 비슷한 나라들 사이에서도 혁신 수준이 크게 다른지를 설명하지 못한다. 제도·문화 같은 다른 요인은 어떻게 작용할까?</li>
+        <li>"기술은 일자리를 없애지 않고 옮길 뿐"이라는 총량 논증은 장기적으로 맞을 수 있지만, 전환 과정의 개인에게는 여전히 큰 고통이다. 이 전환 비용을 줄이는 방법 중 어떤 것이 강의의 틀 안에서 일관되고, 어떤 것이 그렇지 않은가?</li>
+        <li>인공지능처럼 "판단과 학습" 자체를 대체할 수 있는 기술이 등장한다면, 노동의 비특정성이라는 전제는 여전히 성립할까? "배울 수 있다"는 성질이 인간의 마지막 비교우위인가?</li>
+        <li>아이디어가 비경쟁재라면, 특허와 저작권처럼 인위적으로 배제성을 만드는 제도는 혁신을 촉진하는가 억제하는가? 5강의 재산권 논리는 비경쟁재에도 그대로 적용될 수 있을까?</li>
+        <li>"자본이 쌓일수록 강제가 비싸진다"는 논리가 옳다면, 오늘날에도 강제 노동이 남아 있는 영역은 어떤 특징을 갖고 있을까?</li>
+        <li>선형 과학 모델 비판은 설득력 있지만, 반도체·백신처럼 이론이 먼저인 사례도 많다. 두 모델은 어떻게 공존하는가? "무엇이 가능한가"는 과학이, "무엇이 가치 있는가"는 시장이 정한다는 구분은 유효한가?</li>
+        <li>인구가 많을수록 혁신이 늘어난다는 주장은, 인구가 비슷한 나라들 사이의 혁신 격차를 설명하지 못한다. 제도·문화·자본 중 무엇이 가장 큰 변수라고 보는가?</li>
+        <li>"혁신은 시장의 검증을 통과한 것"이라는 정의를 따르면, 기초 연구처럼 수십 년 뒤에야 가치가 드러나는 활동은 어떻게 평가해야 할까? 이윤·손실 신호가 너무 느린 영역에서는 무엇이 대신 판정하는가?</li>
+        <li>소프트웨어가 감가상각 없이 진부화만 겪는다면, 6강의 "자본의 네 가지 비용"은 소프트웨어 기업에서 어떻게 다르게 나타날까?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의의 "시장주도형 혁신" 개념은 9강(무역)의 분업·특화 논의, 그리고 10~11강의 가격 시스템 논의와 함께 읽으면 왜 오스트리아학파가 중앙계획을 비판하는지 더 잘 이해할 수 있습니다.</p>
+      <p class="quote">💡 학습 팁: 7강의 "시장주도형 혁신"은 11강(시장)의 계산 논쟁과 직결됩니다. <b>어떤 기술이 가치 있는지는 미리 알 수 없고 시도와 판정을 통해서만 드러난다</b>는 명제를 기억해두면, 오스트리아학파가 중앙계획을 왜 "도덕 문제 이전에 계산 문제"로 보는지가 한 번에 이해됩니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        8강 <b>에너지와 권력</b>은 기술과 자본이 실제로 작동하려면 무엇이 필요한지를 다룹니다. 아무리 좋은 설계도와 기계가 있어도 그것을 <b>움직일 힘</b>이 없으면 아무 일도 일어나지 않습니다. 인류가 자기 근육에서 벗어나 얼마나 많은 에너지를 지휘하게 되었는지가 곧 생활수준이라는 것이 8강의 논지입니다.
+      </div>
     </div>
   </section>
 

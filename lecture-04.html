@@ -2,138 +2,406 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 4강 노동</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb;
-    --page: #f9f9f7;
-    --card: #ffffff;
-    --text-primary: #0b0b0b;
-    --text-secondary: #52514e;
-    --muted: #898781;
-    --grid: #e1e0d9;
-    --series-1: #2a78d6;
-    --series-1-soft: #cde2fb;
-    --good: #006300;
-    --warning: #b06a00;
-    --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10);
-    --accent: #2a78d6;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19;
-      --page: #0d0d0d;
-      --card: #1f1f1e;
-      --text-primary: #ffffff;
-      --text-secondary: #c3c2b7;
-      --muted: #898781;
-      --grid: #2c2c2a;
-      --series-1: #3987e5;
-      --series-1-soft: #16324f;
-      --good: #0ca30c;
-      --warning: #fab219;
-      --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10);
-      --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--page);
-    color: var(--text-primary);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src {
-    margin-top: 8px; font-size: 12px; color: var(--muted);
-    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 8px 12px;
-  }
-  header.top .src a { color: var(--accent); }
-
-  .tabs {
-    display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto;
-    position: sticky; top: 0; z-index: 40;
-    background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border);
-    -webkit-overflow-scrolling: touch; scrollbar-width: none;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    background: var(--card); border: 1px solid var(--border); border-radius: 999px;
-    padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary);
-    white-space: nowrap; flex: 0 0 auto;
-  }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
-    margin-bottom: 16px;
-  }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term {
-    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px;
-  }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-
-  details.q {
-    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; margin-bottom: 10px;
-  }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-
-  .quote {
-    border-left: 3px solid var(--accent); padding: 4px 0 4px 12px;
-    font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0;
-  }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 4강 · 노동</h1>
-    <div class="sub">임금노동과 한계수입생산 · 실업의 원인 · 케인스의 예측 비판 · 착취론 반박</div>
+    <div class="sub">노동의 비효용 · 소비재와 자본재 · 한계수입생산 · 노동의 비특정성 · 실업의 원인 · 착취론 반박</div>
     <div class="src">
-      출처: 경제학 원론 온라인 강좌 4강(약 46분 분량, <a href="https://www.youtube.com/watch?v=5GMf3wA0ZqI" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
+      출처: 경제학 원론 온라인 강좌 4강(<a href="https://www.youtube.com/watch?v=5GMf3wA0ZqI" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">4.0</span>노동 — 인간이 세계에 개입하는 방식</h2>
+      <p class="lead">Labor: how humans intervene in the world</p>
+      <p>3강에서 노동은 "결과물을 목적으로 하는 시간 사용"으로 정의만 되고 지나갔습니다. 4강은 이 개념을 <b>생산 이론 전체의 출발점</b>으로 확장합니다.</p>
+      <p>이 강의가 답하려는 질문은 다섯 개입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-1. 4강이 답하는 다섯 가지 질문</caption>
+          <thead>
+            <tr><th style="width:8%">§</th><th style="width:34%">질문</th><th>답의 골격</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4.1</td><td>노동이란 정확히 무엇인가</td><td>몸을 목적의 수단으로 쓰는 것. 정의상 부담(비효용)을 동반</td></tr>
+            <tr><td>4.2</td><td>생산이란 무엇인가</td><td>이성의 설계에 따라 주어진 것을 변형하는 것. 소비재와 자본재로 갈림</td></tr>
+            <tr><td>4.3</td><td>임금은 누가 정하는가</td><td>고용주도 노동자도 아닌 <b>한계수입생산</b>이 정함</td></tr>
+            <tr><td>4.5</td><td>실업은 왜 생기는가</td><td>시장의 자연스러운 결과가 아니라 <b>개입의 산물</b></td></tr>
+            <tr><td>4.7</td><td>임금노동은 착취인가</td><td>노동가치설이 틀렸으므로 착취론의 전제부터 무너짐</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.1</span>노동의 정의와 노동의 비효용</h2>
+      <p class="lead">Mises's definition and the disutility of labor</p>
+      <p>미제스의 정의는 간결합니다.</p>
+      <p class="quote">노동이란 <b>인간이 자신의 몸을 목적 달성의 수단으로 사용하는 것</b>이다.</p>
+      <p>이 정의에는 중요한 함의가 있습니다. 노동에서 사용되는 것은 인간의 <b>몸과 능력</b>, 즉 인간에게 가장 가까운 자원입니다. 그리고 인간의 몸은 남에게 넘길 수 없고 무한정 쓸 수도 없으므로, 노동은 언제나 희소합니다.</p>
+
+      <h3>노동은 왜 정의상 부담인가</h3>
+      <p>노동은 <b>비효용(disutility)</b>을 동반합니다. 이것은 노동이 괴롭다는 감상적 주장이 아니라 <b>논리적 귀결</b>입니다.</p>
+
+      <ol class="steps">
+        <li>인간의 시간은 여가와 노동으로 배분됩니다(3강).</li>
+        <li>여가는 그 자체가 만족이고, 노동은 결과물을 위해 하는 것입니다.</li>
+        <li>만약 어떤 활동이 그 자체로 즐겁기만 하다면, 그것은 정의상 <b>여가</b>이지 노동이 아닙니다.</li>
+        <li>따라서 "노동"이라 부르는 활동에는 반드시 <b>여가를 포기하는 부담</b>이 포함되어 있습니다.</li>
+        <li>그 부담이 없다면 임금이라는 <b>보상</b>도 필요 없습니다. 보상이 존재한다는 사실 자체가 부담의 존재를 증명합니다.</li>
+      </ol>
+
+      <div class="callout">
+        <span class="lbl">"좋아하는 일을 하면 노동이 아니다"?</span>
+        일을 즐기는 사람도 <b>무보수로 무한히</b> 일하지는 않습니다. 즐거운 직업이라도 시간·강도·조건에 한계가 있고, 그 한계를 넘어서는 순간 보상이 필요해집니다. 여기서도 <b>한계 분석</b>이 작동합니다(2강) — 첫 한 시간은 즐거워도 열두 번째 시간은 그렇지 않습니다. 즉 "즐거운 일"은 여가와 노동이 섞여 있는 활동이지, 노동의 비효용에 대한 반례가 아닙니다.
+      </div>
+
+      <h3>아이와 어른의 차이</h3>
+      <p>강의가 드는 인상적인 예시는 <b>아이</b>입니다. 어린아이는 즉각적 만족만을 추구합니다. 지금 하기 싫은 일을 나중의 보상을 위해 참는다는 개념 자체가 아직 없습니다. 성장한다는 것은 <b>미래의 나를 위해 현재의 나를 쓰는 법을 배우는 것</b>이며, 이것이 3강의 "미래의 나와의 거래"입니다. 즉 노동을 이해하는 능력은 <b>낮은 시간선호로 이행하는 과정</b>과 같습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.2</span>생산 — 소비재와 자본재</h2>
+      <p class="lead">Production, consumer goods, and capital goods</p>
+      <p>미제스는 생산도 정의합니다.</p>
+      <p class="quote">생산이란 <b>이성의 설계에 따라 주어진 것을 변형하는 것</b>이다.</p>
+      <p>여기서 결정적인 것은 "이성의 설계"입니다. 생산은 물질을 만들어내는 일이 아니라 — 인간은 원자를 창조하지 못합니다 — 이미 있는 것을 <b>인간에게 더 유용한 배치로 재배열하는 일</b>입니다. 나무를 배치를 바꿔 의자로 만드는 것이 생산입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-2. 소비재와 자본재</caption>
+          <thead>
+            <tr><th style="width:18%">구분</th><th style="width:30%">정의</th><th style="width:22%">사례</th><th>필요를 충족하는 방식</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>소비재</b><br>(1차 재화)</td>
+              <td>인간의 필요를 <b>직접</b> 충족시키는 재화. 생산의 최종 목적</td>
+              <td>빵, 옷, 완성된 집</td>
+              <td>직접 — 그 자체로 만족을 줌</td>
+            </tr>
+            <tr>
+              <td><b>자본재</b><br>(생산재, 고차 재화)</td>
+              <td>소비재를 만들기 위해 쓰이는 재화</td>
+              <td>오븐, 재봉틀, 벽돌, 공장</td>
+              <td>간접 — 소비재를 통해서만 만족에 도달</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>모든 자본재는 포기된 소비다</h3>
+      <p>이것이 4강 전체에서 가장 중요한 한 문장이며, 6강 자본과 7강 기술의 토대가 됩니다.</p>
+      <p class="quote">세상의 모든 자본재는, 원래 <b>소비될 수도 있었던 자원</b>이 소비되지 않고 대신 생산에 투입된 결과다.</p>
+      <p>어부가 그물을 만드는 이틀 동안 그는 물고기를 잡지 못합니다. 그 이틀치 식량은 <b>미리 저축해둔 것</b>이어야 합니다. 저축이 없으면 그물도 없습니다. 자본은 하늘에서 떨어지지 않고, 언제나 <b>누군가가 지금의 소비를 참은 결과</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-3. 자본재가 생기는 데 필요한 세 가지</caption>
+          <thead>
+            <tr><th style="width:22%">필요 조건</th><th style="width:34%">내용</th><th>없으면 벌어지는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>저축</b></td><td>지금 소비할 수 있는 것을 소비하지 않음</td><td>자본재를 만드는 기간을 버틸 수 없음</td></tr>
+            <tr><td><b>낮은 시간선호</b></td><td>미래의 더 큰 산출을 위해 현재를 참는 태도</td><td>애초에 저축할 유인이 없음</td></tr>
+            <tr><td><b>재산권 보장</b></td><td>저축한 것과 만든 자본재가 내 것으로 남음</td><td>참을 이유가 사라짐 → 시간선호 상승 (5강)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">이 한 문장이 착취론을 무너뜨리는 이유</span>
+        자본재가 "포기된 소비"라면, 자본가가 하는 일은 <b>아무것도 하지 않고 소유만 하는 것</b>이 아닙니다. 그는 소비를 미뤘고(시간선호), 그 자본이 성공할지 모르는 채로 투입했으며(불확실성), 실패하면 잃습니다. §4.7의 반박이 여기서 준비됩니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.3</span>임금의 산수 — 한계수입생산</h2>
+      <p class="lead">The arithmetic of hiring: marginal revenue product</p>
+      <p>"임금은 누가 정하는가?"라는 질문에 대해, 흔한 답은 두 가지입니다 — 고용주가 정한다, 혹은 협상력이 정한다. 강의의 답은 다릅니다. <b>임금의 상한을 정하는 것은 사람이 아니라 산수</b>입니다.</p>
+
+      <h3>한계수입생산의 정의</h3>
+      <p class="quote"><b>한계수입생산(MRP)</b> = (그 노동자를 한 명 더 고용해서 추가로 생산되는 산출량) × (산출물 1단위의 가격) − (추가로 드는 재료비 등 비용)</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-4. 샌드위치 가게 사례 계산</caption>
+          <thead>
+            <tr><th style="width:34%">항목</th><th style="width:22%">값</th><th>설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>추가 고용 시 늘어나는 생산량</td><td>하루 20개</td><td>한계생산(marginal product)</td></tr>
+            <tr><td>샌드위치 1개 판매가</td><td>5달러</td><td>시장이 정한 가격</td></tr>
+            <tr><td>1개당 재료비</td><td>2달러</td><td>추가로 발생하는 비용</td></tr>
+            <tr><td>1개당 기여 마진</td><td>3달러</td><td>5 − 2</td></tr>
+            <tr><td><b>한계수입생산(MRP)</b></td><td><b>하루 60달러</b></td><td>20 × 3</td></tr>
+            <tr><td><b>고용이 성립하는 임금 구간</b></td><td><b>60달러 미만</b></td><td>이 값을 넘으면 고용할수록 손해</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>이 구조가 말해주는 것</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-5. 한계수입생산이 임금에 대해 알려주는 네 가지</caption>
+          <thead>
+            <tr><th style="width:28%">명제</th><th>설명</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>임금에는 천장이 있다</b></td>
+              <td>MRP를 넘는 임금을 지불하는 고용주는 고용할수록 손해를 봅니다. 인심이 좋으면 잠시 가능하지만, 그런 사업은 자본을 잃고 사라집니다.</td>
+            </tr>
+            <tr>
+              <td><b>고용주는 노동을 원해서 고용하는 것이 아니다</b></td>
+              <td>고용은 <b>파생 수요</b>입니다. 소비자가 샌드위치를 원하기 때문에 샌드위치 만드는 사람이 필요해집니다. 결국 임금을 지불하는 주체는 고용주가 아니라 <b>소비자</b>입니다.</td>
+            </tr>
+            <tr>
+              <td><b>임금을 올리는 것은 협상이 아니라 생산성이다</b></td>
+              <td>MRP를 높이는 방법은 세 가지뿐입니다 — 더 많이 생산하거나(자본·기술), 더 가치 있는 것을 생산하거나(숙련·판단), 낭비를 줄이거나.</td>
+            </tr>
+            <tr>
+              <td><b>측정이 어려워도 원리는 같다</b></td>
+              <td>연구·창작처럼 산출을 세기 어려운 직종에서도 고용주는 <b>추정된 기여</b>로 판단합니다. 숫자가 흐릿할 뿐 구조는 동일합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">임금이 오른 진짜 역사적 이유</span>
+        지난 200년간 임금이 크게 오른 것은 노동자가 더 오래 일하거나 더 세게 협상해서가 아닙니다. 노동자 한 명이 다루는 <b>자본과 에너지의 양</b>이 폭발적으로 늘어 MRP가 올라갔기 때문입니다. 삽을 든 사람과 굴착기에 앉은 사람은 같은 시간에 전혀 다른 양을 생산합니다. 이것이 6강 자본 · 8강 에너지로 이어지는 핵심 연결고리입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.4</span>노동의 비특정성 — 인간이 대체되지 않는 이유</h2>
+      <p class="lead">The non-specific character of labor</p>
+      <p>자본재는 대부분 <b>특정 용도에 고정</b>되어 있습니다. 제빵용 오븐으로 자동차를 만들 수는 없습니다. 용도가 사라진 기계는 고철이 됩니다.</p>
+      <p>인간의 노동은 다릅니다. 인간은 <b>배우고, 옮기고, 다시 배웁니다.</b> 사라진 직종의 노동자는 고철이 되지 않고 다른 곳으로 이동합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-6. 자본재의 특정성 vs 노동의 비특정성</caption>
+          <thead>
+            <tr><th style="width:24%">항목</th><th style="width:32%">자본재</th><th>인간 노동</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>용도 전환</td><td>대체로 불가능하거나 큰 비용이 듦</td><td>학습을 통해 가능</td></tr>
+            <tr><td>수요 소멸 시</td><td>가치가 0에 수렴(고철화)</td><td>다른 용도로 재배치됨</td></tr>
+            <tr><td>판단·적응</td><td>없음. 설계된 대로만 작동</td><td>새로운 상황에 대응 가능</td></tr>
+            <tr><td>수요의 성격</td><td>특정 산업에 종속</td><td><b>모든 산업에 걸쳐 존재</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 성질 때문에 <b>인간 노동에 대한 수요는 결코 0이 되지 않습니다.</b> 어떤 기술이 특정 직무를 없애도, 인간의 필요는 무한하므로(2강) 채워지지 않은 다른 필요가 언제나 남아 있고, 노동은 그쪽으로 이동합니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">"기계가 일자리를 없앤다"는 주장에 대하여</span>
+        기술은 <b>특정 일자리</b>를 없앱니다. 이것은 사실이며, 그 조정 과정에서 실제 사람들이 겪는 어려움도 실재합니다. 그러나 강의의 논지는 기술이 <b>일자리 총량</b>을 없애지는 않는다는 것입니다. 기계가 인간을 대체하는 것이 아니라 <b>인간의 MRP를 끌어올려</b> 임금 상승의 원천이 되기 때문입니다. 다만 이 논지가 조정기의 고통을 부정하는 것은 아니며, 그 고통이 얼마나 오래 가는지는 제도와 자본 축적 속도에 달려 있습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.5</span>실업은 어디서 오는가</h2>
+      <p class="lead">Where unemployment actually comes from</p>
+      <p>노동에 대한 수요가 늘 존재하고, 임금이 MRP에 따라 유연하게 정해진다면, <b>이론상 비자발적 실업은 지속될 수 없습니다.</b> 임금이 낮아지면 어느 수준에서는 반드시 고용이 성립하기 때문입니다.</p>
+      <p>그렇다면 현실의 대량 실업은 어디서 올까요? 강의는 세 가지 경로를 제시하며, 셋 다 <b>시장 바깥에서 들어온 개입</b>이라고 봅니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-7. 실업의 세 가지 경로</caption>
+          <thead>
+            <tr><th style="width:20%">경로</th><th style="width:38%">메커니즘</th><th>결과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 통화팽창</b></td>
+              <td>통화량 증가 → 물가 상승 → 노동자가 임금 인상 요구. 그러나 <b>생산성은 오르지 않았음</b>. 기업도 화폐가치 하락으로 실질적으로 가난해진 상태</td>
+              <td>기업이 오른 명목임금을 감당하지 못함 → 해고 또는 폐업</td>
+            </tr>
+            <tr>
+              <td><b>② 경기순환</b></td>
+              <td>신용팽창으로 인위적 호황 → 지속 불가능한 투자가 특정 업종에 집중 → 신용 긴축 시 그 업종 전체가 동시에 무너짐</td>
+              <td>동시다발 파산과 <b>업종 단위 대량 해고</b> (2000년 닷컴, 2008년 금융위기)</td>
+            </tr>
+            <tr>
+              <td><b>③ 최저임금법</b></td>
+              <td>법정 하한을 MRP보다 높게 설정 → MRP가 그 아래인 사람의 고용이 성립 불가능해짐</td>
+              <td>저생산성 노동자의 고용이 사실상 <b>불법화</b>됨</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>①과 ②를 구분해서 볼 것</h3>
+      <p>①은 <b>물가와 임금의 어긋난 조정</b> 문제이고, ②는 <b>자본이 잘못된 곳에 배치된</b> 문제입니다. ②가 더 심각합니다. 실업이 여러 산업에 골고루가 아니라 <b>특정 업종에 집중되어</b> 동시에 터지기 때문에, 재배치에 훨씬 오랜 시간이 걸립니다. 이 메커니즘은 14강(신용과 은행업)과 15강(통화팽창)에서 본격적으로 다뤄집니다.</p>
+
+      <h3>최저임금 — 1강 논리의 반복</h3>
+      <p>최저임금은 1강에서 방법론의 예시로 이미 다뤄졌습니다. 여기서 다시 나오는 이유는 <b>MRP라는 도구로 그 논리를 정확히 표현할 수 있게 되었기</b> 때문입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-8. 최저임금이 MRP 구간별로 만드는 효과</caption>
+          <thead>
+            <tr><th style="width:26%">노동자의 MRP</th><th style="width:26%">최저임금(예: 하루 80달러)과의 관계</th><th>결과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>하루 200달러</td><td>훨씬 높음</td><td>영향 없음. 원래 그 이상 받고 있었음</td></tr>
+            <tr><td>하루 90달러</td><td>약간 높음</td><td>영향 거의 없음</td></tr>
+            <tr><td>하루 60달러</td><td><b>낮음</b></td><td><b>고용이 성립 불가.</b> 고용하면 하루 20달러씩 손해</td></tr>
+            <tr><td>하루 30달러 (미숙련 신입)</td><td><b>크게 낮음</b></td><td><b>노동시장 진입 자체가 봉쇄됨</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">가장 아픈 지점</span>
+        최저임금이 배제하는 사람은 이미 고임금을 받는 숙련자가 아니라, <b>경력을 쌓아 MRP를 올릴 기회가 가장 필요한 사람</b>입니다. 첫 일자리는 임금뿐 아니라 <b>훈련</b>을 얻는 자리인데, 그 자리가 사라지면 MRP를 올릴 사다리의 첫 칸이 사라집니다. 강의가 최저임금을 "임금 하한"이 아니라 "<b>고용 금지선</b>"이라고 부르는 이유입니다.
+      </div>
+
+      <h3>사례 · 스위스</h3>
+      <p>강의는 통화 제도와 실업의 연결을 보여주는 예로 스위스를 듭니다. 1970년대까지 금과의 연결을 유지하는 동안 스위스는 물가가 안정적이었고 실업률도 매우 낮았습니다. 그 연결을 포기한 이후에는 다른 나라들과 마찬가지로 주기적인 경기침체와 실업의 물결을 겪게 되었다는 것입니다. 실업이 <b>노동시장 자체의 성질</b>이 아니라 <b>화폐 제도의 함수</b>일 수 있음을 보여주는 사례로 제시됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.6</span>노동은 언젠가 사라지는가 — 케인스의 예측</h2>
+      <p class="lead">Will work ever end? Keynes's forecast examined</p>
+      <p>1930년 케인스는 유명한 예측을 남겼습니다 — 생산성이 계속 오르면 100년 뒤(즉 2030년경)에는 <b>주 15시간</b>만 일해도 충분할 것이라는 예측입니다.</p>
+      <p>생산성 부분은 대체로 맞았습니다. 오늘날 한 사람이 만들어내는 산출은 1930년과 비교할 수 없이 큽니다. 그런데 노동시간은 그만큼 줄지 않았습니다. 왜일까요?</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-9. 케인스의 예측이 빗나간 이유</caption>
+          <thead>
+            <tr><th style="width:30%">케인스의 암묵적 전제</th><th>강의의 반박</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>인간의 필요에는 <b>정해진 상한</b>이 있다</td>
+              <td>필요는 층위를 갖고 무한히 확장됩니다(2강). 한 층이 채워지면 다음 층이 나타납니다. 1930년에는 존재하지도 않던 재화들이 지금은 필수품 취급을 받습니다.</td>
+            </tr>
+            <tr>
+              <td>충분히 풍요로워지면 <b>경제 문제가 해결</b>된다</td>
+              <td>경제 문제는 물자 부족이 아니라 <b>선택의 불가피성</b>입니다. 시간이 유한한 한 선택은 사라지지 않으며, 따라서 경제 문제도 사라지지 않습니다(3강).</td>
+            </tr>
+            <tr>
+              <td>사람들은 여유가 생기면 <b>여가</b>를 택할 것이다</td>
+              <td>일부는 그렇게 하지만, 인간의 이성은 언제나 "더 나은 미래"를 상상할 수 있으므로 새로운 목표가 계속 생겨 노동 유인이 유지됩니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">덧붙일 요인</span>
+        강의의 논지 외에도 실제 노동시간이 덜 줄어든 데에는 <b>화폐 제도</b>의 몫이 있습니다. 통화팽창으로 저축의 구매력이 지속적으로 잠식되면, 같은 생활을 유지하는 데 필요한 노동시간이 늘어납니다. 이 논의는 15강에서 본격적으로 다뤄집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.7</span>임금노동은 착취인가</h2>
+      <p class="lead">Is wage labor exploitation?</p>
+      <p>착취론의 구조는 이렇습니다.</p>
+      <ol class="steps">
+        <li>모든 가치는 노동에서 나온다 (노동가치설)</li>
+        <li>따라서 생산물의 가치는 전부 노동자의 것이다</li>
+        <li>그런데 자본가가 그 일부를 이윤으로 가져간다</li>
+        <li>그러므로 이윤은 <b>착취</b>다</li>
+      </ol>
+
+      <p>강의의 반박은 <b>1번 전제부터</b> 시작합니다. 2강에서 이미 노동가치설은 진흙 파이 논증으로 무너졌습니다. 노동이 가치를 만드는 것이 아니라, 사람들이 원하는 산출물이 있을 때 그것을 만드는 노동에 가치가 <b>역으로</b> 부여되는 것입니다. 전제가 무너지면 2~4번은 자동으로 무너집니다.</p>
+
+      <h3>택시 사고실험</h3>
+      <p>더 직접적인 반박은 자본의 기여를 보여주는 것입니다. 택시기사가 "자본가에게 착취당하지 않겠다"며 자동차를 거부하고 승객을 등에 업고 나른다고 해봅시다. 그의 <b>노동</b>은 오히려 몇 배로 늘어납니다. 그런데 산출은 처참하게 줄어듭니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-10. 같은 노동, 다른 자본</caption>
+          <thead>
+            <tr><th style="width:26%">조건</th><th style="width:22%">투입 노동</th><th style="width:22%">하루 산출</th><th>결론</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>자동차 없이 업고 나르기</td><td>훨씬 큼</td><td>거의 없음</td><td>노동만으로는 가치가 생기지 않음</td></tr>
+            <tr><td>자동차를 사용</td><td>더 적음</td><td>수십 배</td><td>차이를 만든 것은 <b>자본재</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>따라서 자동차가 만들어낸 생산성 향상분을 <b>전부 노동자의 몫</b>이라고 주장할 근거가 없습니다. 그리고 그 자동차는 §4.2에서 본 대로 <b>누군가가 소비를 포기한 결과</b>입니다.</p>
+
+      <h3>자본가가 실제로 제공하는 것</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-11. 노동자와 자본가가 각각 내놓는 것</caption>
+          <thead>
+            <tr><th style="width:22%">항목</th><th style="width:34%">노동자</th><th>자본 제공자</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>제공하는 것</td><td>시간·기술·노력</td><td>포기된 소비(저축), 자본재, 불확실성의 부담</td></tr>
+            <tr><td>보상의 시점</td><td><b>즉시</b> — 산출이 팔리기 전에 임금 수령</td><td><b>나중</b> — 산출이 팔린 뒤에야, 그것도 남으면</td></tr>
+            <tr><td>위험 부담</td><td>사업이 실패해도 이미 받은 임금은 유지</td><td>실패하면 투입 자본을 잃음</td></tr>
+            <tr><td>보상의 성격</td><td>확정된 임금</td><td>확정되지 않은 잔여(이윤 또는 손실)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">임금노동의 본질</span>
+        임금노동은 자본가가 노동자에게서 무언가를 가져가는 관계가 아니라, <b>서로 부족한 것을 맞바꾸는 거래</b>입니다. 노동자는 시간과 능력은 있지만 자본과 <b>기다릴 여유</b>가 없고, 자본가는 자본은 있지만 노동이 없습니다. 특히 노동자가 받는 것은 임금만이 아니라 <b>기다리지 않아도 되는 확실성</b>입니다 — 산출물이 팔릴지 모르는 위험을 자본 제공자가 대신 떠안습니다. 2강의 결론이 여기서도 그대로 적용됩니다 — <b>자발적 거래는 양쪽 모두를 이롭게 합니다.</b>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">역사적 검증에 대한 강의의 주장</span>
+        강의는 사유재산을 폐지한 체제들에서 <b>자본 축적의 유인이 사라져</b> 기근과 빈곤이 뒤따랐다고 지적합니다. 자본이 몰수되는 곳에서는 아무도 소비를 미루지 않고, 저축이 없으면 자본재도 없으며, 자본재가 없으면 MRP가 오르지 않아 임금도 오르지 않는다는 연쇄입니다. 다만 20세기 체제 실패의 원인을 경제 이론 하나로만 설명하는 것은 지나친 단순화일 수 있으므로, 이론의 타당성과 역사 해석의 타당성은 <b>따로 평가</b>하는 것이 좋습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4.8</span>정리 — 4강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 4</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-12. 4강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>노동은 정의상 부담이다</td><td>부담이 없으면 그것은 여가이며 보상도 불필요</td><td>임금이 존재하는 이유</td></tr>
+            <tr><td>생산은 재배열이다</td><td>물질 창조가 아니라 이성에 따른 변형</td><td>7강 기술</td></tr>
+            <tr><td>모든 자본재는 포기된 소비다</td><td>저축 없이 자본 없음</td><td><b>6강 자본 · 13강 시간선호</b></td></tr>
+            <tr><td>임금의 상한은 MRP다</td><td>고용주가 아니라 산수가 정함</td><td>11강 시장 · 16강 폭력</td></tr>
+            <tr><td>노동은 비특정적이다</td><td>재배치 가능하므로 수요가 사라지지 않음</td><td>7강 기술 · 9강 무역</td></tr>
+            <tr><td>실업은 개입의 산물이다</td><td>통화팽창 · 경기순환 · 최저임금</td><td>14강 신용 · 15강 통화팽창</td></tr>
+            <tr><td>착취론은 전제부터 틀렸다</td><td>노동가치설이 무너지면 착취론도 무너짐</td><td>12강 자본주의</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        5강 <b>재산권</b>은 4강이 계속 전제로 깔아온 조건을 정면으로 다룹니다. 저축한 것이 내 것으로 남지 않는다면 아무도 소비를 미루지 않고, 자본도 문명도 축적되지 않습니다. 재산권이 왜 자의적 규칙이 아니라 <b>희소성에서 논리적으로 도출되는 것</b>인지를 다룹니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>노동이란 무엇인가</h2>
@@ -186,23 +454,49 @@
       <h2><span class="num">7</span>노동은 착취인가? 노동가치설에 대한 반박</h2>
       <p class="lead">Is labor exploitation?</p>
       <p>마르크스주의는 노동가치설을 전제로, 노동자가 만든 가치를 자본가가 부당하게 가져간다는 착취론을 폅니다. 강의는 이를 <b>자본이 생산성에 기여하는 몫을 무시한 논리</b>라고 비판합니다.</p>
-      <p>예시: 택시기사가 "자본가에게 착취당하기 싫다"며 자동차 없이 사람을 등에 업고 나른다면 생산성은 극히 낮아집니다. 자본가가 자동차(자본재)를 제공하는 것은 생산성 향상에 실질적으로 기여하는 일입니다. 그리고 그 자본재는 자본가가 <b>소비를 미루고 희생한 결과물</b>입니다(세상의 모든 자본은 소비될 수도 있었지만 대신 생산에 투입된 것이라는 3번 항목의 논리와 연결됨). 노동자와 자본가의 거래는 각자 부족한 것(노동력 vs 자본)을 서로 보완하는 상호 이익 거래라는 것이 강의의 결론이며, 사유재산을 폐지한 체제에서는 오히려 자본 축적 유인이 사라져 기근과 빈곤이 뒤따랐다고 지적합니다.</p>
+      <p>예시: 택시기사가 "자본가에게 착취당하기 싫다"며 자동차 없이 사람을 등에 업고 나른다면 생산성은 극히 낮아집니다. 자본가가 자동차(자본재)를 제공하는 것은 생산성 향상에 실질적으로 기여하는 일입니다. 그리고 그 자본재는 자본가가 <b>소비를 미루고 희생한 결과물</b>입니다(2번 항목의 논리와 연결됨). 노동자와 자본가의 거래는 각자 부족한 것(노동력 vs 자본)을 서로 보완하는 상호 이익 거래라는 것이 강의의 결론이며, 사유재산을 폐지한 체제에서는 오히려 자본 축적 유인이 사라져 기근과 빈곤이 뒤따랐다고 지적합니다.</p>
     </div>
 
   </section>
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">노동 (Labor)</div><div class="d">몸을 목적 달성의 수단으로 사용하는 것. 정의상 음(-)의 효용을 가짐.</div></div>
-        <div class="term"><div class="t">소비재 / 생산재</div><div class="d">소비재는 필요를 직접 충족, 생산재(자본재)는 소비재 생산에 쓰이는 중간재.</div></div>
-        <div class="term"><div class="t">한계수입생산 (Marginal Revenue Product)</div><div class="d">노동자 한 명을 추가 고용해 늘어나는 산출량 × 가격. 임금과 비교해 고용 여부를 결정하는 기준.</div></div>
-        <div class="term"><div class="t">임금노동 (Wage Labor)</div><div class="d">자발적이고 보상이 따르는 노동. 노예노동과 달리 노동자와 고용주 쌍방의 동의가 필요.</div></div>
-        <div class="term"><div class="t">노동의 비특정성</div><div class="d">인간의 노동력은 다양한 용도로 재배치 가능하다는 특징. 기계·자본재의 경직성과 대비됨.</div></div>
-        <div class="term"><div class="t">경기순환 (Business Cycle)</div><div class="d">신용팽창에 따른 호황과, 신용긴축에 따른 불황·대량 실업의 반복.</div></div>
-        <div class="term"><div class="t">최저임금법의 실업 효과</div><div class="d">생산성이 법정 최저임금보다 낮은 노동자의 고용을 사실상 불법화하는 효과.</div></div>
-        <div class="term"><div class="t">착취론 (Exploitation Theory)</div><div class="d">마르크스주의의 주장. 강의는 자본의 생산성 기여를 무시한 오류라고 비판.</div></div>
+        <div class="term"><div class="t">노동 (Labor)</div><div class="d">인간이 자신의 몸을 목적 달성의 수단으로 사용하는 것. 미제스의 정의.</div></div>
+        <div class="term"><div class="t">노동의 비효용 (Disutility of Labor)</div><div class="d">노동 활동 자체가 갖는 부담. 부담이 없다면 그것은 여가이며 보상도 필요 없다.</div></div>
+        <div class="term"><div class="t">생산 (Production)</div><div class="d">이성의 설계에 따라 주어진 것을 변형하는 것. 물질 창조가 아니라 유용한 배치로의 재배열.</div></div>
+        <div class="term"><div class="t">소비재 (Consumer Goods)</div><div class="d">인간의 필요를 직접 충족시키는 재화. 생산의 최종 목적.</div></div>
+        <div class="term"><div class="t">자본재 (Capital Goods)</div><div class="d">소비재를 만들기 위해 쓰이는 재화. 소비재를 통해서만 간접적으로 만족에 도달한다.</div></div>
+        <div class="term"><div class="t">포기된 소비</div><div class="d">모든 자본재는 소비될 수도 있었던 자원이 소비되지 않고 생산에 투입된 결과라는 명제.</div></div>
+        <div class="term"><div class="t">한계생산 (Marginal Product)</div><div class="d">노동자를 한 명 더 투입했을 때 추가로 늘어나는 산출량.</div></div>
+        <div class="term"><div class="t">한계수입생산 (MRP)</div><div class="d">한계생산 × 산출물 가격 − 추가 비용. 임금의 상한을 정하는 값.</div></div>
+        <div class="term"><div class="t">파생 수요 (Derived Demand)</div><div class="d">노동에 대한 수요는 그 자체가 아니라 소비자가 산출물을 원하기 때문에 생긴다는 개념. 임금의 실제 지불자는 소비자.</div></div>
+        <div class="term"><div class="t">임금노동 (Wage Labor)</div><div class="d">자발적이고 보상이 따르는 노동. 쌍방의 동의가 필요하다는 점에서 노예노동과 구별된다.</div></div>
+        <div class="term"><div class="t">노동의 비특정성 (Non-specificity)</div><div class="d">인간 노동은 학습을 통해 다양한 용도로 재배치될 수 있다는 성질. 자본재의 경직성과 대비된다.</div></div>
+        <div class="term"><div class="t">자본재의 특정성 (Specificity)</div><div class="d">자본재는 대개 특정 용도에 고정되어 있어, 그 용도가 사라지면 가치가 급락한다.</div></div>
+        <div class="term"><div class="t">경기순환 (Business Cycle)</div><div class="d">신용팽창에 따른 인위적 호황과 긴축에 따른 불황·대량 실업의 반복. 실업이 업종 단위로 몰려 터지는 것이 특징.</div></div>
+        <div class="term"><div class="t">최저임금의 고용 금지 효과</div><div class="d">MRP가 법정 하한보다 낮은 사람의 고용을 사실상 불법화하는 효과. 특히 미숙련 신규 진입자를 배제한다.</div></div>
+        <div class="term"><div class="t">착취론 (Exploitation Theory)</div><div class="d">자본가가 노동자가 만든 가치를 가로챈다는 주장. 노동가치설을 전제로 하므로 그 전제와 함께 무너진다.</div></div>
+        <div class="term"><div class="t">잔여 청구권자 (Residual Claimant)</div><div class="d">임금·비용을 모두 지급한 뒤 남는 것을 갖는 쪽. 남지 않으면 손실을 떠안으므로 위험을 부담한다.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4-13. 4강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>루트비히 폰 미제스</b><br>(Ludwig von Mises)</td><td>오스트리아학파 2세대</td><td>노동과 생산의 정의를 제공. 4강의 개념적 뼈대.</td></tr>
+            <tr><td><b>존 메이너드 케인스</b><br>(J. M. Keynes)</td><td>케인스학파 창시자</td><td>1930년의 "주 15시간 노동" 예측. 인간 필요에 상한이 있다는 전제 때문에 빗나갔다고 비판받음.</td></tr>
+            <tr><td><b>카를 마르크스</b><br>(Karl Marx)</td><td>마르크스주의 경제학</td><td>착취론의 원천. 노동가치설이라는 전제가 2강에서 이미 반박되었다는 점이 §4.7의 핵심.</td></tr>
+            <tr><td><b>카를 멩거</b><br>(Carl Menger)</td><td>오스트리아학파 창시자</td><td>소비재(1차 재화)와 고차 재화의 구분이 소비재·자본재 논의의 원형.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -213,33 +507,103 @@
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
 
       <details class="q">
-        <summary>Q1. 노동이 "음(-)의 효용"을 갖는다는 것은 무슨 뜻인가?</summary>
-        <div class="a"><b>정답:</b> 노동 그 자체는 하고 싶어서 하는 활동이 아니라, 그 결과물(산출)이 그 불편함보다 가치 있기 때문에 하는 활동이라는 뜻.</div>
+        <summary>Q1. 미제스의 노동 정의는? 이 정의에서 어떤 함의가 따라 나오는가?</summary>
+        <div class="a"><b>정답:</b> "인간이 자신의 몸을 목적 달성의 수단으로 사용하는 것". 함의는 ① 사용되는 자원이 인간에게 가장 가까운 것(몸과 능력)이라는 점, ② 몸은 남에게 넘길 수 없고 무한정 쓸 수도 없으므로 노동은 언제나 희소하다는 점이다.</div>
       </details>
 
       <details class="q">
-        <summary>Q2. 자본재(생산재)가 존재하려면 반드시 무엇이 전제되어야 하는가?</summary>
-        <div class="a"><b>정답:</b> 소비의 희생. 모든 자본재는 원래 소비될 수도 있었던 자원이 대신 생산에 투입된 것이다.</div>
+        <summary>Q2. 노동이 "정의상" 비효용을 갖는다는 것을 논리적으로 설명하라.</summary>
+        <div class="a"><b>정답:</b> 어떤 활동이 그 자체로 즐겁기만 하다면 그것은 정의상 <b>여가</b>이지 노동이 아니다. 따라서 노동이라 불리는 활동에는 반드시 여가를 포기하는 부담이 포함되어 있다. 결정적 증거는 <b>보상의 존재</b>다 — 부담이 없다면 임금이라는 보상이 필요할 이유가 없다.</div>
       </details>
 
       <details class="q">
-        <summary>Q3. 샌드위치 가게에서 직원을 추가 고용해 하루 20개를 더 팔고, 샌드위치 1개당 5달러, 재료비 2달러라면 이 직원의 한계수입생산은?</summary>
-        <div class="a"><b>정답:</b> 20 × (5−2) = 60달러. 이 직원의 임금이 60달러 미만이면 고용하는 것이 이득이다.</div>
+        <summary>Q3. "좋아하는 일을 하면 노동이 아니다"는 반례가 될 수 있는가?</summary>
+        <div class="a"><b>정답:</b> 되지 않는다. 일을 즐기는 사람도 무보수로 무한히 일하지는 않는다. 여기서도 한계 분석이 작동해 첫 한 시간은 즐거워도 열두 번째 시간은 그렇지 않다. 즉 그런 직업은 여가와 노동이 섞여 있는 활동이며, 어느 지점을 넘으면 보상이 필요해진다.</div>
       </details>
 
       <details class="q">
-        <summary>Q4. 강의가 지목하는 실업의 두 가지 주요 원인은?</summary>
-        <div class="a"><b>정답:</b> ① 인플레이션(경기순환 포함) — 통화가치 하락과 신용팽창-긴축 사이클로 기업이 임금을 감당 못해 해고. ② 최저임금법 — 생산성이 낮은 노동자의 고용을 사실상 불법화.</div>
+        <summary>Q4. 노동을 이해하는 능력이 3강의 시간선호와 어떻게 연결되는가?</summary>
+        <div class="a"><b>정답:</b> 어린아이는 즉각적 만족만 추구하며, 나중의 보상을 위해 지금을 참는다는 개념이 아직 없다. 성장한다는 것은 <b>미래의 나를 위해 현재의 나를 쓰는 법</b>을 배우는 것이므로, 노동을 이해하는 능력은 곧 <b>시간선호가 낮아지는 과정</b>과 같다.</div>
       </details>
 
       <details class="q">
-        <summary>Q5. 케인스의 "2030년 주 15시간 노동" 예측을 강의는 왜 틀렸다고 보는가?</summary>
-        <div class="a"><b>정답:</b> 경제 문제(선택의 필요성)는 인간의 조건에서 영원히 사라지지 않기 때문. 아무리 풍요로워져도 시간은 유한하고 이성은 항상 더 나은 미래를 상상하므로, 현재와 미래 사이의 선택(그리고 그를 위한 노동 유인)은 계속 존재한다.</div>
+        <summary>Q5. 미제스의 생산 정의에서 "이성의 설계"가 왜 중요한가?</summary>
+        <div class="a"><b>정답:</b> 생산은 물질을 창조하는 일이 아니기 때문이다. 인간은 원자를 만들지 못한다. 생산이란 이미 존재하는 것을 <b>인간에게 더 유용한 배치로 재배열하는 일</b>이며, 그 재배열의 방향을 정하는 것이 인간의 이성이다.</div>
       </details>
 
       <details class="q">
-        <summary>Q6. 착취론에 대한 반박의 핵심 논리는?</summary>
-        <div class="a"><b>정답:</b> 자본가가 제공하는 자본재(예: 택시기사의 자동차)가 생산성 향상에 실질적으로 기여하며, 그 자본재는 자본가가 소비를 희생해 만든 것이므로, 자본가의 몫이 부당한 착취가 아니라 생산성 기여에 대한 정당한 대가라는 것.</div>
+        <summary>Q6. 소비재와 자본재의 차이는? 자본재는 어떻게 만족에 도달하는가?</summary>
+        <div class="a"><b>정답:</b> 소비재는 인간의 필요를 <b>직접</b> 충족시키는 생산의 최종 목적(빵·옷)이고, 자본재는 소비재를 만들기 위해 쓰이는 재화(오븐·재봉틀·공장)다. 자본재는 그 자체로는 만족을 주지 못하며 <b>소비재를 통해서만 간접적으로</b> 만족에 도달한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. "모든 자본재는 포기된 소비다"를 어부의 그물로 설명하라.</summary>
+        <div class="a"><b>정답:</b> 어부가 그물을 만드는 이틀 동안 그는 물고기를 잡지 못한다. 따라서 그 이틀치 식량은 <b>미리 저축해둔 것</b>이어야 한다. 저축이 없으면 그물도 없다. 세상의 모든 자본재는 누군가가 지금 소비할 수 있었던 것을 소비하지 않은 결과다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 자본재가 생기려면 어떤 세 조건이 필요한가?</summary>
+        <div class="a"><b>정답:</b> ① <b>저축</b> — 자본재를 만드는 기간을 버틸 여유. ② <b>낮은 시간선호</b> — 미래의 더 큰 산출을 위해 현재를 참는 태도. ③ <b>재산권 보장</b> — 저축한 것과 만든 자본재가 내 것으로 남는다는 보장. 셋 중 하나라도 없으면 자본은 축적되지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 샌드위치 가게에서 직원 추가 시 하루 20개 증산, 개당 5달러, 재료비 2달러라면 MRP는? 임금은 어느 구간에서 성립하는가?</summary>
+        <div class="a"><b>정답:</b> 개당 기여 마진은 5 − 2 = 3달러, MRP = 20 × 3 = <b>하루 60달러</b>. 임금이 60달러 미만이면 고용이 이득이고, 그 이상이면 고용할수록 손해다. 따라서 60달러가 이 노동자에 대한 <b>임금의 천장</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 임금을 실제로 지불하는 주체는 누구인가?</summary>
+        <div class="a"><b>정답:</b> 궁극적으로 <b>소비자</b>다. 노동 수요는 <b>파생 수요</b>이기 때문이다 — 고용주가 노동을 원해서 고용하는 것이 아니라, 소비자가 샌드위치를 원하기 때문에 샌드위치 만드는 사람이 필요해진다. 고용주는 소비자의 평가를 노동시장에 전달하는 중개자에 가깝다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 임금을 지속적으로 올리는 방법은 무엇인가? 지난 200년간 임금이 오른 진짜 이유는?</summary>
+        <div class="a"><b>정답:</b> MRP를 높이는 것뿐이며, 방법은 더 많이 생산하거나(자본·기술), 더 가치 있는 것을 생산하거나(숙련·판단), 낭비를 줄이는 것이다. 지난 200년간 임금이 오른 것은 협상력 때문이 아니라 노동자 한 명이 다루는 <b>자본과 에너지의 양</b>이 폭증해 MRP가 올라갔기 때문이다. 삽을 든 사람과 굴착기에 앉은 사람의 차이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 노동의 "비특정성"이란? 이것이 왜 인간 노동 수요를 0이 되지 않게 하는가?</summary>
+        <div class="a"><b>정답:</b> 자본재는 대개 특정 용도에 고정되어 용도가 사라지면 고철이 되지만, 인간은 <b>배우고 옮기고 다시 배울 수 있다.</b> 게다가 인간의 필요는 무한하므로(2강) 채워지지 않은 필요가 언제나 남아 있고, 노동은 그쪽으로 재배치된다. 그래서 특정 직무는 사라져도 노동 수요 총량은 사라지지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 강의가 지목하는 실업의 세 경로는? 이 셋의 공통점은?</summary>
+        <div class="a"><b>정답:</b> ① <b>통화팽창</b> — 물가는 올랐지만 생산성은 그대로여서 기업이 오른 명목임금을 감당하지 못함. ② <b>경기순환</b> — 신용팽창이 특정 업종에 지속 불가능한 투자를 몰아넣고, 긴축 시 그 업종 전체가 동시에 무너짐. ③ <b>최저임금법</b> — MRP가 법정 하한보다 낮은 사람의 고용을 불법화. 공통점은 셋 다 <b>시장 바깥에서 들어온 개입</b>이라는 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. 통화팽창발 실업과 경기순환발 실업 중 어느 쪽이 더 심각하며, 왜인가?</summary>
+        <div class="a"><b>정답:</b> <b>경기순환발 실업</b>이 더 심각하다. 통화팽창은 물가와 임금의 조정 문제이지만, 경기순환은 <b>자본이 잘못된 곳에 배치된</b> 구조적 문제다. 실업이 여러 산업에 골고루가 아니라 특정 업종에 집중되어 동시에 터지므로, 그 인력과 자본을 재배치하는 데 훨씬 오랜 시간이 걸린다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 최저임금이 실제로 배제하는 사람은 누구인가? 왜 이것이 특히 아픈가?</summary>
+        <div class="a"><b>정답:</b> 이미 고임금을 받는 숙련자는 영향이 없다. 배제되는 것은 MRP가 법정 하한보다 낮은 사람, 즉 <b>미숙련 신규 진입자</b>다. 첫 일자리는 임금뿐 아니라 <b>훈련</b>을 얻는 자리인데, 그 자리가 사라지면 MRP를 올릴 사다리의 첫 칸 자체가 없어진다. 그래서 강의는 최저임금을 "임금 하한"이 아니라 <b>고용 금지선</b>이라 부른다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. 스위스 사례는 무엇을 보여주기 위해 제시되는가?</summary>
+        <div class="a"><b>정답:</b> 실업이 노동시장 자체의 성질이 아니라 <b>화폐 제도의 함수</b>일 수 있다는 것이다. 1970년대까지 금과의 연결을 유지하는 동안 스위스는 물가가 안정적이고 실업률이 매우 낮았으나, 그 연결을 포기한 뒤에는 다른 나라들처럼 주기적 침체와 실업의 물결을 겪게 되었다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 케인스의 "2030년 주 15시간" 예측은 어떤 전제 때문에 빗나갔는가?</summary>
+        <div class="a"><b>정답:</b> ① 인간의 필요에 <b>정해진 상한</b>이 있다는 전제 — 실제로 필요는 층위를 이루며 무한 확장된다(2강). ② 충분히 풍요로워지면 <b>경제 문제가 해결</b>된다는 전제 — 경제 문제는 물자 부족이 아니라 <b>선택의 불가피성</b>이며, 시간이 유한한 한 사라지지 않는다(3강). 생산성 예측 자체는 대체로 맞았지만 전제가 틀렸다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q18. 착취론의 논증 구조는 어디서부터 무너지는가?</summary>
+        <div class="a"><b>정답:</b> <b>첫 전제(노동가치설)</b>부터 무너진다. 2강의 진흙 파이 논증이 보였듯 노동이 가치를 만드는 것이 아니라, 사람들이 원하는 산출물이 있을 때 그것을 만드는 노동에 가치가 <b>역으로</b> 부여된다. 첫 전제가 무너지면 "생산물의 가치는 전부 노동자의 것" 이하 모든 단계가 자동으로 무너진다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q19. 택시 사고실험이 보여주는 것은?</summary>
+        <div class="a"><b>정답:</b> 기사가 자동차를 거부하고 승객을 업고 나른다면 <b>노동은 몇 배로 늘지만 산출은 처참하게 줄어든다.</b> 차이를 만든 것은 노동이 아니라 <b>자본재</b>다. 따라서 자동차가 만들어낸 생산성 향상분을 전부 노동자의 몫이라고 주장할 근거가 없으며, 그 자동차 자체가 누군가가 소비를 포기한 결과다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q20. 임금노동에서 노동자가 받는 것은 임금뿐인가?</summary>
+        <div class="a"><b>정답:</b> 아니다. 노동자는 산출물이 팔리기 <b>전에</b> 확정된 임금을 받는 반면, 자본 제공자는 산출물이 팔린 뒤 남는 것만 받고 실패하면 잃는다(잔여 청구권자). 즉 노동자가 받는 것에는 <b>기다리지 않아도 되는 확실성</b>이 포함되어 있으며, 판매 위험을 자본 제공자가 대신 떠안는다. 각자 부족한 것을 맞바꾸는 상호 이익 거래라는 2강의 결론이 그대로 적용된다.</div>
       </details>
     </div>
   </section>
@@ -248,12 +612,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>실업의 원인을 전적으로 인플레이션과 최저임금법으로 설명하는 이 강의의 시각에 동의하는가? 다른 요인(기술 변화, 산업 구조조정 등)은 어떻게 설명될 수 있을까?</li>
-        <li>한계수입생산 개념은 명확한 산출물이 있는 업종(샌드위치 가게)에는 적용하기 쉽지만, 산출을 측정하기 어려운 직종(예: 창작, 연구)에는 어떻게 적용할 수 있을까?</li>
-        <li>노동의 "비특정성" 덕분에 인간 노동 수요가 항상 존재한다는 주장은, AI·자동화가 발전하는 오늘날에도 여전히 유효할까?</li>
-        <li>착취론에 대한 이 강의의 반박에 마르크스주의 경제학자라면 어떤 재반박을 할 수 있을까?</li>
+        <li>실업의 원인을 통화팽창·경기순환·최저임금으로 설명하는 이 강의의 시각에 동의하는가? 마찰적 실업(구직 탐색), 산업 구조조정, 지역 간 이동 비용 같은 요인은 이 틀 안에서 어떻게 다뤄질 수 있을까?</li>
+        <li>한계수입생산은 샌드위치 가게처럼 산출이 명확한 곳에서는 계산할 수 있다. 연구·교육·간호처럼 산출을 세기 어려운 직종에서 임금이 정해지는 방식은 이 원리와 어떻게 다를까? 원리가 다른가, 아니면 측정만 어려운 것인가?</li>
+        <li>최저임금이 "고용 금지선"이라면, 그럼에도 최저임금 인상 후 고용이 크게 줄지 않았다는 연구들은 어떻게 설명할 수 있을까? 1강의 방법론(데이터는 이론을 검증할 수 없다)이 여기서도 그대로 적용되는가?</li>
+        <li>노동의 비특정성 덕분에 인간 노동 수요가 사라지지 않는다는 주장은, 학습 능력 자체를 대체하는 기술이 등장한다면 어떻게 될까? "배울 수 있다"는 성질이 인간의 마지막 비교우위인가?</li>
+        <li>"모든 자본재는 포기된 소비"라면, 중앙은행이 창출한 신용으로 만들어진 자본재는 누구의 포기된 소비인가? (14~15강을 미리 겨냥한 질문)</li>
+        <li>착취론에 대한 강의의 반박에 마르크스주의 경제학자라면 어떤 재반박이 가능할까? 특히 "자본가는 위험을 부담한다"는 논거에 대해.</li>
+        <li>케인스의 예측이 빗나간 원인 중, 인간 욕구의 무한성과 화폐 제도(저축의 구매력 잠식) 중 어느 쪽이 더 크게 작용했다고 보는가?</li>
+        <li>자신의 일을 여가와 노동으로 나눠보고, 자기 MRP를 올리기 위해 실제로 할 수 있는 일이 무엇인지 세 가지 방법(생산량·가치·낭비) 각각에서 적어보자.</li>
       </ul>
-      <p class="quote">💡 학습 팁: 1강의 최저임금 사례, 4강의 한계수입생산 개념을 함께 놓고 보면, 이 강좌가 "가격(임금)과 한계 분석"을 얼마나 일관되게 여러 주제에 적용하는지 잘 드러납니다.</p>
+      <p class="quote">💡 학습 팁: 1강의 최저임금 사례와 4강의 한계수입생산을 나란히 놓고 보면, 이 강좌가 "가격과 한계 분석"이라는 단 하나의 도구를 얼마나 일관되게 여러 주제에 적용하는지가 드러납니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        5강 <b>재산권</b>은 4강이 계속 전제로 깔아온 조건을 정면으로 다룹니다. 저축한 것이 내 것으로 남지 않는다면 아무도 소비를 미루지 않고, 자본도 문명도 축적되지 않습니다. 재산권이 왜 임의로 정한 규칙이 아니라 <b>희소성에서 논리적으로 도출되는 것</b>인지가 핵심입니다.
+      </div>
     </div>
   </section>
 
