@@ -49,11 +49,28 @@ api/ask.js           # 질의응답용 Vercel 서버리스 함수 (Gemini API �
 api/notes.js         # 노트 동기화용 Vercel 서버리스 함수 (Upstash Redis 호출)
 data/knowledge-base.json  # 1~18강 학습 자료를 모은 질의응답용 지식베이스
 scripts/build-knowledge-base.py  # 강의 HTML에서 지식베이스를 다시 생성하는 스크립트
+scripts/build-print-html.py      # 18개 강의를 하나의 인쇄용 문서로 합치는 스크립트
+scripts/render-pdf.mjs           # 인쇄용 문서를 A4 PDF로 렌더링하는 스크립트
+경제학원론_학습노트_전체18강.pdf   # 전체 강의 PDF (230쪽)
 ```
 
 1강부터 18강까지 모든 강의 노트가 등록되었습니다.
 
 GitHub Pages 또는 Vercel로 배포하면 `index.html`이 자동으로 저장소의 홈페이지로 뜹니다.
+
+## 📄 전체 18강 PDF
+
+`경제학원론_학습노트_전체18강.pdf` (230쪽)에 18개 강의의 모든 탭 내용이 담겨 있습니다. 인쇄본에는 접힘이 없으므로 **퀴즈 정답이 모두 펼쳐진 상태**이고, 표지·목차·쪽번호가 포함됩니다. `index.html`에서도 내려받을 수 있습니다.
+
+강의 HTML을 수정한 뒤 PDF를 갱신하려면:
+
+```bash
+python3 scripts/build-print-html.py   # 18개 강의를 print.html로 병합
+npm install playwright                # 최초 1회
+node scripts/render-pdf.mjs           # print.html -> PDF
+```
+
+`print.html`은 중간 산출물이라 저장소에 포함하지 않습니다(`.gitignore`). 크로미움 경로를 직접 지정하려면 `PLAYWRIGHT_CHROMIUM` 환경변수를 사용하세요.
 
 ## 💬 질문하기 (AI 질의응답) 설정
 
