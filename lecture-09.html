@@ -2,80 +2,335 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 9강 무역</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 9강 · 무역</h1>
-    <div class="sub">합의 vs 강압 · 절대우위와 비교우위 · 시장의 규모 · 연필 이야기</div>
+    <div class="sub">합의와 강압 · 교환의 두 원천 · 절대우위와 비교우위 · 분업과 시장의 규모 · 연필의 교훈 · 무역 장벽</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 9강(<a href="https://www.youtube.com/watch?v=LMB_5j2EIlc" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">9.0</span>혼자에서 여럿으로</h2>
+      <p class="lead">From one person to many</p>
+      <p>1강부터 8강까지는 사실상 <b>한 사람</b>의 경제학이었습니다. 한 사람이 시간을 어떻게 배분하고(3·4강), 자본을 어떻게 쌓고(6강), 기술과 동력을 어떻게 쓰는지(7·8강)를 다뤘습니다. 9강부터 시야가 바뀝니다 — <b>여러 사람이 함께 있을 때 무슨 일이 벌어지는가.</b></p>
+      <p>답은 놀랍도록 강력합니다. 사람이 둘만 되어도, 두 사람이 각자 따로 사는 것보다 <b>훨씬 더 많이</b> 만들 수 있습니다. 그리고 그 이유는 한 사람이 다른 사람보다 뛰어나서가 아닙니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-1. 9강의 논증 구조</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:34%">명제</th><th>귀결</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>사람 사이의 상호작용은 <b>합의</b> 아니면 <b>강압</b>뿐이다</td><td>이 강좌의 도덕·경제 축을 동시에 세움</td></tr>
+            <tr><td>②</td><td>합의된 교환은 언제나 <b>양쪽에 이득</b>이다</td><td>2강 주관적 가치의 직접 귀결</td></tr>
+            <tr><td>③</td><td>특화하면 교환할 것이 <b>더 많아진다</b></td><td>절대우위</td></tr>
+            <tr><td>④</td><td>모든 면에서 열등해도 <b>여전히</b> 이득이다</td><td><b>비교우위</b> — 이 강의의 핵심</td></tr>
+            <tr><td>⑤</td><td>시장이 클수록 분업이 <b>더 세밀해진다</b></td><td>연필의 교훈 · 11강 시장으로 연결</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.1</span>합의와 강압 — 상호작용의 두 가지 형태</h2>
+      <p class="lead">Consent and coercion: the only two ways</p>
+      <p>강의는 단순하지만 강력한 분류에서 출발합니다. 사람이 사람과 관계 맺는 방식은 <b>두 가지뿐</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-2. 합의와 강압의 비교</caption>
+          <thead>
+            <tr><th style="width:18%">항목</th><th style="width:34%">합의 (consent)</th><th>강압 (coercion)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>성립 조건</td><td>양쪽 모두 동의해야 함</td><td>한쪽의 의사만으로 성립</td></tr>
+            <tr><td>각자의 기대</td><td>둘 다 <b>이득을 기대</b>하고 참여</td><td>한쪽은 <b>손실을 확신</b>하면서 당함</td></tr>
+            <tr><td>게임의 성격</td><td><b>포지티브섬</b> — 총합이 커짐</td><td><b>제로섬 또는 마이너스섬</b></td></tr>
+            <tr><td>반복 가능성</td><td>계속 반복됨 — 양쪽이 원함</td><td>지속하려면 계속 힘을 들여야 함</td></tr>
+            <tr><td>생산 유인</td><td>더 만들 유인이 생김</td><td>만들면 뺏기므로 <b>덜 만들게 됨</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>왜 강압은 마이너스섬인가</h3>
+      <p>"훔치면 도둑은 이득이고 주인은 손해니 제로섬 아닌가?"라는 질문이 나올 수 있습니다. 2강의 주관적 가치론을 적용하면 답이 나옵니다.</p>
+      <ol class="steps">
+        <li>물건이 원래 주인에게 있었다는 것은, 그가 그것을 <b>다른 무엇보다 높게</b> 평가했다는 뜻입니다(그래서 팔지 않았습니다).</li>
+        <li>도둑은 그 물건을 대개 헐값에 처분합니다 — 그에게는 훨씬 낮은 가치입니다.</li>
+        <li>따라서 물건은 <b>높게 평가하는 사람에게서 낮게 평가하는 사람에게로</b> 이동했습니다.</li>
+        <li>거래가 부를 창출하는 것과 <b>정확히 반대 방향</b>으로 작동한 것입니다.</li>
+      </ol>
+      <p>여기에 더해, 강압이 존재하는 사회에서는 사람들이 <b>만들기를 멈춥니다.</b> 뺏길 것을 알면 저축하지 않고, 저축하지 않으면 자본이 없고(6강), 자본이 없으면 생산성이 없습니다. 강압의 진짜 비용은 뺏긴 물건이 아니라 <b>만들어지지 않은 모든 것</b>입니다.</p>
+
+      <div class="callout">
+        <span class="lbl">크루소와 프라이데이</span>
+        무인도에 표류한 두 사람이 만났다고 합시다. 선택지는 셋입니다 — <b>싸운다 / 한쪽이 다른 쪽을 지배한다 / 협력한다.</b> 앞의 둘은 한 번의 승부로 끝나고 그 뒤에는 감시 비용이 계속 듭니다. 협력은 <b>매일 반복해서</b> 양쪽 모두에게 이득을 줍니다. 이것이 문명의 기본 계산식이며, 16강 폭력과 18강 문명에서 다시 등장합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.2</span>교환의 첫 번째 원천 — 주관적 가치와 한계효용</h2>
+      <p class="lead">Why trade benefits both: subjective value</p>
+      <p>2강에서 이미 배운 내용이지만, 여기서 무역 이론의 토대로 다시 세워집니다.</p>
+      <p class="quote">자발적 교환이 일어났다는 사실 자체가, <b>각자가 받은 것을 내준 것보다 높게 평가했다</b>는 증거다.</p>
+      <p>여기에 <b>한계효용 체감</b>이 더해지면 교환의 이유가 훨씬 흔해집니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-3. 한계효용 체감이 만드는 교환 기회</caption>
+          <thead>
+            <tr><th style="width:20%">사람</th><th style="width:22%">보유</th><th style="width:26%">한계 사과의 가치</th><th>한계 오렌지의 가치</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>A</b></td><td>사과 20 · 오렌지 0</td><td><b>낮음</b> (이미 물림)</td><td><b>높음</b> (하나도 없음)</td></tr>
+            <tr><td><b>B</b></td><td>사과 0 · 오렌지 20</td><td><b>높음</b></td><td><b>낮음</b></td></tr>
+            <tr><td colspan="4"><b>결과:</b> 사과 몇 개와 오렌지 몇 개를 맞바꾸면 <b>둘 다</b> 만족이 커진다. 새로 만들어진 과일은 하나도 없다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">여기서 멈추면 절반만 이해한 것</span>
+        이 설명은 <b>이미 존재하는 재화의 재배치</b>만 다룹니다. 교환의 이득이 이것뿐이라면 한 번 나눠 갖고 나면 끝입니다. 무역의 진짜 힘은 다음 절 — <b>교환이 가능하다는 사실이 생산 방식 자체를 바꾼다</b>는 데 있습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.3</span>교환의 두 번째 원천 — 절대우위</h2>
+      <p class="lead">Specialization and absolute advantage</p>
+      <p>크루소는 낚시를 잘하고, 프라이데이는 사냥을 잘합니다. 각자 두 가지를 다 하면 둘 다 못하는 쪽에 시간을 낭비하게 됩니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-4. 절대우위가 있을 때의 특화 이득 (예시 수치)</caption>
+          <thead>
+            <tr><th style="width:20%">상황</th><th style="width:26%">크루소</th><th style="width:26%">프라이데이</th><th>합계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>각자 반반씩</td><td>물고기 3 · 토끼 1</td><td>물고기 1 · 토끼 3</td><td>물고기 4 · 토끼 4</td></tr>
+            <tr><td><b>특화 후 교환</b></td><td>물고기 <b>6</b> · 토끼 0</td><td>물고기 0 · 토끼 <b>6</b></td><td><b>물고기 6 · 토끼 6</b></td></tr>
+            <tr><td colspan="4">같은 시간, 같은 사람, 같은 도구인데 총 산출이 <b>50% 늘었다.</b> 늘어난 것은 오직 <b>배치</b>다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>여기에 <b>학습 효과</b>가 겹칩니다. 한 가지 일을 반복하면 점점 더 능숙해지고, 그 일에 맞는 도구(자본, 6강)를 만들 유인도 생깁니다. 특화는 한 번의 이득이 아니라 <b>시간이 갈수록 커지는 이득</b>입니다.</p>
+
+      <p>그런데 여기서 자연스러운 반론이 나옵니다 — <b>한 사람이 모든 일을 다 잘한다면?</b> 그 사람에게는 거래할 이유가 없어 보입니다. 이 질문에 대한 답이 경제학에서 가장 중요한 정리 중 하나입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.4</span>비교우위 — 이 강의의 핵심</h2>
+      <p class="lead">Comparative advantage: the most counterintuitive theorem in economics</p>
+      <p>데이비드 리카도가 1817년에 정식화한 명제는 이렇습니다.</p>
+      <p class="quote">한 사람이 <b>모든 것을</b> 상대보다 잘 만들더라도, 두 사람의 <b>기회비용이 다르기만 하면</b> 서로 특화하고 교환할 때 둘 다 이득을 본다.</p>
+
+      <h3>수치로 확인하기</h3>
+      <p>크루소가 두 가지 모두에서 프라이데이보다 뛰어난 경우를 봅시다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-5. 하루에 생산 가능한 양 (크루소가 모든 면에서 우월)</caption>
+          <thead>
+            <tr><th style="width:24%">사람</th><th style="width:26%">물고기만 잡으면</th><th style="width:26%">토끼만 잡으면</th><th>비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>크루소</b></td><td>10마리</td><td>10마리</td><td>둘 다 절대우위</td></tr>
+            <tr><td><b>프라이데이</b></td><td>2마리</td><td>5마리</td><td>둘 다 절대열위</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이제 <b>기회비용</b>을 계산합니다 — 하나를 얻기 위해 포기해야 하는 다른 것의 양입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-6. 기회비용 계산 — 여기서 비교우위가 드러난다</caption>
+          <thead>
+            <tr><th style="width:24%">사람</th><th style="width:30%">물고기 1마리의 기회비용</th><th>토끼 1마리의 기회비용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>크루소</b></td><td>토끼 <b>1.0</b>마리</td><td>물고기 <b>1.0</b>마리</td></tr>
+            <tr><td><b>프라이데이</b></td><td>토끼 <b>2.5</b>마리</td><td>물고기 <b>0.4</b>마리</td></tr>
+            <tr><td><b>더 싸게 만드는 쪽</b></td><td><b>크루소</b> (1.0 &lt; 2.5)</td><td><b>프라이데이</b> (0.4 &lt; 1.0)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>결과가 나왔습니다. 크루소는 <b>물고기</b>에, 프라이데이는 <b>토끼</b>에 비교우위가 있습니다. 프라이데이가 모든 면에서 뒤처지는데도 그렇습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-7. 특화 전후 비교</caption>
+          <thead>
+            <tr><th style="width:24%">상황</th><th style="width:24%">크루소</th><th style="width:24%">프라이데이</th><th>총 산출</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>각자 반나절씩</td><td>물고기 5 · 토끼 5</td><td>물고기 1 · 토끼 2.5</td><td>물고기 6 · 토끼 7.5</td></tr>
+            <tr><td><b>특화</b></td><td>물고기 <b>10</b></td><td>토끼 <b>5</b></td><td>물고기 10 · 토끼 5</td></tr>
+            <tr><td colspan="4">물고기가 4마리 늘고 토끼가 2.5마리 줄었습니다. 크루소가 <b>토끼 쪽에 조금만</b> 시간을 나누면 두 품목 모두 이전보다 많아지는 배분을 찾을 수 있고, 그 지점에서 교환하면 <b>둘 다</b> 이전보다 잘 먹습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>왜 이것이 그토록 중요한가</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-8. 비교우위가 무너뜨리는 통념들</caption>
+          <thead>
+            <tr><th style="width:36%">통념</th><th>비교우위의 답</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>"우리가 모든 걸 더 잘 만드니 수입할 이유가 없다"</td><td>기회비용이 다르면 여전히 이득이다. 잘하는 것에 집중할수록 더 그렇다.</td></tr>
+            <tr><td>"저 나라는 아무것도 잘하지 못하니 무역할 게 없다"</td><td>절대적으로 열등해도 <b>상대적으로</b> 덜 열등한 분야가 반드시 있다.</td></tr>
+            <tr><td>"임금이 낮은 나라와 거래하면 우리가 진다"</td><td>거래는 승부가 아니다. 각자 기회비용이 낮은 쪽에 집중해 총량이 커진다.</td></tr>
+            <tr><td>"자급자족이 안전하다"</td><td>자급자족은 <b>모든 것을 기회비용이 높은 방식으로</b> 만드는 것이다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">개인에게도 그대로 적용된다</span>
+        뛰어난 외과의가 타이핑도 비서보다 빠를 수 있습니다. 그래도 그가 직접 타이핑하지 않는 이유는 <b>그 시간의 기회비용이 수술이기 때문</b>입니다. 비교우위는 국가 간 무역 이론이기 이전에, <b>왜 우리가 모든 것을 스스로 하지 않는가</b>에 대한 설명입니다.
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">한계도 알아둘 것</span>
+        비교우위는 <b>총 산출이 커진다</b>는 것을 보이지, 그 이득이 어떻게 <b>분배</b>되는지는 말해주지 않습니다. 산업 구조가 바뀌는 과정에서 특정 지역·직종의 사람들이 실제 손실을 겪을 수 있고, 그 조정에는 7강에서 본 <b>전환 비용</b>이 듭니다. 총량 논증과 분배 문제는 서로 다른 질문이며, 하나로 다른 하나를 대신할 수 없습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.5</span>분업과 시장의 규모</h2>
+      <p class="lead">The division of labor is limited by the extent of the market</p>
+      <p>비교우위는 두 사람 사이에서도 작동합니다. 그런데 참여자가 늘어나면 무슨 일이 벌어질까요?</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-9. 시장 규모와 분업의 세밀도</caption>
+          <thead>
+            <tr><th style="width:22%">공동체 규모</th><th style="width:32%">가능한 분업</th><th>생활 수준</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>혼자</td><td>모든 것을 직접</td><td>겨우 생존</td></tr>
+            <tr><td>수십 명 마을</td><td>농부 · 대장장이 · 목수 정도</td><td>기본적 생존 + 약간의 여유</td></tr>
+            <tr><td>수만 명 도시</td><td>수백 개의 직업</td><td>전문 서비스와 다양한 재화</td></tr>
+            <tr><td><b>수십억 명 세계 시장</b></td><td><b>극도로 좁은 전문 영역</b> (특정 부품의 특정 공정만 평생)</td><td><b>고도로 정교한 재화와 서비스</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>핵심은 이것입니다. 아주 좁은 영역에 특화하려면 <b>그 특화된 산출물을 사줄 사람이 충분히 많아야</b> 합니다. 마을 하나에서 "특정 반도체 장비의 특정 렌즈만 평생 연마하는 사람"은 존재할 수 없습니다. 그 일로 먹고살 수 있으려면 세계 시장이 있어야 합니다.</p>
+      <p class="quote">분업의 세밀도는 <b>시장의 규모</b>에 의해 제한된다.</p>
+      <p>그리고 세밀한 분업은 곧 <b>생산성</b>입니다. 그래서 시장의 확대는 그 자체로 부의 원천이 됩니다 — 새로운 자원이나 새로운 기술 없이도 말입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.6</span>연필의 교훈 — 아무도 연필을 만들 줄 모른다</h2>
+      <p class="lead">No single person knows how to make a pencil</p>
+      <p>강의는 레너드 리드의 에세이 <i>나는 연필(I, Pencil)</i>을 소개합니다. 밀턴 프리드먼이 즐겨 인용한 이 글의 논지는 하나입니다.</p>
+      <p class="quote">지구상의 <b>어느 누구도</b> 연필 한 자루를 혼자서 만들 줄 모른다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-10. 연필 한 자루에 필요한 협력의 층위</caption>
+          <thead>
+            <tr><th style="width:20%">부품</th><th style="width:30%">필요한 것</th><th>거기에 또 필요한 것</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>나무 몸통</td><td>벌목, 제재</td><td>톱·트럭·연료·강철·도로, 벌목공의 식사</td></tr>
+            <tr><td>흑연 심</td><td>광산 채굴, 점토 배합, 소성</td><td>채굴 장비, 가마, 전력(8강)</td></tr>
+            <tr><td>금속 링</td><td>광석 채굴, 제련, 압연</td><td>제철소, 그 제철소를 지은 설비</td></tr>
+            <tr><td>지우개</td><td>고무 재배 또는 합성</td><td>농장, 화학 공정, 국제 운송</td></tr>
+            <tr><td>페인트·접착제</td><td>수십 가지 화학 원료</td><td>정유, 실험실, 규격과 검사</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 사슬에 참여한 사람은 수천 명이며, 그들은 <b>서로 만난 적이 없고 언어도 종교도 다르며 서로를 좋아하지도 않습니다.</b> 게다가 그들 중 누구도 "연필을 만들자"는 목표를 갖고 일하지 않았습니다. 벌목공은 나무를 벴고, 광부는 흑연을 캤을 뿐입니다.</p>
+
+      <div class="callout">
+        <span class="lbl">두 개의 결론</span>
+        <b>① 중앙 사령탑은 없다.</b> 이 거대한 협력을 지시한 사람은 아무도 없습니다. 조율한 것은 <b>가격</b>입니다. 각자는 자기 앞의 가격만 보고 판단했는데, 그 결과로 연필이 나왔습니다.<br><br>
+        <b>② 지식은 분산되어 있다.</b> 연필을 만드는 방법에 대한 지식은 <b>어느 한 사람의 머릿속에도 존재하지 않고</b> 수천 명에게 흩어져 있습니다. 이것이 11강 시장에서 다룰 계산 논쟁의 핵심입니다 — 중앙에서 계획하려면 <b>아무 데도 모여 있지 않은 지식</b>을 모아야 하는데, 그것이 불가능한 이유입니다.
+      </div>
+
+      <p>그리고 그 결과, 우리는 <b>몇 초의 노동</b>으로 연필 한 자루를 살 수 있습니다. 혼자서는 평생을 들여도 만들 수 없는 물건을 말입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.7</span>무역 장벽과 고립의 대가</h2>
+      <p class="lead">The cost of barriers</p>
+      <p>지금까지의 논의를 뒤집으면 무역 장벽의 효과가 바로 나옵니다. 장벽은 <b>시장의 규모를 줄이는 것</b>이고, 시장의 규모가 줄면 분업의 세밀도가 줄고, 분업이 줄면 생산성이 줄어듭니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-11. 무역 장벽이 실제로 하는 일</caption>
+          <thead>
+            <tr><th style="width:24%">겉으로 보이는 것</th><th>실제로 벌어지는 것</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>"국내 산업을 보호한다"</td><td>보호받는 산업의 소수는 이득을 보고, <b>더 비싼 값을 치르는 모든 소비자</b>가 그 비용을 나눠 냅니다.</td></tr>
+            <tr><td>"일자리를 지킨다"</td><td>기회비용이 높은 방식으로 계속 생산하게 만들어, 그 자원이 <b>더 생산적인 곳에 쓰이는 것</b>을 막습니다(7강 러다이트 논리의 국제판).</td></tr>
+            <tr><td>"수입이 줄면 국부가 는다"</td><td>수입은 <b>얻는 것</b>이고 수출은 <b>내주는 것</b>입니다. 무역의 목적은 수출이 아니라 <b>수입할 수 있는 것</b>입니다.</td></tr>
+            <tr><td>"자급자족이 안전하다"</td><td>모든 것을 <b>가장 비싼 방식으로</b> 만드는 상태입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>강의는 미국의 사례를 듭니다. 50개 주가 관세와 국경 검사 없이 자유롭게 교역하는 <b>거대한 단일 시장</b>이라는 점이 미국 번영의 핵심 요인 중 하나라는 것입니다. 반면 역사적으로 무역 장벽이 촘촘했던 지역들은 그만큼 분업의 이익을 누리지 못했다고 봅니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">공정하게 짚을 점</span>
+        지역 간 번영 격차를 무역 장벽 하나로 설명하는 것은 지나친 단순화입니다. 언어·법 제도·전쟁의 역사·지리·자본 축적의 출발점이 모두 작용합니다. 다만 <b>시장의 규모가 분업의 한계를 정한다</b>는 명제 자체는 그런 역사적 해석과 별개로 성립하는 논리적 명제이며, 그 명제와 개별 역사 해석은 나누어 평가하는 것이 좋습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">9.8</span>정리 — 9강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 9</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-12. 9강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>상호작용은 합의 아니면 강압이다</td><td>합의는 포지티브섬, 강압은 마이너스섬</td><td><b>16강 폭력 · 12강 자본주의</b></td></tr>
+            <tr><td>자발적 교환은 양쪽에 이득이다</td><td>2강 주관적 가치의 직접 귀결</td><td>11강 시장</td></tr>
+            <tr><td>특화는 총 산출을 늘린다</td><td>배치만 바꿔도 산출이 커짐</td><td>10강 화폐(교환의 확대)</td></tr>
+            <tr><td>비교우위</td><td>모든 면에서 열등해도 거래 이득이 있다</td><td>무역·분업 전체의 근거</td></tr>
+            <tr><td>분업은 시장 규모가 제한한다</td><td>좁은 특화에는 넓은 시장이 필요</td><td><b>10강 화폐가 왜 필요한가</b></td></tr>
+            <tr><td>지식은 분산되어 있다</td><td>연필을 만들 줄 아는 사람은 없다</td><td><b>11강 계산 논쟁</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        9강은 한 가지 문제를 남깁니다. 물물교환은 <b>욕구의 이중 일치</b>가 있어야만 성립합니다 — 내가 가진 것을 원하면서 동시에 내가 원하는 것을 가진 사람을 찾아야 합니다. 시장이 커질수록 이 조건은 사실상 충족 불가능해집니다. 10강 <b>화폐</b>는 바로 이 병목을 어떻게 뚫었는가에 대한 이야기이며, 2강의 <b>한계효용 체감</b> 개념이 여기서 화폐 선택의 기준으로 다시 등장합니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>두 가지 상호작용 방식: 합의와 강압</h2>
@@ -117,14 +372,39 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">포지티브섬 / 제로섬</div><div class="d">양쪽 모두 이득을 보는 상호작용(무역) vs 한쪽의 이득이 다른 쪽의 손실인 상호작용(강압).</div></div>
-        <div class="term"><div class="t">절대우위 (Absolute Advantage)</div><div class="d">특정 재화를 다른 사람보다 더 적은 자원으로 생산할 수 있는 능력.</div></div>
-        <div class="term"><div class="t">비교우위 (Comparative Advantage)</div><div class="d">기회비용이 상대적으로 더 낮은 재화에 특화하는 것. 절대적으로 열등해도 무역의 이유가 됨.</div></div>
-        <div class="term"><div class="t">기회비용 (Opportunity Cost)</div><div class="d">한 재화를 생산하기 위해 포기해야 하는 다른 재화의 양.</div></div>
-        <div class="term"><div class="t">시장의 규모 (Extent of the Market)</div><div class="d">거래에 참여하는 사람의 수. 클수록 더 세밀한 분업과 특화가 가능해짐.</div></div>
-        <div class="term"><div class="t">나는 연필 (I, Pencil)</div><div class="d">단순한 상품도 수천 명의 익명 협력으로 만들어진다는 것을 보여주는 유명한 에세이.</div></div>
+        <div class="term"><div class="t">합의 (Consent)</div><div class="d">양쪽 모두의 동의로 성립하는 상호작용. 둘 다 이득을 기대하므로 포지티브섬이다.</div></div>
+        <div class="term"><div class="t">강압 (Coercion)</div><div class="d">한쪽의 의사만으로 성립하는 상호작용. 제로섬 또는 마이너스섬이며, 생산 유인 자체를 파괴한다.</div></div>
+        <div class="term"><div class="t">포지티브섬 (Positive-sum)</div><div class="d">참여자 전체의 만족 총합이 커지는 상호작용. 새 물건이 만들어지지 않아도 재배치만으로 발생한다.</div></div>
+        <div class="term"><div class="t">강압의 진짜 비용</div><div class="d">뺏긴 물건이 아니라, 뺏길 것을 알기에 애초에 <b>만들어지지 않은 모든 것</b>.</div></div>
+        <div class="term"><div class="t">절대우위 (Absolute Advantage)</div><div class="d">같은 자원으로 상대보다 더 많이 생산할 수 있는 능력.</div></div>
+        <div class="term"><div class="t">비교우위 (Comparative Advantage)</div><div class="d">기회비용이 상대적으로 낮은 분야. 모든 면에서 절대열위여도 반드시 하나는 존재한다.</div></div>
+        <div class="term"><div class="t">기회비용 (교환비율)</div><div class="d">한 재화 한 단위를 얻기 위해 포기해야 하는 다른 재화의 양. 비교우위를 판정하는 기준.</div></div>
+        <div class="term"><div class="t">특화 (Specialization)</div><div class="d">기회비용이 낮은 분야에 자원을 집중하는 것. 학습 효과와 전용 자본 축적으로 이득이 시간이 갈수록 커진다.</div></div>
+        <div class="term"><div class="t">시장의 규모 (Extent of the Market)</div><div class="d">거래에 참여하는 사람의 수. 분업의 세밀도를 제한하는 상한선.</div></div>
+        <div class="term"><div class="t">분산된 지식 (Dispersed Knowledge)</div><div class="d">생산에 필요한 지식이 어느 한 사람에게도 모여 있지 않고 수천 명에게 흩어져 있는 상태. 계산 논쟁의 출발점.</div></div>
+        <div class="term"><div class="t">나는 연필 (I, Pencil)</div><div class="d">레너드 리드의 에세이. 아무도 혼자서는 연필을 만들 줄 모르며, 가격이 그 협력을 조율한다는 것을 보여준다.</div></div>
+        <div class="term"><div class="t">전환 비용 (Transition Cost)</div><div class="d">무역으로 산업 구조가 바뀔 때 특정 지역·직종이 실제로 치르는 조정 비용. 총량 이득 논증과는 별개의 문제.</div></div>
+        <div class="term"><div class="t">욕구의 이중 일치</div><div class="d">물물교환이 성립하려면 서로가 상대의 물건을 동시에 원해야 한다는 조건. 10강 화폐가 푸는 병목.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 9-13. 9강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>데이비드 리카도</b><br>(David Ricardo)</td><td>고전학파, 1817년</td><td>비교우위를 정식화. 절대열위에도 거래 이득이 있음을 보였다.</td></tr>
+            <tr><td><b>애덤 스미스</b><br>(Adam Smith)</td><td>고전학파</td><td>분업의 이익과 "분업은 시장의 규모에 의해 제한된다"는 명제의 원류.</td></tr>
+            <tr><td><b>레너드 리드</b><br>(Leonard Read)</td><td><i>나는 연필</i> 저자</td><td>분산된 지식과 가격의 조율 기능을 한 편의 이야기로 보여줌.</td></tr>
+            <tr><td><b>밀턴 프리드먼</b><br>(Milton Friedman)</td><td>시카고학파</td><td><i>나는 연필</i>을 널리 알림. 가격 시스템 설명의 대표 사례로 사용.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -133,12 +413,91 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 자발적 무역이 "포지티브섬 게임"인 이유는?</summary><div class="a"><b>정답:</b> 두 사람이 자발적으로 교환한다면, 각자 자신이 내준 것보다 받은 것을 더 가치 있게 여긴다는 뜻이므로 양쪽 모두 이득을 본다.</div></details>
-      <details class="q"><summary>Q2. 절대우위와 비교우위의 차이는?</summary><div class="a"><b>정답:</b> 절대우위는 특정 재화를 더 적은 자원으로 만들 수 있는 능력이고, 비교우위는 기회비용이 상대적으로 더 낮은 재화에 특화하는 것. 한쪽이 모든 면에서 절대적으로 우월해도 비교우위 차이만 있으면 무역이 둘 다에게 이득이 된다.</div></details>
-      <details class="q"><summary>Q3. 시장 참여자가 늘어날수록 분업이 더 정교해지는 이유는?</summary><div class="a"><b>정답:</b> 참여자가 많을수록 각자 아주 좁은 영역에 특화해도 그 특화된 생산물을 교환할 상대를 충분히 찾을 수 있기 때문에, 더 세밀하고 정교한 분업이 가능해진다.</div></details>
-      <details class="q"><summary>Q4. "나는 연필" 에세이가 보여주려는 핵심은?</summary><div class="a"><b>정답:</b> 단순한 상품도 서로 만난 적 없는 수천 명의 협력이 필요하며, 이 협력은 중앙의 지시 없이 가격 시스템을 통해 자연스럽게 조율된다는 것.</div></details>
-      <details class="q"><summary>Q5. 강의가 무역 장벽이 많은 지역을 가난하다고 설명하는 이유는?</summary><div class="a"><b>정답:</b> 무역 장벽이 분업과 특화의 이익을 제한해, 더 많은 사람과 교역할 때 얻을 수 있는 생산성 향상을 누리지 못하기 때문.</div></details>
-      <details class="q"><summary>Q6. 로빈슨 크루소와 프라이데이 사례가 보여주는 핵심 교훈은?</summary><div class="a"><b>정답:</b> 서로 싸우거나 노예로 삼는 것보다, 각자 기회비용이 낮은 일에 특화해 교환하는 협력이 압도적으로 더 큰 이득을 지속적으로 가져다준다는 것.</div></details>
+
+      <details class="q">
+        <summary>Q1. 사람 사이의 상호작용을 가르는 두 가지 방식과 그 게임 성격은?</summary>
+        <div class="a"><b>정답:</b> <b>합의</b>와 <b>강압</b>뿐이다. 합의는 양쪽이 모두 이득을 기대해야만 성립하므로 <b>포지티브섬</b>이고, 강압은 한쪽이 손실을 확신하면서 당하므로 <b>제로섬 또는 마이너스섬</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 절도가 제로섬이 아니라 마이너스섬인 이유를 주관적 가치론으로 설명하라.</summary>
+        <div class="a"><b>정답:</b> 물건이 원래 주인에게 있었다는 것은 그가 그것을 다른 무엇보다 높게 평가했다는 뜻이다(그래서 팔지 않았다). 도둑은 대개 헐값에 처분하므로 그에게는 훨씬 낮은 가치다. 즉 물건이 <b>높게 평가하는 사람에게서 낮게 평가하는 사람에게로</b> 이동했으며, 이는 거래가 부를 창출하는 것과 정확히 반대 방향이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. 강압의 "진짜 비용"은 무엇인가?</summary>
+        <div class="a"><b>정답:</b> 뺏긴 물건이 아니라 <b>만들어지지 않은 모든 것</b>이다. 뺏길 것을 알면 사람들은 저축하지 않고, 저축이 없으면 자본이 없고(6강), 자본이 없으면 생산성이 없다. 강압은 한 번의 손실이 아니라 생산 유인 자체를 파괴한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. 크루소와 프라이데이가 협력을 택하는 것이 지배나 싸움보다 나은 이유는?</summary>
+        <div class="a"><b>정답:</b> 싸움과 지배는 한 번의 승부로 끝나고 그 뒤에는 <b>감시 비용</b>이 계속 든다. 반면 협력은 <b>매일 반복해서</b> 양쪽 모두에게 이득을 준다. 이것이 문명의 기본 계산식이며 16강 폭력, 18강 문명에서 다시 등장한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 한계효용 체감이 어떻게 교환 기회를 만드는가?</summary>
+        <div class="a"><b>정답:</b> 사과 20개·오렌지 0개를 가진 A에게는 한계 사과의 가치가 낮고 한계 오렌지의 가치가 높다. 사과 0개·오렌지 20개를 가진 B는 정반대다. 몇 개씩 맞바꾸면 <b>새로 만들어진 과일이 하나도 없는데도</b> 둘 다 만족이 커진다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 주관적 가치만으로 무역을 설명하면 왜 절반만 이해한 것인가?</summary>
+        <div class="a"><b>정답:</b> 그 설명은 <b>이미 존재하는 재화의 재배치</b>만 다루므로, 한 번 나눠 갖고 나면 이득이 끝난다. 무역의 진짜 힘은 <b>교환이 가능하다는 사실이 생산 방식 자체를 바꾼다</b>는 데 있다 — 특화가 가능해지기 때문이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 절대우위에 따른 특화가 총 산출을 늘리는 과정을 설명하라.</summary>
+        <div class="a"><b>정답:</b> 각자 반반씩 하면 잘 못하는 쪽에 시간을 낭비한다. 크루소가 낚시에, 프라이데이가 사냥에 전념하면 같은 시간·같은 사람·같은 도구로 총 산출이 크게 늘어난다. <b>늘어난 것은 오직 배치</b>다. 여기에 학습 효과와 전용 도구(자본) 축적이 겹쳐 이득이 시간이 갈수록 커진다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 리카도의 비교우위 정리를 한 문장으로 서술하라.</summary>
+        <div class="a"><b>정답:</b> 한 사람이 <b>모든 것을</b> 상대보다 잘 만들더라도, 두 사람의 <b>기회비용이 다르기만 하면</b> 서로 특화하고 교환할 때 둘 다 이득을 본다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 크루소가 물고기 10 또는 토끼 10, 프라이데이가 물고기 2 또는 토끼 5를 만들 수 있다. 각자의 비교우위는?</summary>
+        <div class="a"><b>정답:</b> 기회비용을 계산한다. 크루소는 물고기 1마리에 토끼 <b>1.0</b>마리, 토끼 1마리에 물고기 <b>1.0</b>마리를 포기한다. 프라이데이는 물고기 1마리에 토끼 <b>2.5</b>마리, 토끼 1마리에 물고기 <b>0.4</b>마리를 포기한다. 따라서 물고기는 크루소(1.0 &lt; 2.5), 토끼는 프라이데이(0.4 &lt; 1.0)가 더 싸게 만든다. <b>프라이데이가 모든 면에서 뒤처지는데도</b> 토끼에 비교우위가 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 비교우위가 무너뜨리는 네 가지 통념은?</summary>
+        <div class="a"><b>정답:</b> ① "우리가 모든 걸 더 잘 만드니 수입할 이유가 없다" — 기회비용이 다르면 여전히 이득이다. ② "저 나라는 아무것도 잘 못하니 무역할 게 없다" — 절대열위여도 상대적으로 덜 열등한 분야가 반드시 있다. ③ "임금이 낮은 나라와 거래하면 우리가 진다" — 거래는 승부가 아니다. ④ "자급자족이 안전하다" — 자급자족은 <b>모든 것을 기회비용이 높은 방식으로</b> 만드는 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 뛰어난 외과의가 타이핑을 비서보다 빨라도 직접 하지 않는 이유는?</summary>
+        <div class="a"><b>정답:</b> 그 시간의 <b>기회비용이 수술</b>이기 때문이다. 절대우위가 있어도 기회비용이 훨씬 높으면 그 일을 하지 않는 것이 합리적이다. 비교우위는 국가 간 무역 이론이기 이전에 <b>왜 우리가 모든 것을 스스로 하지 않는가</b>에 대한 설명이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 비교우위 논증의 한계는 무엇인가?</summary>
+        <div class="a"><b>정답:</b> 비교우위는 <b>총 산출이 커진다</b>는 것을 보일 뿐, 그 이득이 어떻게 <b>분배</b>되는지는 말해주지 않는다. 산업 구조가 바뀌는 과정에서 특정 지역·직종은 실제 손실을 겪고, 그 조정에는 전환 비용(7강)이 든다. 총량 논증과 분배 문제는 서로 다른 질문이며 하나가 다른 하나를 대신할 수 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. "분업은 시장의 규모에 의해 제한된다"는 명제를 설명하라.</summary>
+        <div class="a"><b>정답:</b> 아주 좁은 영역에 특화하려면 <b>그 산출물을 사줄 사람이 충분히 많아야</b> 한다. 마을 하나에서 "특정 장비의 특정 렌즈만 평생 연마하는 사람"은 존재할 수 없다 — 그 일로 먹고살려면 세계 시장이 있어야 한다. 그리고 세밀한 분업이 곧 생산성이므로, 시장의 확대는 새 자원이나 새 기술 없이도 그 자체로 부의 원천이 된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. <i>나는 연필</i>이 보여주는 두 가지 결론은?</summary>
+        <div class="a"><b>정답:</b> ① <b>중앙 사령탑이 없다</b> — 수천 명의 협력을 지시한 사람은 아무도 없고, 조율한 것은 <b>가격</b>이다. 각자는 자기 앞의 가격만 보고 판단했는데 그 결과로 연필이 나왔다. ② <b>지식은 분산되어 있다</b> — 연필 만드는 방법에 대한 지식은 어느 한 사람의 머릿속에도 없고 수천 명에게 흩어져 있다. 이것이 11강 계산 논쟁의 출발점이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 연필 사슬에 참여한 사람들의 공통점과 차이점은?</summary>
+        <div class="a"><b>정답:</b> 그들은 서로 만난 적이 없고 언어도 종교도 다르며 서로를 좋아하지도 않는다. 게다가 누구도 "연필을 만들자"는 목표를 갖고 일하지 않았다 — 벌목공은 나무를 벴고 광부는 흑연을 캤을 뿐이다. 그럼에도 결과적으로 우리는 <b>몇 초의 노동</b>으로 혼자서는 평생 걸려도 못 만들 물건을 살 수 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. 무역 장벽이 실제로 하는 일을 네 가지 통념과 대비해 설명하라.</summary>
+        <div class="a"><b>정답:</b> ① "국내 산업 보호" → 보호받는 소수가 이득을 보고 <b>더 비싼 값을 치르는 모든 소비자</b>가 비용을 나눠 낸다. ② "일자리 보호" → 기회비용이 높은 방식으로 계속 생산하게 만들어 그 자원이 더 생산적인 곳에 쓰이는 것을 막는다. ③ "수입이 줄면 국부가 는다" → 수입은 <b>얻는 것</b>이고 수출은 <b>내주는 것</b>이다. 무역의 목적은 수출이 아니라 수입할 수 있는 것이다. ④ "자급자족이 안전하다" → 모든 것을 가장 비싼 방식으로 만드는 상태다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 9강이 남기는 미해결 문제는 무엇이며, 어느 강의로 이어지는가?</summary>
+        <div class="a"><b>정답:</b> <b>욕구의 이중 일치</b> 문제다. 물물교환이 성립하려면 내가 가진 것을 원하면서 동시에 내가 원하는 것을 가진 사람을 찾아야 하는데, 시장이 커질수록 이 조건은 사실상 충족 불가능해진다. 10강 <b>화폐</b>가 이 병목을 어떻게 뚫었는지를 다루며, 2강의 한계효용 체감 개념이 화폐 선택의 기준으로 다시 등장한다.</div>
+      </details>
     </div>
   </section>
 
@@ -146,12 +505,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>비교우위 이론은 국가 간 무역에도 자주 적용된다. 그런데 한 국가 안에서 특정 산업이 쇠퇴해 일자리를 잃는 사람들에게는 이 이론이 어떤 위안이 될 수 있을까?</li>
-        <li>"나는 연필" 에세이는 가격 시스템의 조율 능력을 강조한다. 그런데 가격에 반영되지 않는 사회적 비용(환경오염 등)은 이 조율 메커니즘에서 어떻게 다뤄질 수 있을까?</li>
-        <li>미국의 자유무역 지대와 유럽의 (역사적) 무역 장벽을 비교하는 논리는 흥미롭지만, 두 지역의 번영 격차에는 다른 요인(언어, 문화, 전쟁 역사)도 작용했을 수 있다. 이를 어떻게 분리해서 평가할 수 있을까?</li>
-        <li>강압(coercion)이 항상 마이너스섬이라는 주장에 대해, 예외적으로 강압이 자원 배분을 개선하는 경우(예: 공공재 제공을 위한 과세)는 없을까?</li>
+        <li>비교우위는 총 산출이 커진다는 것만 보인다. 산업 전환으로 일자리를 잃은 사람에게 "총량은 늘었다"는 말은 아무 위안이 되지 않는다. 이 강좌의 틀 안에서 전환 비용을 다루는 방법 중 어떤 것이 일관되고 어떤 것이 아닌가?</li>
+        <li><i>나는 연필</i>은 가격의 조율 능력을 보여준다. 그런데 가격에 반영되지 않는 비용(환경, 소음, 혼잡)은 이 조율 메커니즘에서 어떻게 다뤄질까? 그것도 재산권 문제(5강)로 환원할 수 있을까?</li>
+        <li>"강압은 항상 마이너스섬"이라는 명제에 예외가 있을까? 예컨대 국방(17강)이나 공공재 공급을 위한 강제 징수는 이 명제의 반례인가, 아니면 명제를 유지하면서 다르게 설명해야 하는가?</li>
+        <li>미국의 단일 시장과 역사적 무역 장벽 지역을 비교하는 논리는 흥미롭지만, 언어·법 제도·전쟁의 역사도 함께 작용했다. 이 요인들을 어떻게 분리해서 평가할 수 있을까?</li>
+        <li>비교우위는 "기회비용이 다르기만 하면" 성립한다. 만약 두 나라의 기회비용이 완전히 같아진다면(기술 수렴), 무역의 이유는 사라질까? 그때도 남는 이득이 있다면 무엇인가?</li>
+        <li>분업이 극도로 세밀해지면 개인은 전체를 볼 수 없게 된다. 생산성 이득과, 자기 일의 의미를 파악하기 어려워지는 문제 사이에는 트레이드오프가 있을까?</li>
+        <li>공급망이 세계로 뻗을수록 생산성은 오르지만 특정 지점의 장애에 취약해진다. 이 취약성은 무역의 결함인가, 아니면 그 취약성을 관리하는 것도 시장이 가격으로 처리할 문제인가?</li>
+        <li>자신이 오늘 쓴 물건 하나를 골라 그 공급 사슬을 세 단계만 거슬러 올라가 보자. 몇 개의 나라와 몇 개의 직업이 등장하는가?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의의 비교우위 논리는 10강(화폐)에서 "왜 우리는 하나의 화폐로 수렴하는가"를 이해하는 데도 중요한 배경이 됩니다.</p>
+      <p class="quote">💡 학습 팁: 9강의 비교우위와 "분업은 시장 규모가 제한한다"는 명제는 10강(화폐)과 11강(시장)의 전제입니다. 특히 <b>지식이 분산되어 있다</b>는 결론을 기억해두면, 11강의 계산 논쟁이 왜 도덕 문제 이전에 <b>정보 문제</b>인지가 바로 이해됩니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        10강 <b>화폐</b>는 9강이 남긴 병목을 다룹니다. 물물교환은 <b>욕구의 이중 일치</b>가 있어야만 성립하는데, 시장이 커질수록 이 조건은 충족 불가능해집니다. 화폐는 이 문제를 푸는 장치이며, <b>어떤 재화가 화폐로 선택되는가</b>는 2강의 한계효용 체감으로 설명됩니다 — 한계효용이 가장 느리게 체감하는 재화가 승리합니다.
+      </div>
     </div>
   </section>
 
