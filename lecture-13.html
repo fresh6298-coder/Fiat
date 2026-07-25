@@ -2,80 +2,340 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 13강 시간선호</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 13강 · 시간선호</h1>
-    <div class="sub">현재재와 미래재 · 이자율의 뿌리 · 시간선호를 낮추는 조건 · 문명과 시간선호</div>
+    <div class="sub">현재재와 미래재 · 이자율의 뿌리 · 시간선호를 낮추는 조건 · 고시간선호의 결과 · 문명화 과정</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 13강(<a href="https://www.youtube.com/watch?v=ZCnixqWsk8E" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">13.0</span>강좌의 후반부가 시작되는 곳</h2>
+      <p class="lead">Where the second half begins</p>
+      <p>12강까지가 <b>제대로 작동할 때</b>의 그림이었다면, 13강부터는 <b>무엇이 그것을 망가뜨리는가</b>를 다룹니다. 그리고 그 출발점이 부의 연쇄에서 가장 취약한 고리 — <b>저축</b> — 입니다.</p>
+      <p>3강에서 시간선호는 "시간에 방향이 있다"는 명제로 잠깐 등장했고, 6강에서는 "자본 축적의 조절 손잡이"로 다시 나왔습니다. 13강은 이 개념을 <b>독립된 주제</b>로 다룹니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-1. 13강의 논증 구조</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:34%">명제</th><th>귀결</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>시간선호는 <b>모든 인간에게 양(+)</b>이다</td><td>행동한다는 사실에서 연역됨</td></tr>
+            <tr><td>②</td><td>이자는 시간선호에서 <b>나온다</b></td><td>이자는 화폐 현상이 아니라 시간 현상</td></tr>
+            <tr><td>③</td><td>시간선호의 <b>크기</b>는 제도에 반응한다</td><td>도덕이 아니라 환경의 문제</td></tr>
+            <tr><td>④</td><td>낮은 시간선호가 <b>문명을 만든다</b></td><td>호페의 문명화 과정</td></tr>
+            <tr><td>⑤</td><td>이자율을 인위로 조작하면 <b>괴리</b>가 생긴다</td><td><b>14 · 15강의 씨앗</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">13.1</span>시간선호란 무엇인가</h2>
+      <p class="lead">Preferring present goods over future goods</p>
+      <p>출발 명제는 3강에서 이미 세웠습니다.</p>
+      <p class="quote"><b>오늘의 사과와 1년 뒤의 사과는 같은 재화가 아니다.</b> 물리적으로 동일해도 인간의 가치평가에서는 서로 다른 두 재화이며, 인간은 예외 없이 앞의 것을 더 높게 평가한다.</p>
+      <p>이 선호의 <b>정도</b>가 시간선호입니다. 그리고 오스트리아학파는 시간선호가 <b>0이거나 음수일 수 없다</b>고 봅니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-2. 시간선호가 항상 양(+)인 세 근거</caption>
+          <thead>
+            <tr><th style="width:22%">근거</th><th style="width:14%">성격</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 불확실성</b></td><td>경험적</td>
+              <td>미래는 보장되지 않습니다. 1년 뒤에 내가 있을지, 상대가 약속을 지킬지 알 수 없습니다.</td>
+            </tr>
+            <tr>
+              <td><b>② 사용 기간</b></td><td>논리적</td>
+              <td>오늘 받으면 오늘부터 쓸 수 있습니다. 즉 오늘의 재화는 미래의 재화에 <b>그 기간의 사용을 더한 것</b>이므로 반드시 더 큽니다.</td>
+            </tr>
+            <tr>
+              <td><b>③ 행동의 논리</b></td><td><b>선험적</b></td>
+              <td>미래를 항상 더 선호하는 사람은 모든 소비를 무한히 미루어 <b>아무 행동도 하지 않게</b> 됩니다. 그러나 행동한다는 사실 자체가 그가 지금의 만족을 택했음을 증명합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">③이 특별한 이유</span>
+        ①과 ②는 사실에 근거한 논거이지만, ③은 <b>인간이 행동한다</b>는 명제에서 논리적으로 따라 나옵니다. 통계로 확인할 필요도 없고, 반례를 찾을 수도 없습니다 — 반례가 되려면 그 사람이 아무 행동도 하지 않아야 하는데, 그러면 관찰할 대상 자체가 없기 때문입니다. 1강에서 배운 오스트리아학파의 방법론이 여기서 가장 선명하게 작동합니다.
+      </div>
+
+      <p>중요한 것은 시간선호가 양수라는 것이 <b>모든 인간에게 공통</b>이지만, 그 <b>크기</b>는 사람·사회·시대에 따라 크게 다르다는 점입니다. 이 강의의 진짜 주제는 <b>그 크기가 무엇에 의해 정해지는가</b>입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">13.2</span>이자는 시간선호에서 나온다</h2>
+      <p class="lead">The origin of interest</p>
+      <p>이자에 대한 흔한 설명은 세 가지입니다. 강의는 앞의 둘을 기각합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-3. 이자에 대한 세 가지 설명</caption>
+          <thead>
+            <tr><th style="width:26%">설명</th><th style="width:30%">주장</th><th>평가</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"돈을 빌려주는 대가"</td><td>화폐를 빌려주니 임대료를 받는다</td>
+              <td>불충분 — 화폐가 없는 물물 경제에도 이자가 존재합니다(곡식 100자루를 빌려주고 110자루를 받음)</td>
+            </tr>
+            <tr>
+              <td>"중앙은행이 정하는 것"</td><td>정책 금리가 이자율을 만든다</td>
+              <td>인과가 뒤집힘 — 정책 금리는 <b>이미 존재하는</b> 이자율에 개입하는 것이지 만드는 것이 아닙니다</td>
+            </tr>
+            <tr>
+              <td><b>"시간을 넘겨주는 대가"</b></td><td>현재재와 미래재의 <b>가치 차이</b></td>
+              <td><b>타당</b> — 시간선호가 양수라는 사실만으로 필연적으로 따라 나옵니다</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>논리는 간단합니다. 오늘의 100이 1년 뒤의 100보다 가치가 높다면, 오늘의 100을 1년간 내주는 사람은 <b>그 차이를 메워주는 보상 없이는 응하지 않습니다.</b> 그 보상이 이자입니다.</p>
+
+      <div class="callout">
+        <span class="lbl">이자는 화폐 현상이 아니라 시간 현상</span>
+        이것이 결정적인 재정의입니다. 이자는 은행이 만든 제도도, 화폐가 만든 부작용도 아닙니다. <b>인간이 시간 속에서 행동한다는 사실</b>에서 나옵니다. 화폐가 하는 일은 그 이자를 <b>측정 가능하게</b> 만드는 것뿐입니다.
+      </div>
+
+      <h3>자연이자율</h3>
+      <p>시장에서 형성되는 이자율은 사회 구성원들의 시간선호가 만나 형성된 <b>평균적 가격</b>입니다. 오스트리아학파는 이를 <b>자연이자율(natural rate of interest)</b>이라 부릅니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-4. 자연이자율이 하는 일</caption>
+          <thead>
+            <tr><th style="width:24%">사회의 상태</th><th style="width:26%">자연이자율</th><th>보내는 신호</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>저축이 많다 (시간선호 낮음)</td><td><b>낮음</b></td>
+              <td>"사회가 기다릴 준비가 되어 있다. <b>긴 생산구조에 투자해도 좋다</b>"</td>
+            </tr>
+            <tr>
+              <td>저축이 적다 (시간선호 높음)</td><td><b>높음</b></td>
+              <td>"사회가 지금 소비하길 원한다. <b>먼 미래 프로젝트는 감당할 수 없다</b>"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>즉 이자율은 11강에서 배운 <b>가격의 두 기능</b>을 시간축에서 수행합니다 — 사회가 얼마나 기다릴 수 있는지를 <b>알려주고</b>(정보), 그에 맞춰 투자를 조정할 <b>이유를 줍니다</b>(유인).</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">13.3</span>시간선호는 무엇에 반응하는가</h2>
+      <p class="lead">Time preference responds to institutions, not character</p>
+      <p>여기가 이 강의의 핵심입니다. 시간선호는 타고난 성격이 아니라 <b>환경에 대한 합리적 반응</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-5. 시간선호를 좌우하는 조건</caption>
+          <thead>
+            <tr><th style="width:20%">조건</th><th style="width:30%">시간선호를 낮추는 상태</th><th>높이는 상태</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>재산권</b><br>(5강)</td>
+              <td>저축한 것이 확실히 내 것으로 남음</td>
+              <td>몰수·수탈·자의적 과세 — <b>저축이 표적이 됨</b></td>
+            </tr>
+            <tr>
+              <td><b>화폐</b><br>(10 · 15강)</td>
+              <td>구매력이 유지되거나 오르는 건전한 화폐</td>
+              <td>지속적 구매력 하락 — <b>저축이 벌받음</b></td>
+            </tr>
+            <tr>
+              <td><b>폭력의 부재</b><br>(16 · 17강)</td>
+              <td>평화와 예측 가능한 법</td>
+              <td>전쟁·범죄·자의적 권력</td>
+            </tr>
+            <tr>
+              <td><b>기대수명</b></td>
+              <td>길고 안정적 — 미래를 볼 여유</td>
+              <td>짧고 불확실 — 미래가 없을 수 있음</td>
+            </tr>
+            <tr>
+              <td><b>가족·공동체</b></td>
+              <td>세대를 넘겨 물려줄 대상이 있음</td>
+              <td>물려줄 대상이 없거나 물려줄 수 없음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">화폐가 특히 중요한 이유</span>
+        재산권 침해는 눈에 보입니다 — 누군가 와서 가져갑니다. 그런데 화폐 구매력의 하락은 <b>아무도 오지 않는데 저축이 줄어듭니다.</b> 통장의 숫자는 그대로인데 살 수 있는 것이 줄어듭니다. 그래서 이것은 <b>보이지 않는 몰수</b>이며, 저항하기도 어렵습니다. 이 논점이 15강 통화팽창의 도덕적 축을 이룹니다.
+      </div>
+
+      <h3>도덕적 판단을 유보해야 하는 이유</h3>
+      <p>어떤 사회의 저축률이 낮을 때, 흔한 반응은 그 사람들이 <b>절제력이 없다</b>고 판단하는 것입니다. 강의는 이 판단을 뒤집습니다.</p>
+      <p class="quote">저축이 벌받는 환경에서 저축하지 않는 것은 <b>비합리적인 것이 아니라 합리적인 것</b>이다. 시간선호가 높은 사회를 탓하기 전에, 그 사회의 제도가 저축을 벌하고 소비를 부추기고 있지 않은지를 먼저 봐야 한다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-6. 같은 행동, 다른 해석</caption>
+          <thead>
+            <tr><th style="width:28%">관찰되는 행동</th><th style="width:26%">도덕적 해석</th><th>제도적 해석</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>저축하지 않고 즉시 소비</td><td>절제력 부족</td><td>저축의 구매력이 확실히 줄어드는 환경에 대한 합리적 대응</td></tr>
+            <tr><td>부채를 늘림</td><td>무책임</td><td>실질 이자가 매우 낮거나 음수인 환경에서 <b>빌리는 쪽이 유리</b>하다는 판단</td></tr>
+            <tr><td>장기 계획을 세우지 않음</td><td>근시안</td><td>계획이 실현될 확률이 낮은 환경에 대한 인식</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">균형 있게 볼 지점</span>
+        제도적 해석이 개인의 선택을 완전히 대체하지는 않습니다. 같은 제도 아래에서도 사람마다 시간선호는 다르고, 문화·교육·가정환경도 작용합니다. 이 강의의 논지는 <b>개인 요인이 없다</b>는 것이 아니라, 제도 요인이 대개 과소평가된다는 것으로 읽는 것이 정확합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">13.4</span>높은 시간선호가 만드는 세계</h2>
+      <p class="lead">What high time preference produces</p>
+      <p>시간선호는 저축률이라는 숫자 하나에만 나타나지 않습니다. 강의는 그것이 사회의 모습 전반을 바꾼다고 봅니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-7. 시간선호가 드러나는 영역</caption>
+          <thead>
+            <tr><th style="width:18%">영역</th><th style="width:34%">낮은 시간선호</th><th>높은 시간선호</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>저축·투자</td><td>저축률 높음, 긴 생산구조 감당</td><td>저축 없음, 짧은 회수 기간만 선택</td></tr>
+            <tr><td>자본</td><td>축적됨 → 생산성 상승</td><td>소모됨 → 생산성 정체</td></tr>
+            <tr><td>노동</td><td>오랜 훈련이 필요한 숙련을 쌓음</td><td>즉시 돈이 되는 일을 선호</td></tr>
+            <tr><td>건축·인프라</td><td>수백 년을 견디도록 지음</td><td>싸고 빠르게 지음</td></tr>
+            <tr><td>관계</td><td>장기적 신뢰와 평판에 투자</td><td>단기적 이익, 반복 거래를 전제하지 않음</td></tr>
+            <tr><td>건강·교육</td><td>먼 미래의 이익을 위해 지금 투자</td><td>즉각적 보상이 있는 것만 선택</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">건축이라는 지표</span>
+        시간선호를 눈으로 확인할 수 있는 가장 좋은 지표가 <b>건축</b>입니다. 수백 년을 견디도록 짓는 것은 <b>수백 년 뒤에도 그것이 내 후손의 것으로 남아 있으리라</b>는 전제 위에서만 합리적입니다. 그 전제가 무너진 사회는 오래가는 것을 짓지 않습니다 — 짓지 못하는 것이 아니라 <b>지을 이유가 없어지는</b> 것입니다.
+      </div>
+
+      <p>주의할 점은 이 표가 <b>인과의 방향</b>을 담고 있다는 것입니다. 사람들이 나빠져서 사회가 나빠지는 것이 아니라, <b>제도가 바뀌어 시간선호가 오르고 그 결과 이런 모습이 나타난다</b>는 것이 강의의 순서입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">13.5</span>문명화 과정 — 호페</h2>
+      <p class="lead">Hoppe's civilizing process</p>
+      <p>한스-헤르만 호페는 문명의 역사 전체를 <b>시간선호가 점진적으로 낮아지는 과정</b>으로 해석합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-8. 생산 양식과 요구되는 시간 지평</caption>
+          <thead>
+            <tr><th style="width:22%">단계</th><th style="width:28%">투입과 산출 사이의 거리</th><th>필요한 시간선호</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>수렵·채집</td><td>같은 날 — 오늘 잡아 오늘 먹음</td><td>높아도 무방</td></tr>
+            <tr><td>농경</td><td>한 계절 — 심고 수확까지 기다려야 함</td><td>상당히 낮아야 함</td></tr>
+            <tr><td>산업</td><td>수년 — 공장을 짓고 회수까지</td><td>더 낮아야 함</td></tr>
+            <tr><td>고도 자본주의</td><td>수십 년 — 인프라·기초연구·장기 R&amp;D</td><td><b>매우 낮아야 함</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>즉 각 단계로 넘어가려면 <b>더 먼 미래를 견딜 수 있어야</b> 합니다. 그리고 그것은 다시 재산권·평화·건전한 화폐를 요구합니다. 6강에서 본 선순환이 여기서 역사적 규모로 확장됩니다.</p>
+
+      <div class="callout">
+        <span class="lbl">순환은 양방향이다</span>
+        6강에서 강조한 대칭성이 여기서도 유효합니다. 문명화 과정은 <b>필연적이지도 비가역적이지도 않습니다.</b> 재산이 몰수되거나 화폐가 무너지면 시간선호가 오르고, 자본이 소모되고, 생활이 불안정해져 시간선호가 더 오릅니다. 같은 바퀴가 반대로 도는 것뿐입니다. 역사에는 그런 후퇴 사례가 여러 번 있었습니다.
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">이 서사에 대한 비판도 알아둘 것</span>
+        "문명화 과정"이라는 틀은 <b>목적론적</b>이라는 비판을 받습니다 — 역사가 한 방향으로 진보한다는 전제가 깔려 있다는 것입니다. 또한 시간선호라는 단일 변수로 문명사 전체를 설명하는 것은 지나친 단순화일 수 있습니다. 이 개념을 <b>강력한 분석 도구</b>로 쓰되 <b>역사의 유일한 설명</b>으로 받아들이지는 않는 것이 안전합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">13.6</span>괴리 — 다음 두 강의의 씨앗</h2>
+      <p class="lead">The wedge that causes the business cycle</p>
+      <p>지금까지의 논의에서 하나의 위험한 가능성이 도출됩니다.</p>
+
+      <p class="quote">이자율이 사회의 <b>실제 시간선호</b>를 반영해야 하는데, 만약 누군가 그것을 <b>인위적으로 낮춘다면</b> 무슨 일이 벌어지는가?</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-9. 자연이자율과 조작된 이자율의 차이</caption>
+          <thead>
+            <tr><th style="width:24%">항목</th><th style="width:28%">자연이자율이 낮을 때</th><th>인위적으로 낮췄을 때</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>원인</td><td>사람들이 <b>실제로</b> 저축했다</td><td>신용이 창조되었다 — <b>아무도 저축하지 않았다</b></td></tr>
+            <tr><td>기업가가 읽는 신호</td><td colspan="2">"긴 생산구조에 투자해도 좋다" — <b>둘 다 같은 신호</b></td></tr>
+            <tr><td>실제 자원</td><td>존재함 — 저축된 재화가 뒷받침</td><td><b>존재하지 않음</b></td></tr>
+            <tr><td>결과</td><td>투자가 완성되고 산출을 냄</td><td><b>완성할 자원이 없어 중단</b> — 잘못된 투자(malinvestment)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">여기서 경기순환이 태어난다</span>
+        기업가는 이자율이 <b>왜</b> 낮은지 알 수 없습니다. 신호가 같기 때문입니다. 그래서 그는 실제로는 존재하지 않는 저축을 있다고 믿고 긴 프로젝트를 시작합니다. 그런 프로젝트가 사회 전체에 동시에 쌓이면, 어느 시점에 <b>자원이 부족하다는 사실이 드러나면서</b> 한꺼번에 무너집니다. 4강에서 언급했던 "업종 단위로 몰려 터지는 실업"의 정체가 이것입니다. 14강과 15강이 이 메커니즘을 자세히 다룹니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">13.7</span>정리 — 13강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 13</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-10. 13강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>시간선호는 항상 양(+)이다</td><td>행동한다는 사실에서 연역</td><td>이자 이론의 공리</td></tr>
+            <tr><td>이자는 시간 현상이다</td><td>화폐도 은행도 만들지 않았다</td><td>14강 신용</td></tr>
+            <tr><td>자연이자율은 신호다</td><td>사회가 얼마나 기다릴 수 있는지 알려줌</td><td><b>15강의 핵심 논거</b></td></tr>
+            <tr><td>시간선호는 제도의 산물이다</td><td>도덕이 아니라 환경에 대한 합리적 반응</td><td>5 · 15 · 16강</td></tr>
+            <tr><td>시간선호는 사회 전반에 드러난다</td><td>저축·자본·건축·관계·교육</td><td><b>18강 문명</b></td></tr>
+            <tr><td>문명화 과정은 양방향이다</td><td>축적도 붕괴도 같은 바퀴</td><td>18강</td></tr>
+            <tr><td>이자율 조작은 괴리를 만든다</td><td>같은 신호, 다른 실체</td><td><b>14 · 15강</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        14강 <b>신용과 은행업</b>은 §13.6에서 던진 질문에 답합니다. 저축을 빌려주는 것과 <b>없는 저축을 만들어내는 것</b>은 무엇이 다른가. 은행업의 두 가지 기능 — 보관과 중개 — 이 어떻게 뒤섞였고, 부분지급준비가 왜 구조적으로 불안정한지를 다룹니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>시간선호란 무엇인가</h2>
@@ -103,8 +363,8 @@
 
     <div class="card">
       <h2><span class="num">5</span>시간선호와 문명 (호페)</h2>
-      <p class="lead">Low time preference as the foundation of civilization (Hoppe)</p>
-      <p>한스헤르만 호페는 문명화 과정을 시간선호가 점진적으로 낮아지는 과정으로 해석합니다. 사냥·채집 사회에서 농경 사회로, 다시 산업 사회로 이행하면서 인간은 점점 더 먼 미래를 계획하고 그것을 위해 현재의 만족을 유예할 수 있게 되었습니다. 강의는 이 관점을 받아들여, <b>낮은 시간선호 = 더 많은 자본축적 = 더 높은 생활수준과 더 정교한 사회 협력</b>이라는 연결고리를 문명 발전의 핵심 동력으로 제시합니다.</p>
+      <p class="lead">Low time preference as the foundation of civilization</p>
+      <p>한스-헤르만 호페는 문명화 과정을 시간선호가 점진적으로 낮아지는 과정으로 해석합니다. 사냥·채집 사회에서 농경 사회로, 다시 산업 사회로 이행하면서 인간은 점점 더 먼 미래를 계획하고 그것을 위해 현재의 만족을 유예할 수 있게 되었습니다. 강의는 이 관점을 받아들여, <b>낮은 시간선호 = 더 많은 자본축적 = 더 높은 생활수준과 더 정교한 사회 협력</b>이라는 연결고리를 문명 발전의 핵심 동력으로 제시합니다.</p>
     </div>
 
     <div class="card">
@@ -117,14 +377,38 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">시간선호 (Time Preference)</div><div class="d">동일한 재화라면 미래보다 현재에 갖는 것을 더 선호하는 인간행동의 보편적 특성.</div></div>
-        <div class="term"><div class="t">자연이자율 (Natural Rate of Interest)</div><div class="d">사회 전체 시간선호의 평균을 반영해 시장에서 형성되는 이자율.</div></div>
-        <div class="term"><div class="t">현재재 / 미래재 (Present Goods / Future Goods)</div><div class="d">지금 사용 가능한 재화와, 미래 시점에야 사용 가능한 재화(또는 그에 대한 청구권).</div></div>
-        <div class="term"><div class="t">저시간선호 (Low Time Preference)</div><div class="d">미래를 위해 현재의 소비를 잘 유예할 수 있는 성향. 저축·자본축적·장기계획과 연결.</div></div>
-        <div class="term"><div class="t">고시간선호 (High Time Preference)</div><div class="d">즉각적 소비와 만족을 우선시하는 성향. 낮은 저축률, 단기적 사고와 연결.</div></div>
-        <div class="term"><div class="t">문명화 과정 (Civilizing Process, 호페)</div><div class="d">시간선호가 점진적으로 낮아지며 인간이 더 먼 미래를 계획하게 되는 역사적 흐름.</div></div>
+        <div class="term"><div class="t">시간선호 (Time Preference)</div><div class="d">동일한 재화라면 미래보다 현재에 갖는 것을 더 선호하는 정도. 모든 인간에게 양(+)이지만 크기는 다르다.</div></div>
+        <div class="term"><div class="t">현재재 / 미래재</div><div class="d">지금 사용 가능한 재화와, 미래 시점에야 사용 가능한 재화(또는 그에 대한 청구권). 물리적으로 같아도 다른 재화다.</div></div>
+        <div class="term"><div class="t">선험적 논증 (A Priori Argument)</div><div class="d">"인간이 행동한다"는 명제에서 논리적으로 따라 나오는 결론. 통계 확인이 필요 없고 반례를 찾을 수도 없다.</div></div>
+        <div class="term"><div class="t">이자 (Interest)</div><div class="d">현재재와 미래재의 가치 차이. 돈을 빌려주는 대가가 아니라 <b>시간을 넘겨주는 대가</b>이며, 화폐 현상이 아니라 시간 현상이다.</div></div>
+        <div class="term"><div class="t">자연이자율 (Natural Rate of Interest)</div><div class="d">사회 구성원들의 시간선호가 만나 시장에서 형성되는 이자율. 사회가 얼마나 기다릴 수 있는지를 알리는 신호.</div></div>
+        <div class="term"><div class="t">저시간선호 (Low Time Preference)</div><div class="d">미래를 덜 할인하는 성향. 저축·자본축적·장기계획·숙련 축적과 연결된다.</div></div>
+        <div class="term"><div class="t">고시간선호 (High Time Preference)</div><div class="d">미래를 크게 할인하는 성향. 낮은 저축률, 짧은 회수 기간, 단기적 관계와 연결된다.</div></div>
+        <div class="term"><div class="t">보이지 않는 몰수</div><div class="d">화폐 구매력 하락으로 아무도 오지 않는데 저축이 줄어드는 것. 통장 숫자는 그대로인데 살 수 있는 것이 줄어든다.</div></div>
+        <div class="term"><div class="t">제도적 해석 vs 도덕적 해석</div><div class="d">낮은 저축률을 절제력 부족으로 볼 것인가, 저축이 벌받는 환경에 대한 합리적 대응으로 볼 것인가의 차이.</div></div>
+        <div class="term"><div class="t">문명화 과정 (Civilizing Process)</div><div class="d">호페의 개념. 각 생산 단계가 더 먼 미래를 견딜 것을 요구하며, 그 요구를 충족할수록 문명이 축적된다.</div></div>
+        <div class="term"><div class="t">시간 지평 (Time Horizon)</div><div class="d">투입과 산출 사이의 거리. 수렵은 하루, 농경은 한 계절, 산업은 수년, 고도 자본주의는 수십 년을 요구한다.</div></div>
+        <div class="term"><div class="t">괴리 (Wedge)</div><div class="d">실제 시간선호와 시장에 나타난 이자율 사이의 차이. 인위적 신용 창조가 만들며 경기순환의 근원이다.</div></div>
+        <div class="term"><div class="t">잘못된 투자 (Malinvestment)</div><div class="d">존재하지 않는 저축을 있다고 믿고 시작한 프로젝트. 완성할 자원이 없어 중단되며, 사회 전체에 쌓이면 동시에 무너진다.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 13-11. 13강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>오이겐 폰 뵘바베르크</b><br>(Eugen von Böhm-Bawerk)</td><td>오스트리아학파 1세대</td><td>이자를 현재재와 미래재의 가치 차이로 설명한 <b>시간선호 이자론</b>의 정립자.</td></tr>
+            <tr><td><b>루트비히 폰 미제스</b><br>(Ludwig von Mises)</td><td>오스트리아학파 2세대</td><td>시간선호를 인간행동학의 <b>선험적 범주</b>로 격상. 자연이자율과 신용 팽창의 괴리 이론.</td></tr>
+            <tr><td><b>한스-헤르만 호페</b><br>(Hans-Hermann Hoppe)</td><td>오스트리아학파 현대 이론가</td><td><b>문명화 과정</b> — 문명사를 시간선호가 낮아지는 과정으로 해석.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -133,11 +417,96 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 시간선호가 0이거나 음수인 사람이 없다고 보는 이유는?</summary><div class="a"><b>정답:</b> 미래는 항상 불확실하고 기다림 자체에 비용이 따르기 때문에, 동일한 재화라면 누구나 현재를 미래보다 어느 정도 더 선호할 수밖에 없다는 것이 인간행동의 공리적 특성이기 때문.</div></details>
-      <details class="q"><summary>Q2. 오스트리아학파가 이자율을 어떻게 설명하는가?</summary><div class="a"><b>정답:</b> 중앙은행이 임의로 정하는 숫자가 아니라, 사회 전체의 시간선호 평균을 반영해 시장에서 자연스럽게 형성되는 가격으로 본다.</div></details>
-      <details class="q"><summary>Q3. 재산권이 불안정한 사회에서 시간선호가 높아지는 이유는?</summary><div class="a"><b>정답:</b> 재산을 언제 빼앗길지 모르는 상황에서는 저축하고 미래를 계획하기보다 지금 당장 소비하는 것이 더 합리적인 선택이 되기 때문.</div></details>
-      <details class="q"><summary>Q4. 강의가 고시간선호를 "도덕적 실패"가 아니라고 보는 이유는?</summary><div class="a"><b>정답:</b> 시간선호는 재산권·화폐 안정성 같은 제도적 환경에 대한 합리적 반응이므로, 개인을 탓하기 전에 그 사회의 제도가 저축을 벌하고 소비를 부추기고 있지 않은지를 먼저 봐야 한다는 것.</div></details>
-      <details class="q"><summary>Q5. 호페가 말하는 "문명화 과정"의 핵심은?</summary><div class="a"><b>정답:</b> 인간 사회가 발전하면서 시간선호가 점진적으로 낮아져 더 먼 미래를 계획하고 자본을 축적할 수 있게 되는 과정.</div></details>
+
+      <details class="q">
+        <summary>Q1. 시간선호가 항상 양(+)인 세 근거는? 각각의 성격은?</summary>
+        <div class="a"><b>정답:</b> ① <b>불확실성</b>(경험적) — 미래는 보장되지 않는다. ② <b>사용 기간</b>(논리적) — 오늘의 재화는 미래의 재화에 그 기간의 사용을 더한 것이므로 반드시 더 크다. ③ <b>행동의 논리</b>(선험적) — 미래를 항상 더 선호하면 모든 소비를 무한히 미뤄 아무 행동도 하지 않게 되는데, 행동한다는 사실 자체가 이를 반증한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 세 번째 근거가 특별한 이유는?</summary>
+        <div class="a"><b>정답:</b> "인간이 행동한다"는 명제에서 <b>논리적으로 따라 나오기</b> 때문이다. 통계 확인이 필요 없고 반례를 찾을 수도 없다 — 반례가 되려면 그 사람이 아무 행동도 하지 않아야 하는데, 그러면 관찰할 대상 자체가 없기 때문이다. 1강의 오스트리아학파 방법론이 가장 선명하게 작동하는 사례다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. "이자는 돈을 빌려주는 대가"라는 설명은 왜 불충분한가?</summary>
+        <div class="a"><b>정답:</b> 화폐가 없는 물물 경제에도 이자가 존재하기 때문이다 — 곡식 100자루를 빌려주고 110자루를 받는 것이 그 예다. 이자는 화폐가 아니라 <b>시간</b>에서 나온다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. "이자율은 중앙은행이 정한다"는 설명의 오류는?</summary>
+        <div class="a"><b>정답:</b> 인과가 뒤집혀 있다. 정책 금리는 <b>이미 존재하는</b> 이자율에 개입하는 것이지 이자율을 만드는 것이 아니다. 이자는 인간이 시간 속에서 행동한다는 사실에서 나오며, 화폐가 하는 일은 그것을 <b>측정 가능하게</b> 만드는 것뿐이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 자연이자율은 무엇을 알려주는 신호인가?</summary>
+        <div class="a"><b>정답:</b> 사회가 <b>얼마나 기다릴 수 있는지</b>를 알려준다. 저축이 많아(시간선호가 낮아) 이자율이 낮으면 "사회가 기다릴 준비가 되어 있으니 긴 생산구조에 투자해도 좋다"는 신호이고, 저축이 적어 이자율이 높으면 "먼 미래 프로젝트는 감당할 수 없다"는 신호다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 이자율은 11강의 "가격의 두 기능"을 어떻게 수행하는가?</summary>
+        <div class="a"><b>정답:</b> 시간축에서 그 두 기능을 수행한다 — 사회가 얼마나 기다릴 수 있는지를 <b>알려주고</b>(정보), 그에 맞춰 투자를 조정할 <b>이유를 준다</b>(유인). 이자율은 시간에 대한 가격이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 시간선호를 좌우하는 다섯 가지 제도적 조건은?</summary>
+        <div class="a"><b>정답:</b> ① <b>재산권</b>(5강) — 저축한 것이 내 것으로 남는가. ② <b>화폐</b>(10·15강) — 구매력이 유지되는가. ③ <b>폭력의 부재</b>(16·17강) — 평화와 예측 가능한 법이 있는가. ④ <b>기대수명</b> — 미래를 볼 여유가 있는가. ⑤ <b>가족·공동체</b> — 세대를 넘겨 물려줄 대상이 있는가.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 화폐 구매력 하락이 재산권 침해보다 저항하기 어려운 이유는?</summary>
+        <div class="a"><b>정답:</b> 재산권 침해는 눈에 보인다 — 누군가 와서 가져간다. 그러나 화폐 구매력 하락은 <b>아무도 오지 않는데 저축이 줄어든다.</b> 통장의 숫자는 그대로인데 살 수 있는 것이 줄어들 뿐이다. 그래서 이것은 <b>보이지 않는 몰수</b>이며, 누구를 탓해야 할지도 분명하지 않다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 저축률이 낮은 사회를 "절제력 부족"으로 판단하는 것이 왜 성급한가?</summary>
+        <div class="a"><b>정답:</b> 저축이 벌받는 환경에서 저축하지 않는 것은 <b>비합리적인 것이 아니라 합리적인 것</b>이기 때문이다. 저축의 구매력이 확실히 줄어드는 환경, 실질 이자가 음수여서 빌리는 쪽이 유리한 환경, 계획이 실현될 확률이 낮은 환경에 대한 대응일 수 있다. 사람을 탓하기 전에 <b>제도가 저축을 벌하고 있지 않은지</b> 먼저 봐야 한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 제도적 해석이 개인의 선택을 완전히 대체하는가?</summary>
+        <div class="a"><b>정답:</b> 아니다. 같은 제도 아래에서도 사람마다 시간선호는 다르고 문화·교육·가정환경도 작용한다. 강의의 논지는 <b>개인 요인이 없다</b>는 것이 아니라, 제도 요인이 대개 <b>과소평가된다</b>는 것으로 읽는 것이 정확하다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 시간선호가 드러나는 영역을 저축 외에 네 가지 이상 들라.</summary>
+        <div class="a"><b>정답:</b> ① <b>노동</b> — 오랜 훈련이 필요한 숙련을 쌓는가, 즉시 돈이 되는 일을 택하는가. ② <b>건축·인프라</b> — 수백 년을 견디게 짓는가, 싸고 빠르게 짓는가. ③ <b>관계</b> — 장기적 신뢰와 평판에 투자하는가, 단기 이익을 취하는가. ④ <b>건강·교육</b> — 먼 미래의 이익을 위해 지금 투자하는가. ⑤ <b>자본</b> — 축적되는가 소모되는가.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 건축이 시간선호의 좋은 지표인 이유는?</summary>
+        <div class="a"><b>정답:</b> 수백 년을 견디도록 짓는 것은 <b>수백 년 뒤에도 그것이 내 후손의 것으로 남아 있으리라</b>는 전제 위에서만 합리적이기 때문이다. 그 전제가 무너진 사회는 오래가는 것을 <b>짓지 못하는 것이 아니라 지을 이유가 없어진다.</b></div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 표 13-7이 담고 있는 인과의 방향은?</summary>
+        <div class="a"><b>정답:</b> 사람들이 나빠져서 사회가 나빠지는 것이 아니라, <b>제도가 바뀌어 시간선호가 오르고 그 결과 이런 모습이 나타난다</b>는 것이다. 관찰되는 문화적 현상들은 원인이 아니라 결과다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. 호페의 문명화 과정에서 각 생산 단계가 요구하는 시간 지평은?</summary>
+        <div class="a"><b>정답:</b> <b>수렵·채집</b>은 같은 날(오늘 잡아 오늘 먹음)이라 시간선호가 높아도 무방하다. <b>농경</b>은 한 계절을 기다려야 하므로 상당히 낮아야 한다. <b>산업</b>은 공장을 짓고 회수까지 수년이 걸린다. <b>고도 자본주의</b>는 인프라·기초연구·장기 R&amp;D로 수십 년을 요구하므로 매우 낮아야 한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 문명화 과정이 필연적이거나 비가역적인가?</summary>
+        <div class="a"><b>정답:</b> 아니다. 6강에서 본 대칭성이 그대로 유효하다 — 재산이 몰수되거나 화폐가 무너지면 시간선호가 오르고, 자본이 소모되고, 생활이 불안정해져 시간선호가 더 오른다. <b>같은 바퀴가 반대로 도는 것</b>이며 역사에 그런 후퇴 사례가 여러 번 있었다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. "문명화 과정" 서사에 대한 비판은 무엇인가?</summary>
+        <div class="a"><b>정답:</b> ① <b>목적론적</b>이라는 비판 — 역사가 한 방향으로 진보한다는 전제가 깔려 있다. ② <b>단일 변수의 과잉 설명</b> — 시간선호 하나로 문명사 전체를 설명하는 것은 지나친 단순화일 수 있다. 이 개념을 강력한 <b>분석 도구</b>로 쓰되 <b>역사의 유일한 설명</b>으로 받아들이지 않는 것이 안전하다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 자연이자율이 낮은 것과 인위적으로 낮춘 것의 차이는? 기업가는 그것을 구분할 수 있는가?</summary>
+        <div class="a"><b>정답:</b> 자연이자율이 낮은 것은 사람들이 <b>실제로 저축했기</b> 때문이고, 인위적으로 낮춘 것은 <b>아무도 저축하지 않았는데 신용이 창조된</b> 것이다. 그러나 기업가가 읽는 <b>신호는 같다</b> — 둘 다 "긴 생산구조에 투자해도 좋다"로 보인다. 기업가는 이자율이 <b>왜</b> 낮은지 알 수 없으므로 구분할 수 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q18. 이 괴리에서 경기순환이 발생하는 메커니즘은?</summary>
+        <div class="a"><b>정답:</b> 기업가는 존재하지 않는 저축을 있다고 믿고 긴 프로젝트를 시작한다(잘못된 투자, malinvestment). 그런 프로젝트가 사회 전체에 <b>동시에</b> 쌓이면, 어느 시점에 완성할 자원이 없다는 사실이 드러나면서 한꺼번에 무너진다. 4강에서 언급한 "업종 단위로 몰려 터지는 실업"의 정체가 이것이다.</div>
+      </details>
     </div>
   </section>
 
@@ -145,12 +514,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>시간선호가 제도적 환경의 산물이라면, 전쟁이나 정치적 격변을 겪은 사회가 다시 저시간선호 사회로 돌아가는 데는 얼마나 걸릴까?</li>
-        <li>현대 소비자 신용(할부·카드론 등)의 확산이 개인의 시간선호를 실제로 높이는 방향으로 작용할 수 있을까, 아니면 단순히 이미 존재하는 선호를 반영할 뿐일까?</li>
-        <li>호페의 "문명화 과정" 서사는 지나치게 목적론적(진보가 필연적)이라는 비판을 받을 수 있다. 시간선호가 다시 높아지는 역사적 후퇴 사례를 떠올릴 수 있는가?</li>
-        <li>기후위기처럼 수십 년 뒤의 미래를 고려해야 하는 문제에서, 사회 전체의 시간선호를 낮추는 정책적 접근이 가능할까 아니면 제도(재산권·화폐) 개선만으로 충분할까?</li>
+        <li>시간선호가 제도의 산물이라면, 전쟁이나 초인플레이션을 겪은 사회가 다시 저시간선호 사회로 돌아가는 데는 무엇이 필요하고 얼마나 걸릴까? 제도만 복구하면 충분한가, 아니면 세대가 바뀌어야 하는가?</li>
+        <li>소비자 신용(할부·카드론)의 확산은 개인의 시간선호를 실제로 <b>높이는</b> 것일까, 아니면 이미 존재하는 선호를 <b>드러낼</b> 뿐일까? 두 해석을 구분할 방법이 있는가?</li>
+        <li>실질 이자가 음수인 환경에서 저축하지 않고 빌리는 것은 합리적 대응이다. 그렇다면 그런 환경을 만든 정책은 "소비를 진작한 것"인가 "저축을 처벌한 것"인가?</li>
+        <li>건축이 시간선호의 지표라면, 오늘날 우리가 짓는 것들의 설계 수명은 무엇을 말해주는가? 그것은 기술적 선택인가 제도적 신호인가?</li>
+        <li>기후 문제처럼 수십 년 뒤를 고려해야 하는 사안에서, 사회의 시간선호를 낮추는 방법으로 제도 개선(재산권·화폐)만으로 충분할까? 아니면 다른 접근이 필요한가?</li>
+        <li>이자율을 인위적으로 낮추면 괴리가 생긴다는 논증이 옳다면, 그렇다면 "적정 이자율"을 알 수 있는 주체는 존재하는가? 11강의 계산 논쟁이 여기에 어떻게 적용되는가?</li>
+        <li>호페의 문명화 과정은 시간선호 하나로 문명사를 설명한다. 이 설명이 잘 맞는 사례와 잘 맞지 않는 사례를 각각 하나씩 떠올려보자.</li>
+        <li>자신의 최근 1년간 결정들을 시간 지평으로 분류해보자 — 하루, 한 계절, 수년, 수십 년. 그 분포는 자신의 성향을 보여주는가, 자신이 놓인 환경을 보여주는가?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 시간선호는 이 강좌 후반부(14~15강 신용·통화팽창, 18강 문명과 자본주의)를 관통하는 핵심 축입니다. "이자율이 왜곡되면 시간선호와 실제 투자 사이에 괴리가 생긴다"는 문장을 기억해두면 이후 강의들이 훨씬 쉽게 연결됩니다.</p>
+      <p class="quote">💡 학습 팁: <b>"이자율이 왜곡되면 실제 시간선호와 투자 사이에 괴리가 생긴다"</b>는 문장 하나가 14강·15강·18강을 여는 열쇠입니다. 표 13-9를 기억해두면 다음 두 강의가 훨씬 빠르게 이해됩니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        14강 <b>신용과 은행업</b>은 §13.6의 질문에 답합니다. 저축을 빌려주는 것과 <b>없는 저축을 만들어내는 것</b>은 무엇이 다른가. 은행업의 두 기능 — 보관과 중개 — 이 어떻게 뒤섞였고, 부분지급준비가 왜 구조적으로 불안정한지를 다룹니다.
+      </div>
     </div>
   </section>
 
