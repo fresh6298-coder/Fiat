@@ -2,80 +2,300 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 15강 통화팽창</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 15강 · 통화팽창</h1>
-    <div class="sub">캉티용 효과 · 오스트리아 경기변동이론 · 인플레이션의 숨겨진 비용 · 통화팽창과 시간선호</div>
+    <div class="sub">화폐량과 부의 구분 · 캉티용 효과 · 인플레이션 세금 · 신호 왜곡 · 시간선호 상승 · 화폐 훼손의 역사</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 15강(<a href="https://www.youtube.com/watch?v=FgyKlrVKdZc" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">15.0</span>강좌의 모든 실이 모이는 곳</h2>
+      <p class="lead">Where every thread of the course converges</p>
+      <p>15강은 이 강좌에서 <b>가장 많은 앞 강의를 동시에 소환하는</b> 강의입니다. 앞에서 하나씩 세운 도구들이 여기서 전부 사용됩니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-1. 15강이 사용하는 도구들</caption>
+          <thead>
+            <tr><th style="width:14%">출처</th><th style="width:32%">도구</th><th>15강에서의 쓰임</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2강</td><td>가치는 주관적이다</td><td>화폐량이 늘어도 가치가 늘지 않는 이유</td></tr>
+            <tr><td>6강</td><td>모든 자본은 포기된 소비다</td><td>팽창으로 만든 자본은 누구의 포기인가</td></tr>
+            <tr><td>10강</td><td>필요한 것은 양이 아니라 구매력</td><td>이 강의의 출발 명제</td></tr>
+            <tr><td>11강</td><td>가격은 정보이자 유인</td><td>팽창이 그 신호를 흐리는 방식</td></tr>
+            <tr><td>13강</td><td>시간선호는 제도의 산물</td><td>팽창이 사회를 근시안으로 만드는 경로</td></tr>
+            <tr><td>14강</td><td>순환신용과 경기변동</td><td>팽창의 대표적 경로</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">15.1</span>통화팽창이란 무엇인가</h2>
+      <p class="lead">Money supply grows; goods do not</p>
+      <p><b>통화팽창</b>은 실제 저축이나 생산의 증가 없이 유통되는 화폐(또는 화폐 대용물)의 총량이 늘어나는 것입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-2. 통화팽창의 주요 경로</caption>
+          <thead>
+            <tr><th style="width:30%">경로</th><th style="width:26%">주체</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>순환신용 창조</td><td>상업은행</td><td>부분지급준비를 통한 대출 창출(14강)</td></tr>
+            <tr><td>본원통화 발행</td><td>중앙은행</td><td>준비금 공급, 자산 매입</td></tr>
+            <tr><td>국채 화폐화</td><td>중앙은행 + 재정</td><td>정부 부채를 새 화폐로 흡수</td></tr>
+            <tr><td>주화 성분 축소</td><td>발권 권력</td><td>역사적 형태 — 같은 액면에 금속 함량을 줄임</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>형태는 달라도 핵심은 하나입니다.</p>
+      <p class="quote">화폐 단위는 늘었지만, 그 화폐로 살 수 있는 <b>재화와 서비스는 늘지 않았다.</b></p>
+
+      <div class="callout">
+        <span class="lbl">10강의 결론이 여기서 되돌아온다</span>
+        10강에서 <b>필요한 것은 화폐의 양이 아니라 구매력</b>이라고 배웠습니다. 화폐는 무한히 분할할 수 있으므로 어떤 화폐량이든 어떤 크기의 경제도 감당합니다. 따라서 화폐를 더 만드는 것은 <b>사회 전체의 부를 한 톨도 늘리지 않습니다.</b><br><br>
+        극장 비유가 명료합니다. 관객 모두가 더 잘 보려고 일어서면, 아무도 더 잘 보지 못하고 모두가 서 있게 될 뿐입니다. 화폐량이 두 배가 되면 명목 가격이 두 배가 될 뿐, 실질적으로 달라지는 것은 없습니다 — <b>다만 그것이 전부라면</b> 말입니다. 실제로는 훨씬 중요한 일이 벌어집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">15.2</span>캉티용 효과 — 통화팽창은 중립적이지 않다</h2>
+      <p class="lead">The Cantillon Effect</p>
+      <p>교과서적 설명은 "통화량이 늘면 물가가 오른다"에서 멈춥니다. 마치 모든 가격에 동시에 같은 배수가 곱해지는 것처럼 말입니다. 강의는 이것이 <b>가장 중요한 부분을 빠뜨린 설명</b>이라고 봅니다.</p>
+      <p class="quote">새 화폐는 <b>헬리콥터에서 뿌려지지 않는다.</b> 특정 지점에 투입되어 <b>순서대로</b> 퍼져나간다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-3. 새 화폐가 도달하는 순서와 그 결과</caption>
+          <thead>
+            <tr><th style="width:10%">순번</th><th style="width:28%">누가 받는가</th><th style="width:24%">그 시점의 물가</th><th>결과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>1번째</b></td><td>발행 지점에 가까운 쪽 — 정부, 은행, 대형 금융기관, 우선 차입자</td><td><b>아직 오르지 않음</b></td><td><b>순이득</b> — 옛 가격으로 자산과 재화를 산다</td></tr>
+            <tr><td>중간</td><td>그들과 거래하는 기업·공급자</td><td>오르는 중</td><td>대체로 중립</td></tr>
+            <tr><td><b>마지막</b></td><td>임금 노동자, 연금·고정소득자, 현금 저축자</td><td><b>이미 다 오름</b></td><td><b>순손실</b> — 오른 가격을 치르고, 소득 인상은 나중에 온다</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">이것은 "물가 상승"이 아니라 "부의 이전"이다</span>
+        캉티용 효과의 핵심은 통화팽창이 <b>모두에게 똑같이 손해를 끼치는 것이 아니라는</b> 점입니다. 누군가는 명백히 <b>이득</b>을 봅니다. 그 이득의 원천은 나중에 화폐를 받는 사람들의 구매력입니다. 즉 통화팽창은 중립적인 거시 현상이 아니라, <b>발행원에 가까운 자에서 먼 자로 부를 옮기는 재분배 장치</b>입니다.
+      </div>
+
+      <h3>13강과 연결 — 보이지 않는 몰수</h3>
+      <p>13강에서 화폐 구매력 하락을 <b>보이지 않는 몰수</b>라고 불렀습니다. 캉티용 효과는 그 몰수가 <b>누구에게서 누구에게로</b> 일어나는지를 밝힙니다. 통장의 숫자는 그대로인데 살 수 있는 것이 줄어들고, 줄어든 만큼은 사라진 것이 아니라 <b>먼저 받은 쪽으로 갔습니다.</b></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-4. 통화팽창이 각 계층에 미치는 영향</caption>
+          <thead>
+            <tr><th style="width:30%">보유 형태</th><th style="width:22%">영향</th><th>이유</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>현금·예금 저축</td><td><b>손실</b></td><td>구매력이 직접 깎임</td></tr>
+            <tr><td>고정 명목 소득(연금·장기 계약)</td><td><b>손실</b></td><td>물가는 오르는데 액수는 고정</td></tr>
+            <tr><td>고정금리 부채</td><td><b>이득</b></td><td>갚아야 할 실질 부담이 줄어듦</td></tr>
+            <tr><td>실물 자산(부동산·주식·금)</td><td>대체로 <b>방어</b> 또는 이득</td><td>가격이 함께 오름</td></tr>
+            <tr><td>새 화폐에 먼저 접근하는 지위</td><td><b>가장 큰 이득</b></td><td>옛 가격으로 위 자산들을 매입</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">한 가지 귀결</span>
+        이 표를 보면 통화팽창이 지속되는 사회에서 <b>왜 저축이 어리석은 행동이 되는지</b>가 드러납니다. 현금을 쥔 사람은 확실히 잃고, 빌린 사람과 자산을 가진 사람은 이깁니다. 그러면 합리적인 대응은 <b>저축하지 말고 빌려서 자산을 사는 것</b>이 됩니다. 이것이 §15.5의 시간선호 논의로 이어집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">15.3</span>가격 신호의 왜곡</h2>
+      <p class="lead">Distorting the signal that coordinates everything</p>
+      <p>11강에서 가격은 <b>정보이자 유인</b>이며, 그 둘이 같은 숫자에 실려 있다는 것이 핵심이라고 배웠습니다. 통화팽창은 바로 그 숫자를 흐립니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-5. 가격이 오를 때, 그것은 무엇을 뜻하는가</caption>
+          <thead>
+            <tr><th style="width:30%">원인</th><th style="width:26%">전달해야 할 정보</th><th>올바른 대응</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>실물</b> 희소성 증가</td><td>"이 재화가 실제로 귀해졌다"</td><td>아끼고, 대체재를 찾고, 더 생산한다</td></tr>
+            <tr><td><b>화폐</b> 공급 증가</td><td>"화폐 단위가 늘었을 뿐이다"</td><td>실물 배분은 <b>바꿀 필요가 없다</b></td></tr>
+            <tr><td colspan="3"><b>문제:</b> 시장 참여자는 눈앞의 가격만 볼 수 있고, 둘을 <b>구분할 방법이 없다.</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이것은 14강에서 본 이자율 왜곡과 <b>정확히 같은 구조</b>입니다. 기업가는 이자율이 <b>왜</b> 낮은지 알 수 없었고, 이제 생산자는 가격이 <b>왜</b> 오르는지 알 수 없습니다. 신호가 같기 때문입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">계산 자체가 어려워진다</span>
+        더 근본적인 문제가 있습니다. 10강에서 화폐의 가장 중요한 기능이 <b>경제적 계산</b>이라고 했습니다. 그런데 계산의 <b>단위 자체가 계속 변하면</b> 계산의 신뢰도가 떨어집니다. 길이가 계속 변하는 자로 건물을 짓는 것과 같습니다. 장기 프로젝트일수록 이 문제가 심각해지며, 그래서 통화팽창은 <b>긴 생산구조를 특히 어렵게</b> 만듭니다 — 6강에서 본 부의 원천이 바로 그 긴 생산구조였습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">15.4</span>인플레이션 세금</h2>
+      <p class="lead">A tax that needs no vote</p>
+      <p>통화팽창으로 화폐 가치가 하락하면, 화폐를 보유한 모든 사람의 구매력이 줄어듭니다. 그리고 그 줄어든 만큼은 <b>새 화폐를 발행한 쪽으로 이전됩니다.</b> 실질적으로 세금입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-6. 일반 세금과 인플레이션 세금</caption>
+          <thead>
+            <tr><th style="width:22%">항목</th><th style="width:30%">일반 세금</th><th>인플레이션 세금</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>부과 절차</td><td>입법 — 투표와 심의를 거침</td><td><b>없음</b></td></tr>
+            <tr><td>가시성</td><td>고지서에 금액이 찍힘</td><td><b>보이지 않음</b> — 물가 탓으로 보임</td></tr>
+            <tr><td>부담의 귀착</td><td>법이 정한 대상</td><td>화폐를 오래 보유하는 쪽 — <b>주로 저축자와 고정소득자</b></td></tr>
+            <tr><td>책임 소재</td><td>명확 — 정부가 부과했다</td><td><b>흐려짐</b> — 기업의 탐욕, 공급망, 외부 요인 탓으로 돌리기 쉬움</td></tr>
+            <tr><td>회피 가능성</td><td>제한적</td><td>실물 자산·부채로 <b>부분적 회피 가능</b> — 그럴 수 있는 사람만</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">역진성</span>
+        마지막 항목이 특히 중요합니다. 인플레이션을 방어하려면 실물 자산을 사거나 부채를 활용할 수 있어야 하는데, 그것은 <b>이미 자산이 있고 신용에 접근할 수 있는 사람</b>의 선택지입니다. 소득 대부분을 현금으로 보유하고 즉시 소비해야 하는 사람에게는 방어 수단이 없습니다. 그래서 인플레이션 세금은 구조적으로 <b>역진적</b>이며, 캉티용 효과와 같은 방향으로 작동합니다.
+      </div>
+
+      <p>강의가 여기에 덧붙이는 논점은 <b>책임 소재의 흐려짐</b>입니다. 세율을 올리면 누가 올렸는지 분명하지만, 물가가 오르면 원인 규명이 어렵고 비난의 화살이 여러 곳으로 흩어집니다. 이 <b>정치적 편의성</b>이 통화팽창이 반복되는 구조적 이유라는 것입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">15.5</span>통화팽창과 시간선호</h2>
+      <p class="lead">How monetary expansion makes a society short-sighted</p>
+      <p>여기가 이 강의의 가장 야심적인 주장입니다. 통화팽창은 경제 지표만 바꾸는 것이 아니라 <b>사람들이 미래를 대하는 방식 자체</b>를 바꾼다는 것입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-7. 통화팽창이 시간선호를 밀어올리는 경로</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:34%">일어나는 일</th><th>합리적 대응</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>저축의 구매력이 지속적으로 깎인다</td><td>저축을 줄인다 — <b>기다리는 것이 벌받는다</b></td></tr>
+            <tr><td>②</td><td>고정금리 부채의 실질 부담이 줄어든다</td><td>빌린다 — <b>빚지는 쪽이 유리하다</b></td></tr>
+            <tr><td>③</td><td>실물 자산 가격이 오른다</td><td>소비 대신 자산을 산다 — 생산이 아니라 <b>보유</b>로 부를 얻는다</td></tr>
+            <tr><td>④</td><td>장기 계산의 신뢰도가 떨어진다</td><td>회수 기간이 짧은 것만 한다</td></tr>
+            <tr><td>⑤</td><td>①~④가 누적된다</td><td><b>사회 전체의 시간선호가 오른다</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">13강의 명제가 여기서 완성된다</span>
+        13강은 시간선호가 <b>도덕이 아니라 제도의 산물</b>이라고 했습니다. 15강은 그 제도 중 가장 강력한 것이 <b>화폐</b>임을 보입니다. 사람들이 근시안적이 된 것이 아니라, <b>근시안적인 것이 합리적인 환경</b>에 놓인 것입니다. 저축하는 사람이 확실히 지고 빌리는 사람이 이기는 규칙 아래에서, 저축하지 않는 것은 어리석음이 아니라 <b>규칙을 읽은 결과</b>입니다.
+      </div>
+
+      <h3>그 결과가 나타나는 곳</h3>
+      <p>13강 표 13-7에서 본 목록이 여기서 구체적 원인을 얻습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-8. 높아진 시간선호가 드러나는 영역</caption>
+          <thead>
+            <tr><th style="width:24%">영역</th><th>나타나는 변화</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>자본</td><td>축적보다 <b>재배치</b>가 중심이 됨 — 만드는 것보다 사고파는 것이 유리해짐</td></tr>
+            <tr><td>기업 경영</td><td>분기 실적 중심, 장기 R&amp;D 위축</td></tr>
+            <tr><td>주거</td><td>집이 사는 곳이 아니라 <b>인플레이션 방어 자산</b>이 됨</td></tr>
+            <tr><td>부채</td><td>가계·기업·정부 모두에서 구조적으로 증가</td></tr>
+            <tr><td>건축·제조</td><td>수명이 짧고 싸게 만드는 쪽으로</td></tr>
+            <tr><td>세대 간 격차</td><td>자산을 <b>먼저 가진 쪽</b>과 이제 사야 하는 쪽의 격차 확대</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">이 주장의 강도에 대하여</span>
+        이 절은 경제 이론에서 문화 진단으로 넘어가는 지점이며, 그만큼 <b>검증이 어렵습니다.</b> 위 현상들에는 인구 구조, 기술 변화, 세계화, 규제 등 다른 원인도 함께 작용합니다. 이 강좌의 논지를 <b>화폐 제도가 유의미한 원인 중 하나</b>라는 주장으로 받아들이는 것은 합리적이지만, <b>유일한 원인</b>으로 읽으면 과잉 해석이 됩니다. 인과 사슬(표 15-7)은 논리적으로 견고하지만, 그 사슬이 관찰되는 현상 전체에서 차지하는 <b>비중</b>은 별도의 문제입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">15.6</span>화폐 훼손의 역사</h2>
+      <p class="lead">A pattern that repeats</p>
+      <p>강의는 통화팽창이 현대의 발명품이 아니라 <b>발권 권력이 존재한 모든 시대에 반복된 패턴</b>이라고 지적합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-9. 화폐 훼손의 전형적 전개</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:30%">일어나는 일</th><th>동기</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>지출이 세수를 넘어선다</td><td>전쟁, 대규모 사업, 정치적 약속</td></tr>
+            <tr><td>②</td><td>증세는 <b>정치적으로 비싸다</b></td><td>가시적이고 저항을 부른다</td></tr>
+            <tr><td>③</td><td>화폐 공급을 늘린다</td><td>주화 함량 축소 → 지폐 남발 → 신용 창조로 형태만 진화</td></tr>
+            <tr><td>④</td><td>초기에는 효과가 있어 보인다</td><td>캉티용 효과 — 먼저 쓰는 쪽은 옛 가격으로 산다</td></tr>
+            <tr><td>⑤</td><td>물가가 따라 오른다</td><td>—</td></tr>
+            <tr><td>⑥</td><td>더 크게 팽창한다</td><td>같은 실질 지출을 유지하려면 더 많이 필요하다</td></tr>
+            <tr><td>⑦</td><td>저축과 신뢰가 무너진다</td><td>사람들이 그 화폐를 보유하지 않으려 한다</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">형태는 달라도 구조는 같다</span>
+        고대의 주화 성분 축소, 근대의 지폐 남발, 현대의 신용 창조와 자산 매입은 <b>기술적으로는 전혀 다르지만 경제적으로는 같은 일</b>입니다. 같은 액면에 담긴 실질 가치를 줄여 그 차액을 발행자가 가져가는 것입니다. 10강에서 배운 <b>경도(hardness)</b> 개념이 여기서 설명력을 발휘합니다 — 화폐가 무를수록(공급을 늘리기 쉬울수록) 이 유혹은 커지고, 단단한 화폐는 구조적으로 이 경로를 막습니다.
+      </div>
+
+      <p>그리고 ①번 항목 — <b>전쟁</b> — 이 다음 두 강의로 이어집니다. 화폐 훼손과 전쟁이 역사적으로 반복해서 짝을 이룬 것은 우연이 아니라, 전쟁이 <b>세금으로 조달하기에는 너무 비싸고 인기 없는</b> 지출이기 때문입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">15.7</span>정리 — 15강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 15</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-10. 15강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>화폐량은 부가 아니다</td><td>단위만 늘고 재화는 그대로</td><td>10강의 재확인</td></tr>
+            <tr><td>캉티용 효과</td><td>먼저 받는 쪽이 이득, 나중이 손실</td><td><b>16 · 17강 권력 논의</b></td></tr>
+            <tr><td>가격 신호가 흐려진다</td><td>실물 희소성과 화폐 증가를 구분할 수 없다</td><td>11강 계산 문제의 확장</td></tr>
+            <tr><td>계산 단위 자체가 흔들린다</td><td>긴 생산구조가 특히 어려워짐</td><td>6강 자본의 훼손</td></tr>
+            <tr><td>인플레이션은 투표 없는 세금이다</td><td>보이지 않고 역진적이며 책임이 흐려짐</td><td>17강 국방 재정</td></tr>
+            <tr><td>통화팽창은 시간선호를 올린다</td><td>근시안이 합리적인 환경이 만들어짐</td><td><b>18강 문명</b></td></tr>
+            <tr><td>화폐 훼손은 반복되는 패턴이다</td><td>지출 → 증세 회피 → 팽창 → 확대</td><td>16 · 17강</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        16강 <b>폭력</b>은 9강에서 그은 선 — <b>합의와 강압</b> — 으로 돌아가 강압 쪽을 정면으로 분석합니다. 폭력은 왜 장기적으로 부를 파괴하는가, 그리고 왜 그럼에도 계속 사용되는가. 15강에서 본 <b>보이지 않는 재정 조달 수단</b>이 폭력의 비용을 어떻게 감춰주는지가 두 강의를 잇는 고리입니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>통화팽창이란 무엇인가</h2>
@@ -91,14 +311,14 @@
 
     <div class="card">
       <h2><span class="num">3</span>오스트리아 경기변동이론: 호황과 불황</h2>
-      <p class="lead">Boom-bust cycle and malinvestment (recap from Lecture 14)</p>
+      <p class="lead">Boom-bust cycle and malinvestment</p>
       <p>14강에서 다룬 것처럼, 통화·신용 팽창으로 이자율이 인위적으로 낮아지면 기업가들은 장기 투자 프로젝트에 착수합니다(호황). 그러나 이 투자를 뒷받침할 실제 저축은 존재하지 않기 때문에, 팽창이 둔화되거나 멈추는 순간 자원 부족이 드러나며 여러 투자 프로젝트가 동시에 실패합니다(불황). 오스트리아학파는 불황을 "경제의 병"이 아니라, <b>호황기의 잘못된 투자를 시장이 청산하는 필수적 교정 과정</b>으로 봅니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">4</span>인플레이션의 숨겨진 비용</h2>
       <p class="lead">Inflation as a hidden tax and a distorted signal</p>
-      <p>통화팽창의 비용은 단순히 "물가가 오른다"는 것에 그치지 않습니다. ①화폐 가치 하락은 사실상 <b>투표 없이 부과되는 숨겨진 세금(inflation tax)</b>으로 작동하고, ②가격이 왜곡되면 소비자·생산자가 참고하는 신호 자체가 흐려져 잘못된 의사결정이 늘어나며(11강, 시장의 가격 신호), ③저축의 실질 가치가 계속 깎이기 때문에 사람들은 장기 저축 대신 즉각적 소비나 인플레이션을 방어할 자산으로 자금을 돌리게 됩니다.</p>
+      <p>통화팽창의 비용은 단순히 "물가가 오른다"는 것에 그치지 않습니다. ① 화폐 가치 하락은 사실상 <b>투표 없이 부과되는 숨겨진 세금(inflation tax)</b>으로 작동하고, ② 가격이 왜곡되면 소비자·생산자가 참고하는 신호 자체가 흐려져 잘못된 의사결정이 늘어나며(11강, 시장의 가격 신호), ③ 저축의 실질 가치가 계속 깎이기 때문에 사람들은 장기 저축 대신 즉각적 소비나 인플레이션을 방어할 자산으로 자금을 돌리게 됩니다.</p>
     </div>
 
     <div class="card">
@@ -110,21 +330,43 @@
     <div class="card">
       <h2><span class="num">6</span>역사 속의 통화팽창</h2>
       <p class="lead">Historical episodes of monetary debasement</p>
-      <p>강의는 화폐 가치 훼손이 현대에만 있는 현상이 아니라 역사적으로 반복되어온 패턴이라고 지적합니다. 고대 로마의 주화 성분 함량 축소부터 근대의 초인플레이션 사례들까지, 공통적으로 발권력을 가진 주체가 <b>전쟁 비용이나 재정 적자를 조달하기 위해</b> 화폐 공급을 늘렸고, 그 결과는 앞서 다룬 캉티용 효과와 저축 파괴로 이어졌습니다. 이 역사적 패턴은 다음 강의들(16강 폭력, 17강 국방)에서 다룰 국가 권력과 화폐의 관계로 이어집니다.</p>
+      <p>강의는 화폐 가치 훼손이 현대에만 있는 현상이 아니라 역사적으로 반복되어온 패턴이라고 지적합니다. 고대의 주화 성분 함량 축소부터 근대의 초인플레이션 사례들까지, 공통적으로 발권력을 가진 주체가 <b>전쟁 비용이나 재정 적자를 조달하기 위해</b> 화폐 공급을 늘렸고, 그 결과는 앞서 다룬 캉티용 효과와 저축 파괴로 이어졌습니다. 이 역사적 패턴은 다음 강의들(16강 폭력, 17강 국방)에서 다룰 국가 권력과 화폐의 관계로 이어집니다.</p>
     </div>
 
   </section>
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">통화팽창 (Monetary Expansion)</div><div class="d">실제 저축·생산 증가 없이 유통 화폐 총량이 늘어나는 것.</div></div>
-        <div class="term"><div class="t">캉티용 효과 (Cantillon Effect)</div><div class="d">새 화폐가 모두에게 동시에 도달하지 않아, 발행원에 가까운 자에서 먼 자로 부가 이전되는 현상.</div></div>
-        <div class="term"><div class="t">호황-불황 순환 (Boom-Bust Cycle)</div><div class="d">신용팽창으로 인한 잘못된 투자(호황)와, 그것이 청산되는 불황이 반복되는 경기 패턴.</div></div>
-        <div class="term"><div class="t">인플레이션 세금 (Inflation Tax)</div><div class="d">화폐 가치 하락으로 저축자·고정소득자가 부담하게 되는, 입법 절차 없는 사실상의 세금.</div></div>
-        <div class="term"><div class="t">가격 신호 왜곡 (Price Signal Distortion)</div><div class="d">통화팽창으로 가격이 실제 수요·공급을 반영하지 못하게 되어 잘못된 의사결정을 유발하는 현상.</div></div>
-        <div class="term"><div class="t">화폐 훼손 (Currency Debasement)</div><div class="d">주화 성분 축소나 과도한 발행 등으로 화폐의 실질 가치를 떨어뜨리는 역사적으로 반복된 관행.</div></div>
+        <div class="term"><div class="t">통화팽창 (Monetary Expansion)</div><div class="d">실제 저축·생산 증가 없이 유통 화폐 총량이 늘어나는 것. 화폐 단위는 늘고 재화는 그대로다.</div></div>
+        <div class="term"><div class="t">국채 화폐화 (Monetization)</div><div class="d">정부 부채를 중앙은행이 새 화폐로 흡수하는 것. 통화팽창의 주요 경로 중 하나.</div></div>
+        <div class="term"><div class="t">캉티용 효과 (Cantillon Effect)</div><div class="d">새 화폐가 특정 지점에 투입되어 순서대로 퍼지므로, 먼저 받는 쪽은 옛 가격으로 사고 나중에 받는 쪽은 오른 가격을 치르는 재분배 현상.</div></div>
+        <div class="term"><div class="t">보이지 않는 몰수</div><div class="d">통장 숫자는 그대로인데 구매력이 줄어드는 것. 줄어든 만큼은 사라진 것이 아니라 먼저 받은 쪽으로 이전된다.</div></div>
+        <div class="term"><div class="t">인플레이션 세금 (Inflation Tax)</div><div class="d">입법 절차 없이 화폐 가치 하락을 통해 부과되는 사실상의 세금. 보이지 않고 책임 소재가 흐려진다.</div></div>
+        <div class="term"><div class="t">인플레이션의 역진성</div><div class="d">실물 자산과 신용에 접근할 수 있는 사람만 방어할 수 있어, 그렇지 못한 사람이 상대적으로 더 큰 부담을 지는 성질.</div></div>
+        <div class="term"><div class="t">가격 신호 왜곡</div><div class="d">가격이 올라도 그것이 실물 희소성 때문인지 화폐 증가 때문인지 시장 참여자가 구분할 수 없게 되는 것.</div></div>
+        <div class="term"><div class="t">계산 단위의 불안정</div><div class="d">화폐 가치가 계속 변하면 경제적 계산의 신뢰도가 떨어지는 것. 길이가 변하는 자로 건물을 짓는 것과 같다.</div></div>
+        <div class="term"><div class="t">호황-불황 순환</div><div class="d">신용팽창이 낳은 잘못된 투자(호황)와 그 청산(불황)이 반복되는 패턴(14강).</div></div>
+        <div class="term"><div class="t">화폐 훼손 (Currency Debasement)</div><div class="d">주화 함량 축소, 지폐 남발, 신용 창조 등 형태는 달라도 같은 액면의 실질 가치를 줄이는 관행.</div></div>
+        <div class="term"><div class="t">경도 (Hardness)</div><div class="d">10강의 개념. 화폐가 무를수록 팽창의 유혹이 커지고, 단단한 화폐는 구조적으로 그 경로를 막는다.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 15-11. 15강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>리샤르 캉티용</b><br>(Richard Cantillon)</td><td>18세기 경제학자</td><td>새 화폐가 순서대로 퍼지며 부를 재분배한다는 <b>캉티용 효과</b>를 최초로 분석.</td></tr>
+            <tr><td><b>루트비히 폰 미제스</b><br>(Ludwig von Mises)</td><td>오스트리아학파 2세대</td><td>통화팽창이 계산과 자원 배분을 왜곡한다는 이론적 틀.</td></tr>
+            <tr><td><b>프리드리히 하이에크</b><br>(F. A. Hayek)</td><td>오스트리아학파 3세대</td><td>가격 신호의 왜곡이 조정 실패로 이어지는 메커니즘.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -133,11 +375,96 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 통화팽창이 문제가 되는 근본 이유는?</summary><div class="a"><b>정답:</b> 새로 생긴 화폐만큼 실제 재화·서비스가 함께 늘어난 것이 아니라, 계산 단위인 화폐량만 늘어나고 나눠 가질 파이의 크기는 그대로이기 때문.</div></details>
-      <details class="q"><summary>Q2. 캉티용 효과가 통화팽창을 "중립적이지 않다"고 만드는 이유는?</summary><div class="a"><b>정답:</b> 새 화폐가 모든 사람에게 동시에 도달하지 않아, 발행원과 가까운 사람은 옛 가격으로 먼저 소비할 수 있는 반면 나중에 화폐를 받는 사람은 이미 오른 가격을 지불해야 하는 부의 재분배가 일어나기 때문.</div></details>
-      <details class="q"><summary>Q3. 오스트리아학파가 불황을 "경제의 병"이 아니라고 보는 이유는?</summary><div class="a"><b>정답:</b> 불황은 호황기에 실제 저축 없이 이뤄진 잘못된 투자들을 시장이 청산하는 필수적인 교정 과정이기 때문.</div></details>
-      <details class="q"><summary>Q4. 인플레이션 세금이 일반적인 세금과 다른 점은?</summary><div class="a"><b>정답:</b> 입법 절차나 투표를 거치지 않고, 화폐 가치 하락을 통해 저축자·고정소득자에게 사실상 부과되는 숨겨진 형태의 세금이라는 점.</div></details>
-      <details class="q"><summary>Q5. 통화팽창이 사회의 시간선호에 미치는 영향은?</summary><div class="a"><b>정답:</b> 화폐 가치가 계속 훼손되면 저축이 불리해지므로 사람들이 즉각적 소비나 대체 자산으로 옮겨가게 되어, 사회 전체의 시간선호를 구조적으로 끌어올린다.</div></details>
+
+      <details class="q">
+        <summary>Q1. 통화팽창의 주요 경로 네 가지는? 공통점은 무엇인가?</summary>
+        <div class="a"><b>정답:</b> ① 상업은행의 <b>순환신용 창조</b>(부분지급준비) ② 중앙은행의 <b>본원통화 발행</b> ③ <b>국채 화폐화</b> ④ 역사적 형태인 <b>주화 성분 축소</b>. 공통점은 화폐 단위는 늘었지만 <b>그 화폐로 살 수 있는 재화와 서비스는 늘지 않았다</b>는 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 극장 비유로 통화팽창의 무익함을 설명하라.</summary>
+        <div class="a"><b>정답:</b> 관객 모두가 더 잘 보려고 일어서면 아무도 더 잘 보지 못하고 모두가 서 있게 될 뿐이다. 화폐량이 두 배가 되면 명목 가격이 두 배가 될 뿐 실질적으로 달라지는 것이 없다. 10강에서 배운 대로 화폐는 무한 분할이 가능하므로 어떤 화폐량이든 어떤 크기의 경제도 감당한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. "화폐량이 두 배면 가격도 두 배"라는 설명이 놓치는 것은?</summary>
+        <div class="a"><b>정답:</b> 새 화폐는 <b>헬리콥터에서 뿌려지지 않는다.</b> 특정 지점에 투입되어 <b>순서대로</b> 퍼져나가며, 그 순서가 만드는 <b>부의 재분배</b>가 통화팽창의 가장 중요한 효과다. 모든 가격에 동시에 같은 배수가 곱해진다는 그림은 가장 중요한 부분을 빠뜨린 설명이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. 캉티용 효과에서 누가 이득을 보고 누가 손실을 보는가?</summary>
+        <div class="a"><b>정답:</b> <b>먼저 받는 쪽</b>(정부, 은행, 대형 금융기관, 우선 차입자)은 물가가 아직 오르지 않은 상태에서 옛 가격으로 자산과 재화를 사므로 <b>순이득</b>이다. <b>마지막에 받는 쪽</b>(임금 노동자, 연금·고정소득자, 현금 저축자)은 이미 오른 가격을 치르고 소득 인상은 나중에 오므로 <b>순손실</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 캉티용 효과가 통화팽창을 "물가 상승"이 아니라 "부의 이전"으로 만드는 이유는?</summary>
+        <div class="a"><b>정답:</b> 통화팽창이 <b>모두에게 똑같이 손해를 끼치는 것이 아니기</b> 때문이다. 누군가는 명백히 이득을 보며, 그 이득의 원천은 나중에 화폐를 받는 사람들의 구매력이다. 즉 중립적 거시 현상이 아니라 <b>발행원에 가까운 자에서 먼 자로 부를 옮기는 재분배 장치</b>다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 통화팽창 국면에서 보유 형태별 유불리를 정리하라.</summary>
+        <div class="a"><b>정답:</b> <b>손실</b> — 현금·예금 저축(구매력이 직접 깎임), 고정 명목 소득(액수가 고정). <b>이득</b> — 고정금리 부채(실질 부담 감소), 실물 자산(가격이 함께 오름), 그리고 <b>새 화폐에 먼저 접근하는 지위</b>가 가장 큰 이득이다(옛 가격으로 위 자산들을 매입).</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 이 유불리 구조가 왜 "저축하지 않는 것이 합리적"인 환경을 만드는가?</summary>
+        <div class="a"><b>정답:</b> 현금을 쥔 사람은 확실히 잃고, 빌린 사람과 자산을 가진 사람은 이긴다. 그러면 합리적 대응은 <b>저축하지 말고 빌려서 자산을 사는 것</b>이 된다. 저축이 어리석어 보이는 것은 사람이 변해서가 아니라 규칙이 그렇게 설계되었기 때문이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 가격이 오를 때 그것이 뜻할 수 있는 두 가지는? 왜 구분할 수 없는가?</summary>
+        <div class="a"><b>정답:</b> ① <b>실물 희소성 증가</b> — "이 재화가 실제로 귀해졌다"는 뜻이며 아끼고 대체재를 찾고 더 생산해야 한다. ② <b>화폐 공급 증가</b> — "화폐 단위가 늘었을 뿐"이며 실물 배분은 바꿀 필요가 없다. 시장 참여자는 눈앞의 가격만 볼 수 있으므로 둘을 구분할 방법이 없다. 14강의 이자율 왜곡과 정확히 같은 구조다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 통화팽창이 "계산 단위 자체"에 미치는 영향은? 어느 쪽이 특히 타격을 받는가?</summary>
+        <div class="a"><b>정답:</b> 화폐의 가장 중요한 기능이 <b>경제적 계산</b>인데(10강), 계산의 단위 자체가 계속 변하면 신뢰도가 떨어진다 — 길이가 변하는 자로 건물을 짓는 것과 같다. <b>장기 프로젝트일수록</b> 타격이 크므로 통화팽창은 <b>긴 생산구조를 특히 어렵게</b> 만드는데, 6강에서 본 부의 원천이 바로 그 긴 생산구조였다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 인플레이션 세금과 일반 세금의 차이를 다섯 항목으로 비교하라.</summary>
+        <div class="a"><b>정답:</b> ① <b>부과 절차</b> — 입법·투표 vs <b>없음</b>. ② <b>가시성</b> — 고지서에 찍힘 vs <b>보이지 않음</b>. ③ <b>부담의 귀착</b> — 법이 정한 대상 vs 화폐를 오래 보유하는 저축자·고정소득자. ④ <b>책임 소재</b> — 명확 vs <b>흐려짐</b>(기업 탐욕·공급망 탓으로 돌리기 쉬움). ⑤ <b>회피 가능성</b> — 제한적 vs 실물 자산·부채로 부분적 회피 가능(그럴 수 있는 사람만).</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 인플레이션 세금이 역진적인 이유는?</summary>
+        <div class="a"><b>정답:</b> 방어하려면 실물 자산을 사거나 부채를 활용할 수 있어야 하는데, 그것은 <b>이미 자산이 있고 신용에 접근할 수 있는 사람</b>의 선택지다. 소득 대부분을 현금으로 보유하고 즉시 소비해야 하는 사람에게는 방어 수단이 없다. 그래서 캉티용 효과와 같은 방향으로 작동한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 강의가 지적하는 통화팽창의 "정치적 편의성"이란?</summary>
+        <div class="a"><b>정답:</b> 세율을 올리면 누가 올렸는지 분명하지만, 물가가 오르면 원인 규명이 어렵고 비난의 화살이 여러 곳으로 흩어진다. 이 <b>책임 소재의 흐려짐</b>이 통화팽창이 증세보다 선호되고 반복되는 구조적 이유라는 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 통화팽창이 시간선호를 밀어올리는 다섯 단계는?</summary>
+        <div class="a"><b>정답:</b> ① 저축의 구매력이 깎임 → 저축을 줄인다(기다리는 것이 벌받는다). ② 고정금리 부채의 실질 부담이 줄어듦 → 빌린다. ③ 실물 자산 가격 상승 → 생산이 아니라 <b>보유</b>로 부를 얻는다. ④ 장기 계산의 신뢰도 하락 → 회수 기간이 짧은 것만 한다. ⑤ 누적되어 <b>사회 전체의 시간선호가 오른다</b>.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. 13강의 명제가 15강에서 어떻게 완성되는가?</summary>
+        <div class="a"><b>정답:</b> 13강은 시간선호가 <b>도덕이 아니라 제도의 산물</b>이라고 했고, 15강은 그 제도 중 가장 강력한 것이 <b>화폐</b>임을 보인다. 사람들이 근시안적이 된 것이 아니라 <b>근시안적인 것이 합리적인 환경</b>에 놓인 것이다. 저축하는 쪽이 확실히 지는 규칙 아래에서 저축하지 않는 것은 어리석음이 아니라 규칙을 읽은 결과다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 높아진 시간선호가 드러나는 영역을 네 가지 이상 들라.</summary>
+        <div class="a"><b>정답:</b> ① <b>자본</b> — 축적보다 재배치가 중심이 되어 만드는 것보다 사고파는 것이 유리해진다. ② <b>기업 경영</b> — 분기 실적 중심, 장기 R&amp;D 위축. ③ <b>주거</b> — 집이 사는 곳이 아니라 인플레이션 방어 자산이 된다. ④ <b>부채</b> — 가계·기업·정부 모두에서 구조적으로 증가. ⑤ <b>건축·제조</b> — 수명이 짧고 싸게. ⑥ <b>세대 간 격차</b> — 자산을 먼저 가진 쪽과 이제 사야 하는 쪽의 격차 확대.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. 이 문화 진단 부분을 어떤 강도로 받아들여야 하는가?</summary>
+        <div class="a"><b>정답:</b> 인과 사슬(표 15-7)은 논리적으로 견고하지만, 위 현상들에는 인구 구조·기술 변화·세계화·규제 등 다른 원인도 함께 작용한다. 화폐 제도를 <b>유의미한 원인 중 하나</b>로 받아들이는 것은 합리적이지만 <b>유일한 원인</b>으로 읽으면 과잉 해석이다. 논리적 견고함과 실제 <b>비중</b>은 별개의 문제다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 화폐 훼손의 전형적 전개 일곱 단계는?</summary>
+        <div class="a"><b>정답:</b> ① 지출이 세수를 넘어선다(전쟁·대규모 사업·정치적 약속). ② 증세는 정치적으로 비싸다. ③ 화폐 공급을 늘린다. ④ 초기에는 효과가 있어 보인다(캉티용 효과). ⑤ 물가가 따라 오른다. ⑥ 같은 실질 지출을 유지하려 <b>더 크게</b> 팽창한다. ⑦ 저축과 신뢰가 무너져 사람들이 그 화폐를 보유하지 않으려 한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q18. 고대의 주화 함량 축소와 현대의 신용 창조는 무엇이 같은가?</summary>
+        <div class="a"><b>정답:</b> <b>기술적으로는 전혀 다르지만 경제적으로는 같은 일</b>이다 — 같은 액면에 담긴 실질 가치를 줄여 그 차액을 발행자가 가져가는 것이다. 10강의 <b>경도</b> 개념이 여기서 설명력을 갖는다 — 화폐가 무를수록 이 유혹은 커지고, 단단한 화폐는 구조적으로 이 경로를 막는다.</div>
+      </details>
     </div>
   </section>
 
@@ -145,12 +472,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>캉티용 효과가 실재한다면, 통화정책 논의에서 왜 "평균 물가상승률"과 같은 총량 지표만 주로 논의될까? 분배 효과가 정책 담론에서 덜 다뤄지는 이유는 무엇일까?</li>
-        <li>오스트리아 경기변동이론은 불황을 "필요한 교정"으로 보는데, 그 교정 과정에서 발생하는 실업과 고통을 정책적으로 완화하는 것과 이 이론은 양립 가능할까?</li>
-        <li>인플레이션 세금이 "투표 없는 세금"이라면, 민주주의 사회에서 통화정책 결정권을 선출되지 않은 중앙은행에 맡기는 현재 제도는 어떻게 정당화될 수 있을까?</li>
-        <li>역사적으로 화폐 훼손이 전쟁 재정 조달과 자주 연결되었다는 지적은, 다음 강의(16강 폭력, 17강 국방)와 어떻게 이어질지 미리 생각해보자.</li>
+        <li>캉티용 효과가 실재한다면, 왜 통화정책 논의는 주로 "평균 물가상승률" 같은 총량 지표를 중심으로 이뤄질까? 분배 효과가 담론에서 덜 다뤄지는 것 자체를 어떻게 설명할 수 있을까?</li>
+        <li>인플레이션이 "투표 없는 세금"이라면, 선출되지 않은 중앙은행에 통화정책 결정권을 맡기는 현재 제도는 어떻게 정당화될까? 반대로 그것을 선출직에 맡기면 어떤 문제가 생길까?</li>
+        <li>오스트리아 경기변동이론은 불황을 "필요한 교정"으로 본다. 교정을 막지 않으면서 실업의 고통을 줄이는 정책이 가능할까? 아니면 그 둘은 원리적으로 상충하는가?</li>
+        <li>가격 상승이 실물 희소성 때문인지 화폐 증가 때문인지 구분할 수 없다면, 통화당국은 자기 정책의 효과를 어떻게 판단할 수 있는가? 11강의 계산 논쟁이 여기에 어떻게 적용되는가?</li>
+        <li>통화팽창이 시간선호를 올린다는 주장을 검증하려면 어떤 증거가 필요할까? 저축률·부채비율·기업 투자 기간 중 어느 지표가 가장 적절한가? 그 지표로도 인과를 확정할 수 있는가?</li>
+        <li>"집이 사는 곳이 아니라 방어 자산이 된다"는 현상은 화폐 제도만으로 설명될까, 아니면 공급 규제·인구 이동 같은 요인이 더 클까? 두 설명을 어떻게 나눠 검토할 수 있을까?</li>
+        <li>역사적으로 화폐 훼손이 전쟁 재정과 반복해서 짝을 이뤘다는 지적은 16·17강과 어떻게 이어질지 미리 추측해보자. 전쟁이 세금으로 조달하기 어려운 이유는 무엇일까?</li>
+        <li>지난 10년간 자신의 저축·자산·부채가 구매력 기준으로 어떻게 변했는지 계산해보자. 자신은 표 15-3의 어느 순번에 있었는가?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의는 10강(화폐)·14강(신용과 은행업)의 개념을 종합해 "왜 화폐 공급 관리가 그토록 중요한 정치적 쟁점인가"를 보여줍니다. 다음 16~17강에서는 이 논의가 폭력과 국방이라는 국가 권력의 문제로 확장됩니다.</p>
+      <p class="quote">💡 학습 팁: 15강의 핵심은 <b>"통화팽창은 물가 현상이 아니라 재분배 현상"</b>이라는 한 문장입니다. 표 15-3의 순번 구조를 기억해두면, 인플레이션 뉴스를 읽을 때 "그래서 누가 먼저 받았는가"라는 질문을 던질 수 있게 됩니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        16강 <b>폭력</b>은 9강에서 그은 선 — <b>합의와 강압</b> — 으로 돌아가 강압 쪽을 정면으로 분석합니다. 폭력은 왜 장기적으로 부를 파괴하는가, 그럼에도 왜 계속 사용되는가. 15강에서 본 <b>보이지 않는 재정 조달 수단</b>이 폭력의 비용을 어떻게 감춰주는지가 두 강의를 잇는 고리입니다.
+      </div>
     </div>
   </section>
 

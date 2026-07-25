@@ -2,80 +2,312 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 16강 폭력</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 16강 · 폭력</h1>
-    <div class="sub">생산 대 약탈 · 폭력의 기회비용 · 폭력의 독점 · 교역과 평화</div>
+    <div class="sub">생산과 약탈 · 폭력의 그림자 비용 · 자본이 폭력을 비싸게 만든다 · 폭력의 독점 · 교역과 평화</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 16강(<a href="https://www.youtube.com/watch?v=tDrby2tL_AU" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">16.0</span>선의 반대편으로</h2>
+      <p class="lead">Turning to the other side of the line</p>
+      <p>9강에서 사람 사이의 상호작용을 <b>합의</b>와 <b>강압</b> 둘로 나누고, 그 뒤 일곱 강의 동안 <b>합의</b> 쪽만 따라왔습니다. 16강은 방향을 돌려 <b>강압</b> 쪽을 정면으로 봅니다.</p>
+      <p>중요한 것은 접근 방식입니다. 강의는 폭력을 <b>도덕적으로 규탄하는 것에서 시작하지 않습니다.</b> 대신 지금까지 써온 도구 — 기회비용, 한계 분석, 시간선호, 자본 — 를 그대로 적용해 <b>경제적으로</b> 분석합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-1. 16강의 논증 구조</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:34%">명제</th><th>귀결</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>부를 얻는 방법은 <b>생산</b> 아니면 <b>약탈</b>뿐이다</td><td>두 전략의 근본 대비</td></tr>
+            <tr><td>②</td><td>약탈은 부를 만들지 않고 <b>파괴한다</b></td><td>네거티브섬</td></tr>
+            <tr><td>③</td><td>폭력의 <b>위협만으로도</b> 비용이 발생한다</td><td>그림자 비용</td></tr>
+            <tr><td>④</td><td>자본이 쌓일수록 폭력이 <b>비싸진다</b></td><td>7 · 8강 논지의 일반화</td></tr>
+            <tr><td>⑤</td><td>국가는 폭력을 <b>독점</b>한다</td><td>베버의 정의와 그 긴장</td></tr>
+            <tr><td>⑥</td><td>폭력은 <b>제도화된 형태</b>로 옮겨갈 수 있다</td><td>15강과의 연결</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">16.1</span>부를 얻는 두 가지 방법</h2>
+      <p class="lead">Production and predation</p>
+      <p>인간이 원하는 것을 얻는 방법은 근본적으로 두 가지뿐입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-2. 생산과 약탈의 비교</caption>
+          <thead>
+            <tr><th style="width:20%">항목</th><th style="width:32%">생산 (production)</th><th>약탈 (predation)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>부의 총량</td><td><b>늘어남</b></td><td>늘지 않음 — <b>줄어듦</b></td></tr>
+            <tr><td>게임의 성격</td><td>포지티브섬</td><td><b>네거티브섬</b></td></tr>
+            <tr><td>상대의 상태</td><td>이득 — 그도 원해서 참여했다</td><td>손실 — 원하지 않았다</td></tr>
+            <tr><td>반복 가능성</td><td>계속 반복됨 — 양쪽이 원한다</td><td>유지에 <b>지속적인 힘</b>이 필요하다</td></tr>
+            <tr><td>필요한 능력</td><td>남이 원하는 것을 알아내고 만드는 능력</td><td>남을 제압하는 능력</td></tr>
+            <tr><td>다음 회전</td><td>더 많이 만들 유인이 생김</td><td><b>만들 유인이 사라짐</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>왜 약탈이 제로섬이 아니라 네거티브섬인가</h3>
+      <p>9강에서 이미 본 논증이지만, 여기서 세 겹으로 확장됩니다.</p>
+
+      <ol class="steps">
+        <li><b>가치의 하향 이동</b> — 물건이 원래 주인에게 있었다는 것은 그가 그것을 다른 무엇보다 높게 평가했다는 뜻입니다(2강). 빼앗은 쪽은 대개 그만큼 높게 평가하지 않습니다. 즉 물건이 <b>높게 평가하는 사람에게서 낮게 평가하는 사람에게로</b> 이동했습니다.</li>
+        <li><b>직접적 파괴</b> — 약탈 과정 자체에서 자원이 부서집니다. 부서진 창고, 다친 사람, 불탄 밭은 어느 쪽에도 가지 않고 그냥 사라집니다.</li>
+        <li><b>생산 유인의 소멸</b> — 가장 큰 손실입니다. 뺏길 것을 알면 사람들은 만들기를 멈추고, 저축하지 않으며, 자본을 쌓지 않습니다(6강). <b>약탈의 진짜 비용은 뺏긴 물건이 아니라 만들어지지 않은 모든 것</b>입니다.</li>
+      </ol>
+
+      <div class="callout">
+        <span class="lbl">5강이 여기서 되돌아온다</span>
+        5강에서 재산권은 <b>자의적 규칙이 아니라 희소성에서 도출되는 것</b>이라고 배웠습니다. 16강은 그 명제의 반대편을 보여줍니다 — 재산권이 무너지는 곳에서는 12강의 부의 연쇄가 <b>첫 번째 고리에서 끊깁니다.</b> 이후 저축·자본·생산성·임금으로 이어지는 모든 것이 시작조차 하지 못합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">16.2</span>폭력의 그림자 비용</h2>
+      <p class="lead">The shadow cost of violence</p>
+      <p>여기가 이 강의의 가장 중요한 통찰입니다. <b>폭력은 실제로 일어나지 않아도 비용을 발생시킵니다.</b></p>
+      <p class="quote">폭력의 <b>위협</b>이 존재한다는 사실만으로, 사회는 생산에 쓸 수 있었던 자원을 <b>방어</b>로 돌려야 한다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-3. 방어에 전용되는 자원</caption>
+          <thead>
+            <tr><th style="width:24%">층위</th><th style="width:30%">투입되는 것</th><th>대신 할 수 있었던 것</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>개인</td><td>자물쇠, 경보기, 안전한 동네를 위한 웃돈</td><td>저축, 교육, 소비</td></tr>
+            <tr><td>기업</td><td>경비, 보험, 법무, 계약 이행 감시</td><td>설비 투자, 연구개발</td></tr>
+            <tr><td>사회</td><td>군대, 요새, 무기 생산</td><td>인프라, 병원, 학교</td></tr>
+            <tr><td>보이지 않는 층위</td><td><b>하지 않은 거래</b> — 위험해서 포기한 사업, 가지 않은 시장</td><td><b>측정 불가능</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">가장 큰 비용은 마지막 줄에 있다</span>
+        군비 지출은 통계에 잡히지만, <b>위험 때문에 아예 시작하지 않은 사업</b>은 어디에도 기록되지 않습니다. 3강에서 기회비용은 "선택하지 않은 길이므로 데이터가 남지 않는다"고 배웠습니다. 폭력의 비용도 마찬가지입니다 — 우리가 볼 수 있는 것은 <b>방어에 쓴 돈</b>뿐이고, 진짜 손실인 <b>만들어지지 않은 세계</b>는 보이지 않습니다.
+      </div>
+
+      <h3>시간선호를 통한 두 번째 경로</h3>
+      <p>13강에서 폭력의 부재가 시간선호를 낮추는 조건 중 하나였습니다. 역으로 폭력의 위협은 시간선호를 올립니다.</p>
+
+      <ol class="steps">
+        <li>내가 만든 것이 지켜질지 확신할 수 없다</li>
+        <li>먼 미래를 위한 투자는 회수 전에 사라질 위험이 크다</li>
+        <li>따라서 <b>즉시 소비하거나 옮기기 쉬운 형태로 보유</b>하는 것이 합리적이다</li>
+        <li>저축과 자본 축적이 멈춘다(6강)</li>
+        <li>생산성이 낮아져 삶이 더 불안정해지고, 시간선호가 더 오른다</li>
+      </ol>
+
+      <p>즉 폭력은 <b>직접 파괴</b>와 <b>유인 파괴</b> 두 경로로 작동하며, 후자가 훨씬 오래 지속됩니다. 전쟁이 끝난 뒤에도 그 사회가 오랫동안 가난한 이유가 여기에 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">16.3</span>자본이 쌓일수록 폭력은 비싸진다</h2>
+      <p class="lead">Why capital makes violence expensive</p>
+      <p>7강(기술)과 8강(에너지)에서 노예제가 왜 경제적으로 무의미해졌는지를 다뤘습니다. 16강은 그 논지를 <b>폭력 일반</b>으로 확장합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-4. 약탈의 수익성은 무엇에 달려 있는가</caption>
+          <thead>
+            <tr><th style="width:24%">사회의 부의 형태</th><th style="width:26%">약탈로 얻을 수 있는 것</th><th>약탈의 수익성</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>토지와 곡물</b><br>(농경 사회)</td>
+              <td>땅과 저장된 수확물 — <b>옮기거나 점령할 수 있음</b></td>
+              <td><b>높음</b> — 빼앗아도 가치가 유지됨</td>
+            </tr>
+            <tr>
+              <td><b>기계와 설비</b><br>(산업 사회)</td>
+              <td>공장 — 그러나 <b>운영할 사람의 협조가 필요</b></td>
+              <td>중간 — 강제로는 잘 돌아가지 않음</td>
+            </tr>
+            <tr>
+              <td><b>지식·기술·조직·신뢰</b><br>(고도 자본주의)</td>
+              <td><b>거의 없음</b> — 사람의 머릿속과 관계 속에 있음</td>
+              <td><b>매우 낮음</b> — 빼앗는 순간 사라짐</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">부의 형태가 바뀌면 약탈의 계산도 바뀐다</span>
+        곡물 창고는 빼앗으면 그대로 곡물입니다. 그러나 <b>소프트웨어 회사</b>를 점령하면 무엇을 얻을까요? 건물과 컴퓨터입니다. 그 회사를 가치 있게 만들던 것 — 사람들의 숙련, 협업 방식, 고객과의 신뢰 — 은 <b>강제로 옮길 수 없습니다.</b> 7강에서 배운 대로 자본이 정교해질수록 <b>협조와 신뢰</b>가 결정적이 되고, 그것은 강제로 얻을 수 없는 종류의 것입니다.
+      </div>
+
+      <p>따라서 자본 축적은 도덕적 진보 없이도 <b>폭력의 상대적 수익성을 떨어뜨립니다.</b> 이것이 이 강좌가 평화를 설명하는 방식입니다 — 사람이 착해져서가 아니라, <b>약탈이 생산보다 남는 장사가 아니게 되어서</b>입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">그러나 반대 방향도 있다</span>
+        같은 자본 축적이 <b>폭력의 수단</b>도 정교하게 만듭니다. 20세기의 전쟁이 그 이전보다 훨씬 파괴적이었던 이유입니다. 즉 "자본이 폭력을 비싸게 만든다"는 명제는 <b>약탈의 수익 쪽</b>에 대한 것이지, 폭력의 <b>파괴력</b>이 줄어든다는 뜻이 아닙니다. 이 두 방향이 어느 쪽으로 우세할지는 이론만으로 결정되지 않습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">16.4</span>폭력의 독점</h2>
+      <p class="lead">Weber's definition and the tension it creates</p>
+      <p>사회학자 막스 베버는 근대 국가를 이렇게 정의했습니다.</p>
+      <p class="quote">국가란 <b>일정한 영토 내에서 정당한 물리적 강제력의 독점</b>을 주장하는 조직이다.</p>
+      <p>강의는 이 정의에서 경제학적으로 흥미로운 긴장을 짚습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-5. 같은 행위, 다른 이름</caption>
+          <thead>
+            <tr><th style="width:30%">행위의 구조</th><th style="width:22%">개인이 하면</th><th>국가가 하면</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>동의 없이 재산을 가져감</td><td>절도</td><td><b>과세</b></td></tr>
+            <tr><td>동의 없이 신체를 구속함</td><td>납치</td><td><b>구금</b></td></tr>
+            <tr><td>계약 조건을 일방적으로 강제함</td><td>강요</td><td><b>규제</b></td></tr>
+            <tr><td>같은 액면의 가치를 몰래 줄임</td><td>사기</td><td><b>통화정책</b>(15강)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">이 표를 읽는 법</span>
+        이 대비는 <b>국가의 모든 행위가 범죄라는 주장이 아닙니다.</b> 경제학적 관점에서 <b>행위의 구조가 동일할 때 그 경제적 효과도 동일하게 나타난다</b>는 관찰입니다. 즉 정당성의 근거가 무엇이든, 강제적 이전은 §16.1에서 본 세 가지 효과(가치의 하향 이동, 직접 파괴, 유인 소멸)를 <b>똑같이</b> 일으킵니다. 정당성 논의는 그 효과를 없애는 것이 아니라, 그 비용을 감수할 만한 이유가 있는지를 묻는 <b>별도의 논의</b>입니다.
+      </div>
+
+      <h3>독점이 만드는 문제</h3>
+      <p>11강에서 배운 <b>손실</b>과 <b>경쟁</b>의 관점을 적용하면 독점의 문제가 드러납니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-6. 시장의 공급자와 폭력 독점자</caption>
+          <thead>
+            <tr><th style="width:26%">항목</th><th style="width:26%">시장의 공급자</th><th>폭력 독점자</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>수입의 원천</td><td>소비자의 자발적 지불</td><td>강제 징수 — <b>만족과 무관</b></td></tr>
+            <tr><td>실패했을 때</td><td>손실 → 자원 회수</td><td><b>손실이 발생하지 않음</b></td></tr>
+            <tr><td>경쟁</td><td>있음 — 다른 데로 갈 수 있음</td><td><b>없음</b> — 정의상 독점</td></tr>
+            <tr><td>피드백 신호</td><td>이윤과 손실</td><td><b>없거나 매우 약함</b></td></tr>
+            <tr><td>11강의 계산 문제</td><td>가격으로 계산 가능</td><td><b>계산할 가격이 없음</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>즉 폭력의 독점이라는 구조는 12강에서 본 <b>손실이 작동하지 않는 조직</b>의 극단적 형태입니다. 이 관찰이 17강 국방 논의의 출발점이 됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">16.5</span>폭력은 정말 줄었는가</h2>
+      <p class="lead">Has violence declined, or changed form?</p>
+      <p>스티븐 핑커 등은 인류 역사에서 폭력이 장기적으로 크게 감소해왔다고 주장합니다. 살인율, 전쟁 사망률 등의 지표가 근거입니다. 강의는 이 데이터 자체를 부정하지 않으면서도 한 가지 질문을 덧붙입니다.</p>
+      <p class="quote">폭력의 <b>총량</b>이 줄어든 것인가, 아니면 <b>형태</b>가 바뀐 것인가?</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-7. 폭력의 두 형태</caption>
+          <thead>
+            <tr><th style="width:22%">항목</th><th style="width:30%">노골적 폭력</th><th>제도화된 강제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>형태</td><td>물리적 공격, 약탈, 전쟁</td><td>과세, 규제, 통화팽창(15강)</td></tr>
+            <tr><td>가시성</td><td><b>매우 높음</b></td><td><b>낮음</b> — 일상의 배경처럼 보임</td></tr>
+            <tr><td>통계 포착</td><td>살인율·전사자 수로 집계됨</td><td><b>폭력 통계에 잡히지 않음</b></td></tr>
+            <tr><td>저항</td><td>즉각적</td><td>어려움 — 대상과 원인이 흐려짐</td></tr>
+            <tr><td>경제적 효과</td><td colspan="2"><b>강제적 이전이라는 점에서 동일한 구조</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>강의의 관찰은 이렇습니다. 13강에서 배운 대로 시간선호가 낮아진 사회일수록 더 정교한 제도를 만들 수 있는데, 그 정교함이 <b>강제의 방식에도</b> 적용되었을 수 있다는 것입니다. 노골적 폭력은 비용이 크고 저항을 부르지만, 제도화된 강제는 저렴하고 지속 가능합니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">이 주장의 검증 가능성 문제</span>
+        이 관점에는 방법론적 약점이 있습니다. "폭력이 보이지 않는 형태로 옮겨갔다"는 명제는 <b>어떤 증거로도 반박하기 어렵습니다</b> — 폭력이 줄었다는 데이터가 나오면 "형태가 바뀐 것"이라고 답할 수 있기 때문입니다. 1강에서 배운 기준으로 보면, 반증 불가능한 주장은 <b>이론이라기보다 해석의 틀</b>에 가깝습니다.<br><br>
+        더 생산적인 읽기는 이것을 <b>비교의 요구</b>로 받아들이는 것입니다 — "폭력이 줄었다"고 말할 때 <b>무엇을 세고 무엇을 세지 않았는지</b>를 명시하라는 요구입니다. 그 자체로는 타당한 요구이며, 살인율 감소라는 사실과도 충돌하지 않습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">16.6</span>교역과 평화</h2>
+      <p class="lead">When goods cross borders</p>
+      <p>16강의 결론은 9강으로 되돌아갑니다. 폭력을 줄이는 가장 강력한 힘은 <b>도덕적 설득이 아니라 교역</b>이라는 것입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-8. 교역 상대를 정복할 때의 손익 계산</caption>
+          <thead>
+            <tr><th style="width:26%">항목</th><th style="width:30%">정복했을 때</th><th>계속 거래했을 때</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>얻는 것</td><td>그들이 <b>지금 가진 것</b> — 한 번</td><td>그들이 <b>앞으로 만들 것</b> — 계속</td></tr>
+            <tr><td>잃는 것</td><td>전쟁 비용, 그들의 생산력, 그들과의 분업</td><td>없음</td></tr>
+            <tr><td>비교우위(9강)</td><td>사라짐 — 그들이 잘하던 것도 함께 파괴됨</td><td>유지되어 양쪽이 계속 이득</td></tr>
+            <tr><td>이후의 관계</td><td>점령 유지 비용이 계속 든다</td><td>서로가 서로를 <b>지키고 싶어한다</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>고전적 자유주의 전통의 격언이 이 논리를 압축합니다 — <b>재화가 국경을 넘지 못하면 군대가 넘는다.</b> 무역이 막히면 교역으로 얻던 것을 다른 방법으로 얻으려는 유인이 생기고, 그 다른 방법이 대개 폭력이기 때문입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">이 명제의 한계</span>
+        이 논리는 20세기 이전에도 널리 받아들여졌지만 <b>두 차례의 세계대전을 막지 못했습니다.</b> 실제로 1차 대전 직전 유럽 국가들은 서로 깊이 교역하고 있었습니다. 한계는 두 가지입니다 — ① 전쟁 결정은 <b>사회 전체의 손익</b>이 아니라 <b>결정권자의 손익</b>으로 이뤄질 수 있습니다. 전쟁 비용이 세금과 통화팽창(15강)으로 <b>분산되고 감춰지면</b>, 결정권자에게는 그 비용이 보이지 않습니다. ② 이념·민족·안보 인식 같은 비경제적 동기가 경제적 계산을 압도할 수 있습니다.<br><br>
+        오히려 이 실패가 15강과의 연결을 강화합니다 — <b>전쟁의 비용을 감출 수 있는 재정 수단이 존재할수록</b> 교역의 평화 효과는 약해집니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">16.7</span>정리 — 16강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 16</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-9. 16강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>부를 얻는 길은 둘뿐이다</td><td>생산 또는 약탈</td><td>18강 문명의 기본 대비</td></tr>
+            <tr><td>약탈은 네거티브섬이다</td><td>가치 하향 이동 · 직접 파괴 · 유인 소멸</td><td>5강 재산권의 반대 증명</td></tr>
+            <tr><td>위협만으로 비용이 발생한다</td><td>그림자 비용 — 보이지 않는 손실이 더 크다</td><td>17강 국방</td></tr>
+            <tr><td>자본이 폭력을 비싸게 만든다</td><td>빼앗을 수 없는 형태로 부가 이동</td><td>7 · 8강의 일반화</td></tr>
+            <tr><td>폭력의 독점은 손실이 없는 구조다</td><td>피드백도 계산도 없다</td><td><b>17강의 출발점</b></td></tr>
+            <tr><td>폭력은 형태를 바꿀 수 있다</td><td>제도화된 강제 — 검증은 어렵다</td><td>15강과의 연결</td></tr>
+            <tr><td>교역이 평화를 만든다</td><td>다만 비용을 감출 수단이 있으면 약해진다</td><td><b>17강 국방 재정</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        17강 <b>국방</b>은 16강이 남긴 난제를 다룹니다. 폭력이 부를 파괴한다면 <b>폭력으로부터 자신을 지키는 일</b>은 어떻게 조직해야 하는가. 국방은 흔히 시장이 공급할 수 없는 대표적 재화로 여겨지는데, 이 강좌는 그 전제 자체를 검토합니다 — 그리고 국방 비용이 <b>어떻게 조달되는가</b>가 그 비용의 크기를 결정한다는 15강과의 연결이 핵심입니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>경제행위와 폭력의 근본적 대립</h2>
@@ -97,19 +329,19 @@
 
     <div class="card">
       <h2><span class="num">4</span>국가와 폭력의 독점</h2>
-      <p class="lead">The state's monopoly on (legitimate) violence (Weber)</p>
+      <p class="lead">The state's monopoly on legitimate violence</p>
       <p>사회학자 막스 베버는 근대 국가를 "일정한 영토 내에서 합법적 물리력 행사를 독점하는 조직"으로 정의했습니다. 국가는 세금 징수, 법 집행, 국방 등을 통해 폭력을 행사하지만 그것이 "합법"으로 인정받는 이유는 순전히 <b>국가라는 지위</b> 때문입니다. 강의는 이 정의를 소개하며, 동일한 행위(재산의 강제적 이전)가 개인이 하면 절도지만 국가가 하면 세금이 되는 개념적 긴장을 짚습니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">5</span>폭력은 정말 역사적으로 감소했는가</h2>
-      <p class="lead">Debating the "decline of violence" narrative</p>
+      <p class="lead">Debating the decline-of-violence narrative</p>
       <p>일부 학자(스티븐 핑커 등)는 인류 역사에서 폭력이 장기적으로 감소해왔다고 주장합니다. 강의는 이 주장에 신중한 태도를 취하며, 폭력의 형태가 노골적인 신체적 폭력에서 <b>제도화된, 눈에 덜 띄는 형태(과세, 규제, 통화팽창을 통한 부의 이전 등)</b>로 옮겨갔을 가능성을 제기합니다. 즉 폭력의 총량이 줄었다기보다, 13강에서 다룬 낮은 시간선호 사회일수록 폭력을 더 정교하고 은밀한 형태로 제도화했을 수 있다는 것입니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">6</span>자유무역과 평화</h2>
-      <p class="lead">"When goods don't cross borders, soldiers will"</p>
+      <p class="lead">When goods don't cross borders, soldiers will</p>
       <p>9강(무역)에서 다룬 자발적 교역의 논리는 평화와도 직결됩니다. 서로 무역으로 이득을 보는 두 집단은 상대를 파괴할 경제적 유인이 줄어듭니다 — 상대를 정복하면 얻는 것보다, 상대와 계속 거래하는 편이 더 큰 이득이기 때문입니다. 고전적 자유주의 전통의 격언처럼 "재화가 국경을 넘지 못하면 군대가 넘는다"는 통찰이, 자유무역을 단순한 경제 정책이 아니라 <b>평화를 유지하는 제도적 장치</b>로 보게 만듭니다.</p>
     </div>
 
@@ -117,14 +349,39 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">약탈 (Predation)</div><div class="d">생산 없이 이미 만들어진 자원을 강제로 빼앗는 행위. 제로섬 또는 네거티브섬.</div></div>
-        <div class="term"><div class="t">포지티브섬 / 제로섬 (Positive-sum / Zero-sum)</div><div class="d">자발적 교환은 양쪽 모두 이득을 보는 포지티브섬, 약탈은 한쪽만 득을 보는 제로섬 게임.</div></div>
-        <div class="term"><div class="t">폭력의 그림자 비용 (Shadow Cost of Violence)</div><div class="d">폭력의 위협 때문에 생산 대신 방어에 자원이 전용되어 발생하는 기회비용.</div></div>
-        <div class="term"><div class="t">폭력의 독점 (Monopoly on Violence, 베버)</div><div class="d">일정 영토 내에서 합법적 물리력 행사를 독점하는 근대 국가의 특성.</div></div>
-        <div class="term"><div class="t">폭력의 제도화 (Institutionalization of Violence)</div><div class="d">노골적 폭력이 과세·규제·통화팽창 등 눈에 덜 띄는 형태로 대체되었을 가능성.</div></div>
-        <div class="term"><div class="t">자유무역과 평화 (Free Trade and Peace)</div><div class="d">교역으로 상호 이득을 보는 집단일수록 서로를 정복할 경제적 유인이 줄어든다는 고전적 통찰.</div></div>
+        <div class="term"><div class="t">생산 (Production)</div><div class="d">남이 원하는 것을 만들어 부를 얻는 방법. 포지티브섬이며 반복될수록 더 만들 유인이 생긴다.</div></div>
+        <div class="term"><div class="t">약탈 (Predation)</div><div class="d">이미 만들어진 것을 강제로 가져와 부를 얻는 방법. 네거티브섬이며 유지에 지속적인 힘이 필요하다.</div></div>
+        <div class="term"><div class="t">네거티브섬 (Negative-sum)</div><div class="d">얻는 것보다 잃는 것이 큰 상호작용. 약탈은 가치의 하향 이동·직접 파괴·유인 소멸의 세 경로로 총량을 줄인다.</div></div>
+        <div class="term"><div class="t">가치의 하향 이동</div><div class="d">물건이 높게 평가하는 사람에게서 낮게 평가하는 사람에게로 옮겨가는 것. 거래가 부를 창출하는 것과 정반대 방향.</div></div>
+        <div class="term"><div class="t">생산 유인의 소멸</div><div class="d">뺏길 것을 알면 만들지도 저축하지도 않게 되는 것. 약탈의 진짜 비용은 뺏긴 물건이 아니라 만들어지지 않은 모든 것이다.</div></div>
+        <div class="term"><div class="t">그림자 비용 (Shadow Cost)</div><div class="d">폭력이 실제로 일어나지 않아도, 그 위협 때문에 생산 대신 방어에 자원이 전용되어 발생하는 기회비용.</div></div>
+        <div class="term"><div class="t">하지 않은 거래</div><div class="d">위험 때문에 아예 시작하지 않은 사업과 가지 않은 시장. 어디에도 기록되지 않는 가장 큰 손실.</div></div>
+        <div class="term"><div class="t">유인 파괴</div><div class="d">직접 파괴와 구분되는 폭력의 두 번째 경로. 전쟁이 끝난 뒤에도 그 사회가 오래 가난한 이유.</div></div>
+        <div class="term"><div class="t">폭력의 독점 (Monopoly on Violence)</div><div class="d">일정 영토 내에서 정당한 물리적 강제력의 독점을 주장하는 근대 국가의 특성(베버).</div></div>
+        <div class="term"><div class="t">손실 없는 구조</div><div class="d">수입이 강제 징수에서 나와 만족과 무관하고, 실패해도 손실이 발생하지 않으며, 경쟁도 피드백도 없는 조직 형태.</div></div>
+        <div class="term"><div class="t">폭력의 제도화</div><div class="d">노골적 폭력이 과세·규제·통화팽창처럼 가시성이 낮고 저항하기 어려운 형태로 대체되었을 가능성.</div></div>
+        <div class="term"><div class="t">반증 불가능성</div><div class="d">어떤 증거로도 반박할 수 없는 주장의 성질. 이론이라기보다 해석의 틀에 가깝다(1강 방법론).</div></div>
+        <div class="term"><div class="t">교역과 평화</div><div class="d">교역 상대는 지금 가진 것이 아니라 앞으로 만들 것을 계속 주므로, 정복보다 거래가 유리해진다는 논리.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 16-10. 16강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>막스 베버</b><br>(Max Weber)</td><td>사회학자</td><td>근대 국가를 <b>정당한 물리적 강제력의 독점</b>으로 정의. §16.4의 출발점.</td></tr>
+            <tr><td><b>스티븐 핑커</b><br>(Steven Pinker)</td><td>인지심리학자</td><td>폭력의 장기적 감소를 주장. §16.5에서 강의가 신중한 단서를 다는 대상.</td></tr>
+            <tr><td><b>프레데리크 바스티아</b><br>(Frédéric Bastiat)</td><td>고전적 자유주의</td><td>"보이는 것과 보이지 않는 것" — 그림자 비용 논의의 사상적 배경. 교역과 평화 격언의 전통.</td></tr>
+            <tr><td><b>한스-헤르만 호페</b><br>(Hans-Hermann Hoppe)</td><td>오스트리아학파 현대 이론가</td><td>폭력과 시간선호의 연결, 그리고 17강 국방 논의의 이론적 배경.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -133,11 +390,86 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 강의가 폭력을 경제적으로 정의하는 방식은?</summary><div class="a"><b>정답:</b> 폭력은 새로운 자원을 만들어내지 않고, 이미 만들어진 자원을 동의 없이 강제로 이전시키는 행위로 정의된다.</div></details>
-      <details class="q"><summary>Q2. 생산과 약탈이 각각 포지티브섬·제로섬으로 구분되는 이유는?</summary><div class="a"><b>정답:</b> 자발적 교환은 양쪽 모두 이득을 보는 포지티브섬이지만, 약탈은 한쪽이 얻는 만큼 다른 쪽이 잃거나 자원이 파괴되는 제로섬/네거티브섬 게임이기 때문.</div></details>
-      <details class="q"><summary>Q3. "폭력의 그림자 비용"이 뜻하는 바는?</summary><div class="a"><b>정답:</b> 폭력이 실제로 발생하지 않아도, 그 위협 때문에 생산적 활동 대신 방어(보안·무기 등)에 자원이 전용되어 경제 전체의 생산성이 낮아지는 기회비용.</div></details>
-      <details class="q"><summary>Q4. 베버가 정의한 근대 국가의 특징은?</summary><div class="a"><b>정답:</b> 일정한 영토 내에서 합법적인 물리력(폭력) 행사를 독점하는 조직이라는 것.</div></details>
-      <details class="q"><summary>Q5. 강의가 "폭력이 역사적으로 감소했다"는 주장에 신중한 이유는?</summary><div class="a"><b>정답:</b> 폭력의 총량이 줄었다기보다, 노골적인 신체적 폭력이 과세·규제·통화팽창 같은 더 정교하고 눈에 덜 띄는 제도화된 형태로 옮겨갔을 가능성이 있기 때문.</div></details>
+
+      <details class="q">
+        <summary>Q1. 강의가 폭력을 도덕이 아니라 경제로 먼저 정의하는 이유는?</summary>
+        <div class="a"><b>정답:</b> 지금까지 써온 도구 — 기회비용, 한계 분석, 시간선호, 자본 — 를 그대로 적용해 분석하기 위해서다. 경제적으로 폭력은 <b>자원을 만들어내는 대신 이미 만들어진 것을 동의 없이 이전시키는 행위</b>로 정의된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 생산과 약탈을 여섯 항목으로 비교하라.</summary>
+        <div class="a"><b>정답:</b> ① <b>부의 총량</b> — 늘어남 vs 줄어듦. ② <b>게임 성격</b> — 포지티브섬 vs 네거티브섬. ③ <b>상대의 상태</b> — 이득 vs 손실. ④ <b>반복 가능성</b> — 양쪽이 원해 계속됨 vs 유지에 지속적 힘이 필요. ⑤ <b>필요한 능력</b> — 남이 원하는 것을 만드는 능력 vs 남을 제압하는 능력. ⑥ <b>다음 회전</b> — 더 만들 유인 vs <b>만들 유인의 소멸</b>.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. 약탈이 제로섬이 아니라 네거티브섬인 세 가지 이유는?</summary>
+        <div class="a"><b>정답:</b> ① <b>가치의 하향 이동</b> — 높게 평가하던 사람에게서 낮게 평가하는 사람에게로 물건이 옮겨간다. ② <b>직접적 파괴</b> — 약탈 과정에서 부서진 것은 어느 쪽에도 가지 않고 사라진다. ③ <b>생산 유인의 소멸</b> — 뺏길 것을 알면 만들지도 저축하지도 않게 된다. 가장 큰 것은 ③이며, <b>약탈의 진짜 비용은 만들어지지 않은 모든 것</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. "폭력의 그림자 비용"이란? 층위별로 어떤 자원이 전용되는가?</summary>
+        <div class="a"><b>정답:</b> 폭력이 실제로 일어나지 않아도 <b>위협만으로</b> 생산 대신 방어에 자원이 돌려지는 기회비용이다. <b>개인</b>은 자물쇠·경보기·안전한 동네의 웃돈, <b>기업</b>은 경비·보험·법무·계약 감시, <b>사회</b>는 군대·요새·무기 생산에 자원을 쓴다. 그 자원은 저축·설비 투자·인프라·병원에 쓰일 수 있었다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 그림자 비용에서 가장 큰 항목이 통계에 잡히지 않는 이유는?</summary>
+        <div class="a"><b>정답:</b> 군비 지출은 집계되지만 <b>위험 때문에 아예 시작하지 않은 사업</b>은 어디에도 기록되지 않기 때문이다. 3강에서 기회비용은 "선택하지 않은 길이므로 데이터가 남지 않는다"고 배웠다. 우리가 볼 수 있는 것은 방어에 쓴 돈뿐이고 진짜 손실인 <b>만들어지지 않은 세계</b>는 보이지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 폭력이 시간선호를 통해 작동하는 경로를 서술하라.</summary>
+        <div class="a"><b>정답:</b> ① 만든 것이 지켜질지 확신할 수 없다 → ② 먼 미래를 위한 투자는 회수 전에 사라질 위험이 크다 → ③ 즉시 소비하거나 옮기기 쉬운 형태로 보유하는 것이 합리적이 된다 → ④ 저축과 자본 축적이 멈춘다 → ⑤ 생산성이 낮아져 삶이 더 불안정해지고 시간선호가 더 오른다. 폭력은 <b>직접 파괴</b>와 <b>유인 파괴</b> 두 경로로 작동하며, 후자가 훨씬 오래 지속된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 사회의 부의 형태에 따라 약탈의 수익성이 어떻게 달라지는가?</summary>
+        <div class="a"><b>정답:</b> <b>토지와 곡물</b>(농경)은 옮기거나 점령할 수 있어 빼앗아도 가치가 유지되므로 수익성이 <b>높다</b>. <b>기계와 설비</b>(산업)는 운영할 사람의 협조가 필요해 강제로는 잘 돌아가지 않는다. <b>지식·기술·조직·신뢰</b>(고도 자본주의)는 사람의 머릿속과 관계 속에 있어 <b>빼앗는 순간 사라지므로</b> 수익성이 매우 낮다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 소프트웨어 회사를 점령하면 무엇을 얻는가? 이것이 뜻하는 바는?</summary>
+        <div class="a"><b>정답:</b> 건물과 컴퓨터를 얻는다. 그 회사를 가치 있게 만들던 것 — 사람들의 숙련, 협업 방식, 고객과의 신뢰 — 은 <b>강제로 옮길 수 없다.</b> 7강에서 배운 대로 자본이 정교해질수록 협조와 신뢰가 결정적이 되고, 그것은 강제로 얻을 수 없는 종류의 것이다. 따라서 자본 축적은 도덕적 진보 없이도 <b>폭력의 상대적 수익성을 떨어뜨린다.</b></div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. "자본이 폭력을 비싸게 만든다"는 명제의 한계는?</summary>
+        <div class="a"><b>정답:</b> 같은 자본 축적이 <b>폭력의 수단</b>도 정교하게 만든다. 20세기의 전쟁이 그 이전보다 훨씬 파괴적이었던 이유다. 이 명제는 <b>약탈의 수익 쪽</b>에 대한 것이지 폭력의 <b>파괴력</b>이 줄어든다는 뜻이 아니며, 두 방향 중 어느 쪽이 우세할지는 이론만으로 결정되지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 베버의 국가 정의는? 그것이 만드는 개념적 긴장은?</summary>
+        <div class="a"><b>정답:</b> 국가란 <b>일정한 영토 내에서 정당한 물리적 강제력의 독점을 주장하는 조직</b>이다. 긴장은 <b>행위의 구조가 같은데 이름이 다르다</b>는 데서 온다 — 동의 없이 재산을 가져가면 개인은 절도, 국가는 과세다. 신체 구속은 납치 vs 구금, 일방적 강제는 강요 vs 규제, 같은 액면의 가치를 몰래 줄이면 사기 vs 통화정책이 된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 표 16-5를 어떻게 읽어야 하는가?</summary>
+        <div class="a"><b>정답:</b> <b>국가의 모든 행위가 범죄라는 주장이 아니다.</b> 행위의 구조가 동일할 때 <b>경제적 효과도 동일하게 나타난다</b>는 관찰이다. 정당성의 근거가 무엇이든 강제적 이전은 세 가지 효과(가치의 하향 이동·직접 파괴·유인 소멸)를 똑같이 일으키며, 정당성 논의는 그 효과를 없애는 것이 아니라 <b>그 비용을 감수할 이유가 있는지를 묻는 별도의 논의</b>다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 폭력의 독점자와 시장의 공급자를 다섯 항목으로 비교하라.</summary>
+        <div class="a"><b>정답:</b> ① <b>수입의 원천</b> — 소비자의 자발적 지불 vs 강제 징수(만족과 무관). ② <b>실패했을 때</b> — 손실로 자원 회수 vs <b>손실이 발생하지 않음</b>. ③ <b>경쟁</b> — 있음 vs 정의상 없음. ④ <b>피드백</b> — 이윤과 손실 vs 없거나 매우 약함. ⑤ <b>계산</b> — 가격으로 가능 vs <b>계산할 가격이 없음</b>. 즉 12강에서 본 <b>손실이 작동하지 않는 조직</b>의 극단적 형태다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 폭력의 두 형태를 비교하라. 경제적 효과는 어떻게 다른가?</summary>
+        <div class="a"><b>정답:</b> <b>노골적 폭력</b>(물리적 공격·약탈·전쟁)은 가시성이 매우 높고 살인율·전사자 수로 집계되며 즉각적 저항을 부른다. <b>제도화된 강제</b>(과세·규제·통화팽창)는 가시성이 낮아 일상의 배경처럼 보이고 폭력 통계에 잡히지 않으며 대상과 원인이 흐려져 저항하기 어렵다. 그러나 <b>강제적 이전이라는 점에서 경제적 구조는 동일하다</b>.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. "폭력이 형태만 바뀌었다"는 주장의 방법론적 약점은? 어떻게 읽는 것이 생산적인가?</summary>
+        <div class="a"><b>정답:</b> <b>반증 불가능</b>하다는 것이다 — 폭력이 줄었다는 데이터가 나오면 "형태가 바뀐 것"이라고 답할 수 있다. 1강의 기준으로 보면 이론이라기보다 <b>해석의 틀</b>에 가깝다. 더 생산적인 읽기는 이것을 <b>비교의 요구</b>로 받아들이는 것이다 — "폭력이 줄었다"고 말할 때 무엇을 세고 무엇을 세지 않았는지 명시하라는 요구이며, 그 자체로는 타당하고 살인율 감소라는 사실과도 충돌하지 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 교역 상대를 정복하는 것과 계속 거래하는 것의 손익을 비교하라.</summary>
+        <div class="a"><b>정답:</b> <b>정복</b>하면 그들이 <b>지금 가진 것</b>을 한 번 얻지만, 전쟁 비용·그들의 생산력·분업을 잃고 비교우위가 사라지며 점령 유지 비용이 계속 든다. <b>거래</b>하면 그들이 <b>앞으로 만들 것</b>을 계속 얻고, 비교우위가 유지되어 양쪽이 계속 이득을 보며, 서로가 서로를 <b>지키고 싶어하게</b> 된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. 교역이 평화를 보장한다는 명제가 세계대전을 막지 못한 이유 두 가지는?</summary>
+        <div class="a"><b>정답:</b> ① 전쟁 결정은 <b>사회 전체의 손익</b>이 아니라 <b>결정권자의 손익</b>으로 이뤄질 수 있다 — 전쟁 비용이 세금과 통화팽창(15강)으로 분산되고 감춰지면 결정권자에게는 그 비용이 보이지 않는다. ② 이념·민족·안보 인식 같은 비경제적 동기가 경제적 계산을 압도할 수 있다. 오히려 ①은 15강과의 연결을 강화한다 — <b>전쟁 비용을 감출 수 있는 재정 수단이 존재할수록</b> 교역의 평화 효과는 약해진다.</div>
+      </details>
     </div>
   </section>
 
@@ -145,12 +477,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>동일한 행위(재산의 강제적 이전)가 개인이 하면 절도이고 국가가 하면 합법적 과세가 되는 것은 어떤 논리로 정당화되는가? 그 정당화가 항상 설득력이 있는가?</li>
-        <li>"폭력이 제도화되어 눈에 덜 띄는 형태로 옮겨갔을 뿐"이라는 주장은 반증하기 어려운 가설처럼 보인다. 이를 검증할 수 있는 방법이 있을까?</li>
-        <li>자유무역이 평화를 촉진한다는 논리는 20세기 두 차례의 세계대전 이전에도 널리 받아들여졌지만 전쟁을 막지 못했다. 이 이론의 한계는 무엇일까?</li>
-        <li>방어에 투입되는 자원(군비, 보안)이 모두 순수한 낭비인가, 아니면 그 자체로 재산권을 지키는 데 필요한 최소한의 생산적 투자로 볼 수 있는가?</li>
+        <li>동일한 행위(재산의 강제적 이전)가 개인이 하면 절도이고 국가가 하면 과세가 되는 것은 어떤 논리로 정당화되는가? 그 정당화가 성립하려면 어떤 조건이 필요하며, 그 조건이 실제로 충족되는지는 어떻게 확인할 수 있는가?</li>
+        <li>"폭력이 제도화된 형태로 옮겨갔을 뿐"이라는 주장은 반증하기 어렵다. 그럼에도 이 관점이 유용한 지점은 어디이고, 어디서부터는 지나친가?</li>
+        <li>자본이 폭력을 비싸게 만든다는 논리와, 같은 자본이 폭력 수단을 정교하게 만든다는 사실은 어떻게 함께 다뤄야 할까? 어느 쪽이 우세한지 판단할 기준이 있는가?</li>
+        <li>방어에 투입되는 자원(군비·보안)은 모두 순수한 낭비인가, 아니면 재산권을 지키는 데 필요한 생산적 투자인가? 그 경계는 어디서 그어지는가?</li>
+        <li>그림자 비용에서 가장 큰 부분이 "하지 않은 거래"라면, 어떤 사회가 폭력 때문에 얼마나 가난해졌는지를 추정할 방법이 있을까?</li>
+        <li>1차 대전 직전 유럽 국가들은 서로 깊이 교역하고 있었다. 그럼에도 전쟁이 일어났다면, "교역이 평화를 만든다"는 명제는 폐기해야 하는가 조건을 붙여야 하는가?</li>
+        <li>16강은 폭력의 독점을 "손실이 작동하지 않는 조직"으로 규정한다. 그렇다면 선거나 언론 같은 장치는 손실 신호를 어느 정도까지 대체할 수 있을까?</li>
+        <li>자신이 사는 사회에서 "폭력의 그림자 비용"에 해당하는 지출을 세 가지만 꼽아보자. 그 자원이 다른 곳에 쓰였다면 무엇이 만들어졌을까?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의는 5강(재산권)에서 다룬 "재산권의 경제적 근거"를 국가·전쟁 차원으로 확장한 것입니다. 다음 17강(국방)에서는 이 폭력의 독점이라는 개념이 국방 서비스의 공급 문제로 구체화됩니다.</p>
+      <p class="quote">💡 학습 팁: 16강의 핵심은 <b>"약탈의 진짜 비용은 뺏긴 물건이 아니라 만들어지지 않은 모든 것"</b>이라는 문장입니다. 이 관점을 쥐고 있으면 17강 국방과 18강 문명이 하나의 논지로 이어집니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        17강 <b>국방</b>은 16강이 남긴 난제를 다룹니다. 폭력이 부를 파괴한다면 <b>폭력으로부터 자신을 지키는 일</b>은 어떻게 조직해야 하는가. 국방은 흔히 시장이 공급할 수 없는 대표적 재화로 여겨지는데, 이 강좌는 그 전제 자체를 검토합니다 — 그리고 국방 비용이 <b>어떻게 조달되는가</b>가 그 비용의 크기를 결정한다는 15강과의 연결이 핵심입니다.
+      </div>
     </div>
   </section>
 
