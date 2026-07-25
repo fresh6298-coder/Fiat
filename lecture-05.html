@@ -56,26 +56,342 @@
   details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
   details.q .a b { color: var(--good); }
   .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
+
+  .card h3 { font-size: 14px; margin: 18px 0 6px; color: var(--text-primary); }
+  .card h3:first-of-type { margin-top: 10px; }
+  .tbl-wrap { overflow-x: auto; margin: 12px 0; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 13.5px; }
+  table caption { caption-side: top; text-align: left; font-size: 12.5px; color: var(--muted); padding-bottom: 6px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--text-secondary); }
+  th { background: var(--surface-1); color: var(--text-primary); font-weight: 700; font-size: 13px; }
+  td b, th b { color: var(--text-primary); }
+  .callout { background: var(--surface-1); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin: 12px 0; font-size: 13.5px; color: var(--text-secondary); }
+  .callout .lbl { display: block; font-weight: 700; font-size: 12.5px; color: var(--accent); margin-bottom: 4px; }
+  .callout.warn { border-left-color: var(--warning); }
+  .callout.warn .lbl { color: var(--warning); }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li { counter-increment: step; position: relative; padding-left: 30px; margin-bottom: 10px; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px;
+    background: var(--accent); color: #fff; width: 20px; height: 20px; border-radius: 50%;
+    font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
 </style>
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 5강 · 재산권</h1>
-    <div class="sub">재산의 정의 · 정당한 취득의 세 가지 방식 · 자기소유권 · 논증윤리</div>
+    <div class="sub">희소성과 재산 · 갈등 최소화 · 재화의 4유형 · 취득의 3원칙 · 자기소유권 · 논증윤리</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 5강(<a href="https://www.youtube.com/watch?v=ttDEtDSfRHg" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">5.0</span>이 강의의 위치: 왜 지금 재산인가</h2>
+      <p class="lead">Where this chapter sits in the course</p>
+      <p>이 강좌는 크게 세 단계로 진행됩니다. 1~3강에서는 <b>방법론과 기초 개념</b>(인간행동, 가치, 시간)을 세웠고, 4강부터는 인간이 실제로 <b>경제화(economizing)하는 수단</b>들을 하나씩 다룹니다. 4강의 노동에 이어 5강이 재산을 다루는 이유는, 노동만으로는 부(富)가 축적되지 않기 때문입니다. 노동의 결과물을 <b>보유하고 지킬 수 있어야</b> 비로소 자본(6강)이 쌓이고, 기술(7강)·에너지(8강)·무역(9강)·화폐(10강)로 이어지는 문명의 사슬이 작동합니다.</p>
+      <p>강사가 강조하는 구조는 이렇습니다: <b>재산 → 자본 → 기술 → 에너지 → 무역 → 화폐 → 시장 → 자본주의 → 문명.</b> 그리고 이 사슬 전체가 맨 앞의 고리인 재산권의 정당성 위에 서 있습니다. 재산권이 무너지면 뒤의 모든 것이 함께 무너진다는 것이 이 강의의 근본 주장입니다.</p>
+      <div class="callout">
+        <span class="lbl">이 강의의 한 문장 요약</span>
+        재산은 인간이 발명한 임의의 제도가 아니라, <b>희소성이라는 물리적 조건이 인간에게 강제한 유일하게 실행 가능한 해법</b>이며, 문명 그 자체의 기초 구성 요소다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.1</span>재산의 정의: 두 가지 각도</h2>
+      <p class="lead">Defining property — the economic and the legal view</p>
+      <p>강의는 재산을 두 방향에서 정의합니다. 두 정의가 서로 보완적이라는 점이 중요합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-1. 재산의 두 가지 정의</caption>
+          <thead>
+            <tr><th style="width:22%">관점</th><th style="width:38%">정의</th><th>강조점</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>경제학적 정의</b><br />(카를 멩거)</td>
+              <td>경제화하는 개인이 자신의 필요를 충족시키기 위해 통제하는 재화의 총합</td>
+              <td>재산을 <b>목적(필요 충족)</b>과 연결. 재산은 그 자체가 목적이 아니라 인간의 목적을 위한 수단이라는 점을 드러냄</td>
+            </tr>
+            <tr>
+              <td><b>법학적 정의</b><br />(법학자 야노풀로스)</td>
+              <td>어떤 경제재를 <b>배타적으로 통제할 권리</b></td>
+              <td>재산의 핵심을 <b>배타성(exclusivity)</b>에 둠. 내가 쓰면 남은 못 쓴다는 통제권이 곧 재산</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>두 정의를 합치면 재산이란 <b>"희소한 무언가를, 내 필요를 위해, 남을 배제한 채 통제할 수 있는 상태 또는 권리"</b>입니다. 여기서 '배제'라는 단어가 부정적으로 들릴 수 있지만, 강의는 오히려 이 배제 기능이야말로 평화의 조건이라고 주장합니다 — 이 논리는 5.3에서 자세히 다룹니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.2</span>희소성에서 재산으로: 논리의 사슬</h2>
+      <p class="lead">From scarcity to valuation to ownership</p>
+      <p>강의의 핵심 논증은 하나의 논리 사슬로 정리됩니다. 이 사슬은 이 강좌 전체의 출발점(1강의 희소성)과 직접 연결됩니다.</p>
+      <ol class="steps">
+        <li><b>희소성이 존재한다</b> — 인간의 욕구는 그것을 충족시킬 수단보다 항상 많습니다. 이것은 도덕적 판단이 아니라 관찰되는 사실입니다.</li>
+        <li><b>그래서 경제화한다</b> — 모든 욕구를 다 채울 수 없으므로, 무엇을 먼저 채울지 선택해야 합니다. 이 선택 행위가 곧 경제행위입니다.</li>
+        <li><b>그래서 가치를 매긴다</b> — 선택하려면 순위를 매겨야 하고, 순위를 매기는 행위가 가치평가(2강의 서수적 가치)입니다.</li>
+        <li><b>가치 있는 것은 보유·보호한다</b> — 가치를 매긴 대상은 유지하고, 관리하고, 남이 가져가지 못하게 지키려 합니다.</li>
+        <li><b>그것이 곧 재산이다</b> — 이 보유·통제·보호의 상태가 재산입니다.</li>
+      </ol>
+      <p>멩거의 표현을 강의가 인용하는 취지는 이렇습니다: 재산은 <b>임의적 발명(arbitrary invention)이 아니라</b>, 필요량과 가용량의 불일치라는 사물의 본성이 우리에게 부과한 문제에 대해 <b>실천적으로 가능한 유일한 해법</b>이라는 것입니다.</p>
+      <div class="callout warn">
+        <span class="lbl">자주 하는 오해</span>
+        "재산은 자본가가 노동자를 착취하려고 만들어낸 사회적 구성물이다"라는 주장에 대해, 강의는 <b>인과의 방향이 반대</b>라고 반박합니다. 재산이 있어서 희소성이 생긴 것이 아니라, 희소성이 있기 때문에 재산이 생겼다는 것입니다. 희소성을 없애지 않는 한 재산 제도를 없애도 문제는 사라지지 않고, 배분 방식이 <b>평화적 규칙에서 폭력적 경쟁으로</b> 바뀔 뿐이라는 논지입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.3</span>재산의 두 가지 경제적 기능</h2>
+      <p class="lead">Why property pays: reuse economy and conflict minimization</p>
+
+      <h3>기능 ①: 재사용의 경제성</h3>
+      <p>내구재를 소유해 반복 사용하는 것이 매번 새로 조달하는 것보다 훨씬 경제적입니다. 같은 집에서 계속 사는 것이 매일 새 거처를 구하는 것보다 저렴하고, 한 뙈기의 밭을 경작하는 것이 매일 온 세상을 돌아다니며 채집하는 것보다 효율적입니다. 이 단순한 사실이 <b>정착 농경과 자본축적의 출발점</b>이며, 6강에서 다룰 자본재 개념의 전제가 됩니다.</p>
+
+      <h3>기능 ②: 갈등의 최소화 (더 근본적인 기능)</h3>
+      <p>강의가 훨씬 더 중요하게 다루는 것은 두 번째 기능입니다. <b>재산의 대안은 공유가 아니라 갈등</b>이라는 것이 핵심 명제입니다.</p>
+      <p>스테판 킨셀라의 논지를 빌려 강의는 이렇게 설명합니다. 경합적(rivalrous)·희소한 자원에는 <b>본질적으로 항상 분쟁 가능성이 내재</b>합니다. 두 사람이 같은 사과를 동시에 먹을 수는 없기 때문입니다. 이때 각 자원에 소유자를 지정하는 재산권 체계는 <b>객관적이고 공개적으로 식별 가능한 경계선</b>을 만들어냅니다. 그러면 비소유자는 그 경계를 '피해 갈 수' 있게 되고, 결과적으로 서로 부딪히지 않고 공존할 수 있습니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-2. 재산권 유무에 따른 사회 상태 비교</caption>
+          <thead>
+            <tr><th style="width:26%">항목</th><th>재산권이 확립된 사회</th><th>재산권이 불분명한 사회</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>자원 배분 방식</td><td>합의된 규칙(선점·생산·거래)</td><td>물리적 힘의 우열</td></tr>
+            <tr><td>분쟁 빈도</td><td>낮음 — 경계가 명확해 회피 가능</td><td>높음 — 매 순간 모든 자원이 분쟁 대상</td></tr>
+            <tr><td>미래 계획</td><td>가능 — 내가 지킬 수 있으니 투자·저축 유인 발생</td><td>불가능 — 언제 빼앗길지 모르니 즉시 소비가 합리적</td></tr>
+            <tr><td>분업·교역</td><td>가능 — 소유해야 교환할 수 있음</td><td>불가능 — 교환의 전제인 '내 것'이 없음</td></tr>
+            <tr><td>귀결</td><td>자본축적과 문명</td><td>영구적 갈등과 정체</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>이 표의 세 번째 줄(미래 계획)은 13강의 <b>시간선호</b> 논의와 직결됩니다. 재산이 안전할수록 사람들은 미래를 위해 저축·투자하고, 그것이 곧 시간선호가 낮아지는 조건이 됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.4</span>재화의 유형 분류</h2>
+      <p class="lead">A taxonomy of economic goods</p>
+      <p>재산의 대상이 되는 경제재는 그 <b>용도</b>에 따라 분류됩니다. 여기서 중요한 것은 물건 자체의 물리적 성질이 아니라 <b>사용자가 그것을 어떤 목적에 쓰는가</b>라는 점입니다 — 같은 물건도 용도가 바뀌면 분류가 바뀝니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-3. 경제재의 네 가지 유형</caption>
+          <thead>
+            <tr><th style="width:18%">유형</th><th style="width:34%">정의</th><th style="width:22%">예시</th><th>비고</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>비내구 소비재</b></td>
+              <td>경제행위의 최종 목적이며, 사용하면 빠르게 소멸하는 재화</td>
+              <td>음식, 연료</td>
+              <td>한 번 소비되면 더 이상 재화가 아님</td>
+            </tr>
+            <tr>
+              <td><b>내구 소비재</b></td>
+              <td>최종 목적이지만 오랜 기간 반복 사용되는 재화</td>
+              <td>집, 자동차, 세탁기</td>
+              <td>수십 년에 걸쳐 <b>서서히 소비</b>되는 중. 소비가 시간에 분산됨</td>
+            </tr>
+            <tr>
+              <td><b>자본재</b></td>
+              <td>그 자체로 소비되지 않고, 다른 재화를 생산하는 데 쓰이는 재화</td>
+              <td>트랙터, 공장 설비</td>
+              <td>트랙터를 먹거나 재미로 사는 사람은 없음 — 오직 산출물을 위해 보유(6강)</td>
+            </tr>
+            <tr>
+              <td><b>화폐재</b></td>
+              <td>소비하지도 생산하지도 않으며, 오직 <b>다른 재화와 교환하기 위해</b> 취득하는 재화</td>
+              <td>금, 화폐</td>
+              <td>보유 이유가 그 자체의 효용이 아니라 <b>교환 가능성</b>에 있음(10강)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="lbl">분류를 이해하는 열쇠</span>
+        네 유형은 <b>목적으로부터의 거리</b>로 늘어서 있습니다. 소비재가 목적 그 자체(0단계)라면, 자본재는 목적을 만들어내는 수단(1단계 이상 떨어짐), 화폐재는 그 수단·목적 무엇으로든 바꿀 수 있는 범용 교환권입니다. 이 "거리"의 개념이 6강 자본 이론과 13강 시간선호 이론의 뼈대가 됩니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.5</span>정당성의 판별: 상호주관적으로 확인 가능한 연결</h2>
+      <p class="lead">Objective, intersubjectively ascertainable links</p>
+      <p>재산이 갈등을 줄이려면 <b>"이것이 누구 것인가"를 제3자도 확인할 수 있어야</b> 합니다. 내 마음속에서만 내 것이면 아무 소용이 없습니다. 한스헤르만 호페의 표현을 빌려 강의는, 소유자와 대상 사이에 <b>객관적이고 상호주관적으로 확인 가능한(intersubjectively ascertainable) 연결</b>이 있어야 한다고 말합니다.</p>
+      <p>이 '확인 가능한 연결'의 형태는 기술과 사회 발전에 따라 달라져 왔습니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-4. 소유를 확인하는 방식의 역사적 진화</caption>
+          <thead>
+            <tr><th style="width:26%">단계</th><th>확인 방식</th><th>한계</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>물리적 표식</td><td>울타리, 표지판, 낙인</td><td>물리적으로 지킬 수 있는 범위까지만 유효</td></tr>
+            <tr><td>공동체의 기억</td><td>"저 집은 저 사람 집"이라는 마을 전체의 공유 인식</td><td>공동체 규모가 커지면 작동 불가</td></tr>
+            <tr><td>공적 등기</td><td>관청·등기소의 소유 기록</td><td>기록을 관리하는 주체가 왜곡하면 함께 무너짐</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>강의의 강조점은 형식이 무엇이든 간에, 사회 구성원들이 <b>①확인 방식에 합의하고 ②그 방식으로 확인된 소유를 존중하며 ③그에 대한 침해를 모두가 용납하지 않을 때</b>에만 평화로운 공존이 가능하다는 것입니다. 이 세 조건 중 하나라도 깨지면 사회는 갈등 상태로 되돌아갑니다.</p>
+      <p>강사는 나아가 세계 각지 분쟁의 상당수가 <b>재산권이 불분명하거나, 특정 집단이 타인의 정당한 재산권을 인정하지 않는 데서</b> 비롯된다고 봅니다. 강의에서는 이 관점을 자신의 고향인 팔레스타인/이스라엘 상황에 직접 적용하며, 토지가 사유화되지 않고 국가 기관에 의해 배분되는 구조에서는 정당한 소유를 확인·거래할 시장이 존재할 수 없어 갈등이 지속된다고 주장합니다.</p>
+      <div class="callout warn">
+        <span class="lbl">읽을 때 유의할 점</span>
+        위 사례에 대한 해석은 <b>강사 개인의 정치적 견해</b>이며, 해당 분쟁은 역사적·법적·정치적으로 여러 상반된 해석이 존재하는 사안입니다. 학습 목적에서는 "재산권 이론을 현실 분쟁에 적용해본 하나의 사례"로 참고하되, 이론의 타당성과 특정 정치적 결론을 분리해서 생각해보는 것이 좋습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.6</span>로스바드의 정당한 취득 3원칙</h2>
+      <p class="lead">Rothbard's three legitimate modes of acquisition</p>
+      <p>강제가 없는 사회질서에서 재산을 정당하게 취득하는 방법은 로스바드에 따르면 딱 세 가지입니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-5. 정당한 취득의 세 가지 경로</caption>
+          <thead>
+            <tr><th style="width:22%">방식</th><th style="width:40%">내용</th><th>정당한 이유</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 선점</b><br />(Homesteading)</td>
+              <td>아직 아무도 소유하지 않은 대상을 처음으로 점유·사용</td>
+              <td>누구에게서도 빼앗지 않았음 — 피해자가 존재하지 않음</td>
+            </tr>
+            <tr>
+              <td><b>② 생산물 취득</b></td>
+              <td>자신의 정당한 재산(토지·가축·자본)에서 산출된 결과물을 취득</td>
+              <td>투입물이 이미 내 것이므로 산출물도 내 것 — 새로운 침해가 없음</td>
+            </tr>
+            <tr>
+              <td><b>③ 자발적 이전</b></td>
+              <td>정당한 소유자가 자유의지로 판매하거나 증여한 것을 취득</td>
+              <td>양측 모두의 동의가 있었음 — 강압이 개입하지 않음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>세 방식의 공통 원리는 <b>"이 취득으로 피해를 입은 사람이 존재하는가"</b>입니다. 셋 중 어디에도 해당하지 않는 취득, 즉 <b>폭력이나 강압으로 얻은 것</b>은 정당하지 않은 재산으로 분류됩니다.</p>
+
+      <h3>"모든 재산은 도둑질"이라는 주장에 대한 비판</h3>
+      <p>강의는 학계에 널리 퍼진 상대주의적 주장 — "정당한 재산과 부당한 재산을 구분하는 기준은 결국 임의적이며, 따라서 모든 재산은 도둑질"이라는 입장 — 을 강하게 비판합니다. 강사의 논리는 이렇습니다. 정당/부당의 구분이 <b>실제로 명확히 존재</b>합니다. 주인 없는 것을 처음 취득했거나, 정당한 소유자가 자발적으로 넘겨준 것은 정당합니다. 폭력으로 빼앗은 것은 부당합니다. 이 구분은 조금도 모호하지 않습니다.</p>
+      <p>그리고 이 구분이 중요한 이유는 단순한 정의(定義) 문제가 아니라 <b>공존의 조건</b>이기 때문입니다. 만약 "무엇이 정당한 소유인가"에 대한 공통 기준을 세우지 못하고 상대주의로 미끄러지면, 각자가 자기만의 정당성 기준을 내세우게 됩니다 — "저 사람이 가진 게 탐난다, 왜 저 사람이 가져야 하지?" 이 상태에서는 사회적 공존의 틀 자체가 성립하지 않는다는 것이 강의의 경고입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.7</span>자기소유권: 인간 신체라는 희소 자원</h2>
+      <p class="lead">Self-ownership as the only coherent solution</p>
+      <p>강의는 다소 불편하게 들릴 수 있는 전제에서 출발합니다: <b>인간도 희소하다.</b> 인간의 시간과 노동력은 유한한데, 그것에 대한 수요는 사실상 무한합니다. 누구나 자신을 위해 일해줄 사람을 더 많이 원합니다.</p>
+      <p>실제로 시장경제에 참여하는 사람은 이미 전 세계 수백만 명의 노동을 누리고 있습니다. 지금 이 글을 읽는 기기를 만든 사람, 부품을 운반한 사람, 인터넷 인프라를 구축한 사람, 먹는 음식과 입는 옷을 만든 사람 — 모두가 어떤 의미에서는 서로를 위해 일하고 있습니다.</p>
+      <p>따라서 <b>"인간의 시간이라는 희소 자원을 어떻게 배분할 것인가"</b>라는 질문이 불가피하게 제기됩니다. 논리적으로 가능한 답은 세 가지뿐입니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-6. 인간 신체의 소유권에 대한 세 가지 이론적 해법</caption>
+          <thead>
+            <tr><th style="width:18%">방식</th><th style="width:30%">내용</th><th>강의의 평가</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>자기소유권</b></td>
+              <td>각자가 자신의 몸과 시간을 온전히 소유하고, 타인은 그에 대한 소유권 주장을 할 수 없음</td>
+              <td><b>유일하게 성립 가능</b> — 논리적으로 일관되고, 모든 사람에게 동일하게 적용되며, 협력을 자발적 합의로 만듦</td>
+            </tr>
+            <tr>
+              <td><b>공동소유</b></td>
+              <td>사회 구성원 전체가 모든 사람의 몸을 공동 소유하고, 각자가 무엇을 할지 함께 결정</td>
+              <td><b>실행 불가능</b> — 백만 명이 내일 각자 무엇을 할지 공동으로 결정할 방법이 없음. 의견이 갈리는 순간 결정 메커니즘이 없어 갈등으로 붕괴</td>
+            </tr>
+            <tr>
+              <td><b>노예제</b></td>
+              <td>일부가 다른 사람을 소유하고, 소유자가 피소유자의 몸과 시간을 결정</td>
+              <td><b>세 가지 이유로 배격</b> — ①비일관성(왜 누구는 소유하고 누구는 소유당하는가) ②비윤리성 ③영구적 갈등(피지배자는 벗어나려 하고 지배자는 경계를 늦출 수 없음)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="lbl">논증의 형태에 주목</span>
+        강사는 "자기소유권은 좋은 것이다"라는 <b>가치 주장에서 출발하지 않습니다</b>. 대신 가능한 선택지를 모두 나열한 뒤, 나머지가 실행 불가능하거나 자기모순임을 보여 자기소유권만 남기는 <b>소거법(消去法)</b>을 씁니다. 오스트리아학파 논증의 전형적인 형태이니, 이 구조 자체를 눈여겨보면 다른 강의도 읽기 쉬워집니다.
+      </div>
+      <p>자기소유권을 받아들이면 그로부터 권리·정의·비침해에 관한 일관된 틀이 자연스럽게 따라 나옵니다. 내가 너를 소유하지 않고 너도 나를 소유하지 않으므로, 우리가 함께 무언가를 하려면 <b>반드시 서로를 설득해 합의해야</b> 합니다. 강압이 아니라 <b>상호 이익이 되는 제안</b>만이 협력을 만들어낼 수 있고, 이것이 곧 시장 교환(9강·11강)의 도덕적 기초입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.8</span>호페의 논증윤리: 반대조차 전제를 인정한다</h2>
+      <p class="lead">Argumentation ethics and performative contradiction</p>
+      <p>강의는 재산권을 옹호하는 가장 강력한 논증 중 하나로 호페의 <b>논증윤리(argumentation ethics)</b>를 소개합니다(이후 강의에서 더 상세히 다룸). 논리는 이렇습니다.</p>
+      <ol class="steps">
+        <li>누군가 "재산권은 정당하지 않다"고 주장하려 한다.</li>
+        <li>그 주장을 하려면 <b>논증(argumentation)</b>이라는 행위를 해야 한다 — 상대를 폭력으로 굴복시키는 대신, 말로 설득하려는 시도.</li>
+        <li>그런데 논증한다는 것은 이미 상대가 <b>자기 신체와 정신을 스스로 통제하는 존재</b>임을 인정하는 것이다. 상대에게 판단할 자유가 없다면 설득할 이유가 없기 때문이다.</li>
+        <li>따라서 재산권을 부정하는 논증은 <b>수행적 모순(performative contradiction)</b>에 빠진다 — 부정하려는 바로 그 전제를, 부정하는 행위 자체가 사용하고 있다.</li>
+      </ol>
+      <p>강사는 이를 다소 도발적으로 표현합니다. 재산이 정말 부당하다고 믿는다면, 왜 굳이 긴 글을 써서 남을 설득하려 하는가? 설득이라는 평화적 행위 자체가 이미 재산권 위에 세워진 문명의 산물이라는 지적입니다.</p>
+      <div class="callout warn">
+        <span class="lbl">비판적으로 볼 지점</span>
+        논증윤리는 강력하지만 학계에서 논쟁적인 논증이기도 합니다. 주요 반론은 "논쟁에 참여하는 것이 상대의 <b>대화 상대로서의 지위</b>를 인정하는 것일 수는 있어도, 그것이 곧 <b>물적 재산에 대한 권리</b>까지 인정하는 것으로 곧바로 이어지는가"입니다. 신체에 대한 자기결정과 토지·자본에 대한 소유권 사이의 논리적 간격을 어떻게 메울 것인가가 쟁점입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.9</span>재산권의 경제적 귀결과 "책임으로서의 재산"</h2>
+      <p class="lead">Property as responsibility, not privilege</p>
+
+      <h3>재산권이 만들어내는 것들</h3>
+      <ul>
+        <li><b>경제화의 수단</b> — 재산을 통해 우리는 지상에서 가진 시간의 양과 질을 늘립니다. 도구를 소유해 생산성을 높이는 것이 곧 시간을 버는 것입니다.</li>
+        <li><b>투자와 미래지향성</b> — 재산이 안전하게 지켜질수록 미래를 위해 저축·투자할 유인이 생깁니다(13강 시간선호로 연결).</li>
+        <li><b>교역의 전제</b> — 소유하지 않은 것은 교환할 수 없습니다. 재산권이 있어야 무역(9강)이 가능하고, 무역이 생산성을 높입니다.</li>
+        <li><b>사회의 확장</b> — 미제스의 표현대로, 생산수단의 사적 소유는 시장경제의 근본 제도이며, 그것이 없는 곳에는 시장경제 자체가 성립하지 않습니다.</li>
+      </ul>
+
+      <h3>특권이 아니라 책임</h3>
+      <p>강의가 특히 강조하는 반직관적 통찰이 있습니다. 흔히 재산은 <b>일부가 타고나는 특권</b>처럼 여겨지지만, 자유로운 시장에서 재산은 오히려 <b>책임</b>에 가깝다는 것입니다.</p>
+      <p>이유는 이렇습니다. 자원을 보유한 사람이 그것을 <b>타인에게 봉사하는 방향으로 잘 활용하지 못하면</b> 수익을 내지 못하고, 수익이 없으면 그 자산을 유지할 수 없어 결국 잃게 됩니다. 그리고 그 자산은 더 잘 활용할 수 있는 사람에게 이전됩니다. 즉 시장경제는 자원이 <b>가장 효율적인 사용자에게 흘러가도록</b> 만드는 지속적 재배치 과정입니다.</p>
+      <div class="callout">
+        <span class="lbl">핵심 반전</span>
+        사유재산 제도는 소수의 부를 고착시키는 장치가 아니라, 그 반대로 <b>재산이 계속 이동하게 만드는 장치</b>라는 것이 이 강의의 결론입니다. 누구나 재산을 가질 수 있고, 바로 그렇기 때문에 재산은 그것을 가장 잘 쓰는 사람의 손에 머무르게 됩니다. 이 논지는 6강(자본)에서 자본의 유지·소멸 메커니즘으로 더 깊이 전개됩니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5.10</span>경제학은 가치중립적인데 왜 자유지상주의로 기우는가</h2>
+      <p class="lead">Value-free theory plus a value judgment</p>
+      <p>강의는 마지막으로 중요한 방법론적 구분을 짚습니다. <b>경제 이론 자체는 정치적 이념을 지시하지 않습니다</b>(가치중립적). 경제학은 "이렇게 하면 이런 결과가 나온다"를 말할 뿐, "그러니 이렇게 해야 한다"를 말하지 않습니다.</p>
+      <p>그럼에도 오스트리아학파를 공부한 사람들이 자유지상주의(libertarian) 성향을 띠는 경향이 관찰되는 이유를, 강사는 <b>이론 + 가치판단의 결합</b>으로 설명합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-7. 이론에서 정치적 성향으로 가는 경로</caption>
+          <thead>
+            <tr><th style="width:30%">구성 요소</th><th style="width:22%">성격</th><th>내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>경제 이론에 대한 이해</td><td>가치중립적 · 사실 영역</td><td>희소성, 인간행동, 재산권의 작동 방식에 대한 분석</td></tr>
+            <tr><td>평화와 문명에 대한 선호</td><td><b>주관적 가치판단</b></td><td>갈등보다 평화로운 공존을 더 좋게 여긴다는 개인적 선호 — 이론이 강요할 수 없는 부분</td></tr>
+            <tr><td>= 자유지상주의적 결론</td><td>결합의 산물</td><td>자기소유권과 정당한 재산권을 존중하는 질서가 평화를 가장 잘 달성한다는 판단</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>강사는 이 지점에서 자신의 입장을 분명히 밝힙니다. 자기소유권을 <b>완전하고 일관되게</b> 적용하는 것은 자유지상주의, 그중에서도 무정부자본주의뿐이며, 그 외의 모든 이념은 어느 정도의 타인 소유(강사의 표현으로는 부분적 노예제)를 인정한다는 것입니다. 과세, 징병, 특정 물질에 대한 금지, 의료적 강제 등을 모두 자기소유권 침해의 사례로 제시합니다.</p>
+      <div class="callout warn">
+        <span class="lbl">균형 잡힌 독해를 위해</span>
+        이 결론은 강좌의 이론적 전제(비침해 원칙의 절대적 적용)를 그대로 밀고 나갔을 때 도달하는 지점입니다. 주류 정치철학에서는 사회계약론, 공공재 이론, 롤스적 정의론 등 이 전제 자체에 이의를 제기하는 여러 대안적 틀이 존재합니다. 이 강의가 어떤 전제 위에 서 있는지를 명확히 인식하고 읽으면, 동의하든 반대하든 훨씬 생산적으로 사고할 수 있습니다. 이 쟁점은 16강(폭력)·17강(국방)에서 다시 다뤄집니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>재산이란 무엇이며 왜 필요한가</h2>
@@ -133,14 +449,60 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
+      <p class="lead">개념 · 재화 분류 · 인물별로 정리했습니다.</p>
+
+      <h3>기본 개념</h3>
       <div class="term-grid">
-        <div class="term"><div class="t">재산 (Property)</div><div class="d">경제화하는 개인이 필요 충족을 위해 배타적으로 통제하는 재화.</div></div>
-        <div class="term"><div class="t">선점 (Homesteading)</div><div class="d">아직 소유자가 없는 대상을 처음으로 취득해 정당한 소유권을 얻는 방식.</div></div>
-        <div class="term"><div class="t">자기소유권 (Self-ownership)</div><div class="d">각자가 자신의 몸과 시간을 소유하고 스스로 결정할 권리.</div></div>
-        <div class="term"><div class="t">논증윤리 (Argumentation Ethics)</div><div class="d">논쟁 행위 자체가 상대의 자기소유권을 전제한다는, 호페의 재산권 옹호 논증.</div></div>
-        <div class="term"><div class="t">화폐재 (Monetary Good)</div><div class="d">소비·생산 목적이 아니라 교환을 위해 취득하는 재화.</div></div>
-        <div class="term"><div class="t">소비재 / 자본재</div><div class="d">소비재는 필요를 직접 충족, 자본재는 다른 재화 생산에 쓰이는 재화.</div></div>
+        <div class="term"><div class="t">재산 (Property)</div><div class="d">경제화하는 개인이 필요 충족을 위해 배타적으로 통제하는 재화의 총합(멩거). 법학적으로는 경제재를 배타적으로 통제할 권리.</div></div>
+        <div class="term"><div class="t">희소성 (Scarcity)</div><div class="d">욕구가 그것을 충족할 수단을 초과하는 상태. 모든 경제행위와 재산 제도의 출발점.</div></div>
+        <div class="term"><div class="t">경합성 (Rivalry)</div><div class="d">한 사람이 사용하면 다른 사람이 동시에 사용할 수 없는 재화의 성질. 분쟁 가능성의 원천.</div></div>
+        <div class="term"><div class="t">배타적 통제 (Exclusive Control)</div><div class="d">타인을 배제하고 자신이 결정할 수 있는 상태. 재산의 법적 핵심.</div></div>
+        <div class="term"><div class="t">상호주관적 확인 가능성<br />(Intersubjectively Ascertainable)</div><div class="d">소유자와 대상의 연결을 제3자도 객관적으로 확인할 수 있어야 한다는 조건(호페). 울타리·등기 등이 그 수단.</div></div>
+        <div class="term"><div class="t">갈등 최소화 (Conflict Minimization)</div><div class="d">재산권이 객관적 경계를 만들어 비소유자가 그것을 회피할 수 있게 함으로써 분쟁을 줄이는 기능(킨셀라).</div></div>
+      </div>
+
+      <h3>재화의 분류</h3>
+      <div class="term-grid">
+        <div class="term"><div class="t">소비재 (Consumer Good)</div><div class="d">경제행위의 최종 목적이 되는 재화. 비내구(음식)와 내구(집·자동차)로 구분.</div></div>
+        <div class="term"><div class="t">내구 소비재 (Durable Consumer Good)</div><div class="d">오랜 기간 반복 사용되며 서서히 소비되는 최종 재화. 재사용의 경제성을 보여주는 사례.</div></div>
+        <div class="term"><div class="t">자본재 (Capital Good)</div><div class="d">소비되지 않고 다른 재화를 생산하는 데 쓰이는 재화(트랙터 등). 6강의 주제.</div></div>
+        <div class="term"><div class="t">화폐재 (Monetary Good)</div><div class="d">소비도 생산도 아닌, 오직 다른 재화와 교환하기 위해 보유하는 재화. 10강의 주제.</div></div>
+      </div>
+
+      <h3>정당성과 취득</h3>
+      <div class="term-grid">
+        <div class="term"><div class="t">선점 (Homesteading)</div><div class="d">주인 없는 대상을 처음으로 점유·사용해 소유권을 얻는 방식. 피해자가 없어 정당.</div></div>
+        <div class="term"><div class="t">생산물 취득</div><div class="d">자신의 정당한 재산에서 산출된 결과물을 취득하는 방식.</div></div>
+        <div class="term"><div class="t">자발적 이전 (Voluntary Transfer)</div><div class="d">정당한 소유자가 자유의지로 매도·증여한 것을 취득하는 방식.</div></div>
+        <div class="term"><div class="t">정당한 재산 / 부당한 재산</div><div class="d">위 세 경로로 취득한 것은 정당, 폭력·강압으로 취득한 것은 부당. 이 구분의 유지가 문명의 조건이라는 것이 강의의 주장.</div></div>
+      </div>
+
+      <h3>자기소유권과 논증</h3>
+      <div class="term-grid">
+        <div class="term"><div class="t">자기소유권 (Self-ownership)</div><div class="d">각자가 자신의 몸과 시간을 온전히 소유하고 스스로 결정할 권리. 신체 희소성 문제의 유일하게 일관된 해법.</div></div>
+        <div class="term"><div class="t">공동소유 (Communal Ownership)</div><div class="d">사회 전체가 모든 사람의 신체를 공동 소유하는 방식. 결정 메커니즘 부재로 실행 불가능하다고 평가됨.</div></div>
+        <div class="term"><div class="t">논증윤리 (Argumentation Ethics)</div><div class="d">논쟁 행위 자체가 상대의 자기소유권을 전제하므로, 재산권 부정 논증은 자기모순이라는 호페의 논증.</div></div>
+        <div class="term"><div class="t">수행적 모순<br />(Performative Contradiction)</div><div class="d">주장의 내용이, 그 주장을 하는 행위가 전제하는 바와 충돌하는 상태.</div></div>
+        <div class="term"><div class="t">비침해 원칙 (Non-Aggression Principle)</div><div class="d">타인의 신체·재산에 먼저 힘을 행사하지 않는다는 원칙. 자기소유권에서 파생.</div></div>
+        <div class="term"><div class="t">책임으로서의 재산</div><div class="d">재산을 잘 활용해 타인에게 봉사하지 못하면 잃게 되므로, 재산은 특권이 아니라 지속적 책임이라는 관점(미제스).</div></div>
+      </div>
+
+      <h3>주요 인물</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5-8. 이 강의에 등장하는 학자와 기여</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th>이 강의에서의 기여</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>카를 멩거</b><br />(Carl Menger)</td><td>재산을 "필요 충족을 위해 통제하는 재화의 총합"으로 정의하고, 재산이 임의적 발명이 아니라 희소성이 부과한 유일한 실천적 해법임을 논증</td></tr>
+            <tr><td><b>스테판 킨셀라</b><br />(Stephan Kinsella)</td><td>재산권이 객관적·공개적으로 식별 가능한 경계를 만들어 분쟁을 회피 가능하게 한다는 갈등 최소화 논리</td></tr>
+            <tr><td><b>머리 로스바드</b><br />(Murray Rothbard)</td><td>정당한 재산 취득의 세 가지 방식(선점·생산물·자발적 이전) 정식화</td></tr>
+            <tr><td><b>한스헤르만 호페</b><br />(Hans-Hermann Hoppe)</td><td>상호주관적으로 확인 가능한 연결 개념, 그리고 논증윤리를 통한 재산권 옹호</td></tr>
+            <tr><td><b>루트비히 폰 미제스</b><br />(Ludwig von Mises)</td><td>생산수단의 사적 소유가 시장경제의 근본 제도이며, 그것이 없으면 시장경제 자체가 성립하지 않는다는 명제</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -155,6 +517,15 @@
       <details class="q"><summary>Q4. 인간 몸의 희소성을 배분하는 세 가지 이론적 방식과, 강의가 지지하는 방식은?</summary><div class="a"><b>정답:</b> 자기소유권, 공동소유, 노예제. 강의는 공동소유(실행 불가능)와 노예제(비일관적·갈등 유발)를 배제하고 자기소유권을 유일하게 일관된 해법으로 지지한다.</div></details>
       <details class="q"><summary>Q5. 논증윤리의 핵심 논리를 한 문장으로 요약하면?</summary><div class="a"><b>정답:</b> 재산권을 부정하는 논쟁을 벌이는 행위 자체가, 상대방의 자기소유권(자기 생각에 대한 권리)을 이미 전제하고 있다는 점에서 자기모순이라는 논리.</div></details>
       <details class="q"><summary>Q6. 강의가 "재산은 특권이 아니라 책임"이라고 말하는 이유는?</summary><div class="a"><b>정답:</b> 자원을 잘 활용해 타인에게 가치를 제공하지 못하면, 그 재산은 결국 더 효율적으로 사용하는 사람에게 넘어가게 되기 때문.</div></details>
+      <details class="q"><summary>Q7. 희소성에서 재산으로 이어지는 논리 사슬을 5단계로 설명하면?</summary><div class="a"><b>정답:</b> ①희소성이 존재한다 → ②그래서 무엇을 먼저 채울지 선택(경제화)해야 한다 → ③선택하려면 순위를 매겨야 하므로 가치를 평가한다 → ④가치를 매긴 대상은 보유·보호하려 한다 → ⑤그 통제·보호 상태가 곧 재산이다.</div></details>
+      <details class="q"><summary>Q8. "재산이 있어서 희소성이 생겼다"는 주장에 대해 강의는 어떻게 반박하는가?</summary><div class="a"><b>정답:</b> 인과의 방향이 반대라고 반박한다. 희소성이 먼저 있고 그 결과로 재산이 생긴 것이므로, 재산 제도를 없애도 희소성은 사라지지 않는다. 다만 배분 방식이 평화적 규칙에서 폭력적 경쟁으로 바뀔 뿐이다.</div></details>
+      <details class="q"><summary>Q9. 재화의 네 가지 유형을 "목적으로부터의 거리"라는 관점에서 배열하면?</summary><div class="a"><b>정답:</b> 소비재(비내구·내구)는 목적 그 자체로 거리가 0, 자본재는 목적을 만들어내는 수단으로 한 단계 이상 떨어져 있으며, 화폐재는 수단이든 목적이든 무엇으로도 바꿀 수 있는 범용 교환권이다. 이 거리 개념이 6강 자본 이론과 13강 시간선호의 뼈대가 된다.</div></details>
+      <details class="q"><summary>Q10. 소유를 확인하는 방식이 역사적으로 어떻게 진화했으며, 각각의 한계는?</summary><div class="a"><b>정답:</b> ①물리적 표식(울타리·표지판) — 물리적으로 지킬 수 있는 범위까지만 유효 ②공동체의 기억 — 규모가 커지면 작동 불가 ③공적 등기 — 기록을 관리하는 주체가 왜곡하면 함께 무너짐.</div></details>
+      <details class="q"><summary>Q11. 재산권 확립이 미래지향성(저축·투자)과 어떻게 연결되는가?</summary><div class="a"><b>정답:</b> 재산이 안전하게 지켜질 것이라는 확신이 있어야 현재 소비를 미루고 미래를 위해 저축·투자할 유인이 생긴다. 반대로 언제 빼앗길지 모르는 사회에서는 즉시 소비가 합리적 선택이 되어 자본축적이 일어나지 않는다(13강 시간선호와 직결).</div></details>
+      <details class="q"><summary>Q12. 자기소유권 논증에서 강사가 사용하는 논증 방식의 특징은?</summary><div class="a"><b>정답:</b> "자기소유권은 좋다"는 가치 주장에서 출발하지 않고, 논리적으로 가능한 선택지(자기소유권·공동소유·노예제)를 모두 나열한 뒤 나머지가 실행 불가능하거나 자기모순임을 보여 자기소유권만 남기는 <b>소거법</b>을 사용한다.</div></details>
+      <details class="q"><summary>Q13. 강의가 노예제를 배격하는 세 가지 근거는?</summary><div class="a"><b>정답:</b> ①비일관성 — 왜 어떤 사람은 소유하고 어떤 사람은 소유당해야 하는지 설명할 원리가 없음 ②비윤리성 ③영구적 갈등 — 피지배자는 벗어나려 하고 지배자는 늘 경계해야 하므로 평화로운 문명이 불가능.</div></details>
+      <details class="q"><summary>Q14. 논증윤리의 4단계 논리 구조를 순서대로 설명하면?</summary><div class="a"><b>정답:</b> ①누군가 재산권을 부정하는 주장을 하려 한다 → ②그러려면 폭력이 아닌 논증(설득)이라는 행위를 해야 한다 → ③논증한다는 것은 상대가 자기 신체·정신을 스스로 통제하는 존재임을 이미 인정하는 것이다 → ④따라서 그 주장은 자신이 부정하려는 전제를 스스로 사용하는 수행적 모순에 빠진다.</div></details>
+      <details class="q"><summary>Q15. 경제 이론은 가치중립적인데 왜 오스트리아학파 학습자가 자유지상주의 성향을 띠는 경향이 있다고 설명하는가?</summary><div class="a"><b>정답:</b> 이론 자체는 "이렇게 하면 이런 결과가 나온다"만 말할 뿐 당위를 말하지 않는다. 여기에 <b>"평화와 문명을 선호한다"는 주관적 가치판단</b>이 결합될 때 비로소 자유지상주의적 결론이 도출된다. 즉 이론 단독이 아니라 이론+가치판단의 산물이다.</div></details>
     </div>
   </section>
 
@@ -166,8 +537,16 @@
         <li>논증윤리는 강력한 논증이지만 비판도 많다. "논쟁에 참여한다"는 사실이 정말 상대의 재산권 전체를 인정하는 것으로 이어질까, 아니면 단지 그 순간의 소통 규범만 인정하는 것일까?</li>
         <li>무주물 선점이 정당한 취득 방식이라면, 이미 사람이 살고 있었지만 문서화된 소유권이 없던 땅을 "선점"이라고 주장하는 역사적 사례들은 어떻게 평가해야 할까?</li>
         <li>재산이 "책임"이라는 관점은 상속받은 부에도 똑같이 적용될 수 있을까?</li>
+        <li>강의는 "공동소유는 백만 명이 각자의 하루를 공동 결정할 방법이 없어 실행 불가능하다"고 말한다. 그런데 실제 사회는 신체 전체가 아니라 <b>일부 영역만</b>(교육 의무, 병역, 공중보건 등) 집단적으로 결정한다. 전부 아니면 전무의 이분법으로 논증하는 것은 정당한가?</li>
+        <li>재산권이 갈등을 줄인다는 명제와, 재산을 둘러싼 분쟁이 인류사 대부분의 전쟁 원인이었다는 사실은 어떻게 양립할 수 있을까? "재산권이 있어서 싸운다"와 "재산권이 불분명해서 싸운다"를 어떻게 구별할 수 있을까?</li>
+        <li>"재산은 가장 잘 쓰는 사람에게 흘러간다"는 명제가 성립하려면 어떤 조건이 필요할까? 진입장벽, 정보 비대칭, 상속, 규제 포획이 있는 현실 시장에서도 이 메커니즘은 작동할까?</li>
+        <li>강사는 과세를 자기소유권 침해로 규정한다. 그렇다면 재산권을 지켜주는 법원·경찰 같은 제도 자체는 어떻게 조달되어야 할까? 재산권 보호의 비용 문제는 17강(국방)에서 다시 다뤄지니, 미리 자신의 답을 정리해보자.</li>
       </ul>
       <p class="quote">💡 학습 팁: 이 강의의 재산권 논증은 이후 등장하는 자본(6강), 화폐(10강), 문명(18강) 논의의 전제가 됩니다. 재산권에 대한 자신의 입장을 먼저 정리해두면 뒤 강의들을 더 비판적으로 읽을 수 있습니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        6강에서는 <b>자본</b>을 다룹니다. 이번 강의에서 분류한 네 재화 중 <b>자본재</b>, 즉 "소비재를 생산하기 위해 보유하는 재산"에 초점을 맞춰, 자본이 어떻게 축적되고 어떻게 소멸하는지를 살펴봅니다. 5.9에서 예고한 "책임으로서의 재산" 논리가 자본의 유지·소멸 메커니즘으로 구체화됩니다.
+      </div>
     </div>
   </section>
 
