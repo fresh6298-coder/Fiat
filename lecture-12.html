@@ -2,80 +2,281 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 12강 자본주의</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 12강 · 자본주의</h1>
-    <div class="sub">사유재산·자발적 교환·자본축적 · 이윤과 손실 · 창조적 파괴 · 자본주의에 대한 오해</div>
+    <div class="sub">설계되지 않은 질서 · 우회생산 · 이윤과 손실 · 창조적 파괴 · 정실 자본주의와의 구분</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 12강(<a href="https://www.youtube.com/watch?v=OglM0FZ8sW8" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">12.0</span>이름을 붙이는 강의</h2>
+      <p class="lead">The lecture that names what we have built</p>
+      <p>12강에는 새로운 개념이 거의 없습니다. 대신 앞의 열한 강의에서 하나씩 세운 요소들을 모아 <b>하나의 이름</b>을 붙입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-1. 자본주의를 이루는 요소와 그 출처</caption>
+          <thead>
+            <tr><th style="width:14%">출처</th><th style="width:28%">요소</th><th>없으면 벌어지는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5강</td><td><b>사유재산</b></td><td>저축할 이유가 없어짐 → 자본 없음</td></tr>
+            <tr><td>9 · 11강</td><td><b>자발적 교환</b></td><td>분업이 무너지고 이기심이 약탈로 향함</td></tr>
+            <tr><td>6강</td><td><b>자본 축적</b></td><td>생산성이 정체 → 빈곤의 덫</td></tr>
+            <tr><td>10 · 11강</td><td><b>가격과 경제계산</b></td><td>어느 배분이 나은지 알 수 없음</td></tr>
+            <tr><td>11강</td><td><b>이윤과 손실</b></td><td>틀린 것이 걸러지지 않음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="quote">자본주의란 이 다섯 요소가 <b>함께 작동하고 있는 상태</b>에 붙은 이름이다. 이념도, 정책 묶음도, 누군가 설계한 제도도 아니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">12.1</span>자본주의는 설계되지 않았다</h2>
+      <p class="lead">Capitalism as the default, not a design</p>
+      <p>사회주의·중상주의·계획경제에는 저자가 있습니다. 누군가 문서로 그것을 설계했고, 그 설계를 실행에 옮기려면 권력이 필요했습니다. 자본주의에는 그런 것이 없습니다.</p>
+      <p>강의의 주장은 이렇습니다 — 사람들이 <b>서로의 재산을 침해하지 않고</b>, <b>강제 없이 거래하며</b>, <b>일부를 저축해 도구를 만들기 시작하면</b>, 그 사회는 아무도 지시하지 않아도 자본주의적으로 조직됩니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-2. 설계된 질서와 자생적 질서</caption>
+          <thead>
+            <tr><th style="width:22%">항목</th><th style="width:32%">설계된 체제</th><th>자본주의</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>기원</td><td>문서와 설계자가 있음</td><td><b>없음</b> — 누구도 발명하지 않음</td></tr>
+            <tr><td>실행에 필요한 것</td><td>계획을 관철할 <b>권력</b></td><td>강제의 <b>부재</b></td></tr>
+            <tr><td>유지 방법</td><td>지속적 집행</td><td>재산권 보호 외에는 특별한 조치 불필요</td></tr>
+            <tr><td>같은 논리의 사례</td><td>—</td><td>화폐(10강), 언어, <i>나는 연필</i>의 조율(9강)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">"디폴트 상태"라는 표현의 뜻</span>
+        자본주의는 <b>강제를 걷어냈을 때 남는 것</b>입니다. 이것은 자본주의가 항상 좋다는 주장이 아니라, <b>무엇을 설명해야 하는지</b>에 대한 주장입니다. 사람들이 자발적으로 거래하고 저축하는 것은 설명이 필요 없고, 그것을 <b>막는 쪽</b>이 설명을 요구받는다는 것입니다.
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">공정하게 짚을 점</span>
+        "강제 없는 사회가 역사적으로 존재한 적이 있는가"라는 반론이 가능합니다. 현실의 모든 시장은 법·화폐·국방 같은 제도 위에 서 있고, 그 제도는 대개 강제력을 동반합니다. 강의의 논지는 <b>순수한 무강제 상태가 실재했다</b>는 것이 아니라, 강제가 <b>줄어드는 방향</b>으로 갈수록 자본주의적 관계가 두꺼워진다는 <b>경향에 대한 명제</b>로 읽는 것이 정확합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">12.2</span>우회생산 — 자본주의의 엔진</h2>
+      <p class="lead">Roundabout production: Böhm-Bawerk's engine</p>
+      <p>6강에서 배운 <b>생산구조의 연장</b>이 여기서 뵘바베르크의 용어로 다시 등장합니다. <b>우회생산(roundabout production)</b>이란 목표에 직접 달려들지 않고 <b>먼 길을 돌아</b> 더 큰 산출에 도달하는 방식입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-3. 직접 생산과 우회 생산</caption>
+          <thead>
+            <tr><th style="width:22%">방식</th><th style="width:28%">경로</th><th style="width:20%">첫 산출까지</th><th>이후 생산성</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>직접</td><td>맨손으로 즉시 잡는다</td><td>짧음</td><td>낮음, 계속 낮음</td></tr>
+            <tr><td><b>우회</b></td><td>먼저 도구를 만들고, 그 도구로 잡는다</td><td><b>김</b></td><td><b>훨씬 높음</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>우회의 정도가 깊어질수록 산출은 커지지만, <b>버텨야 하는 기간</b>도 길어집니다. 그리고 그 기간을 버티게 하는 유일한 것이 <b>저축</b>입니다.</p>
+
+      <div class="callout">
+        <span class="lbl">부의 축적 순환</span>
+        <b>저축 → 우회생산(자본재) → 노동생산성 상승 → 한계수입생산(MRP) 상승 → 실질임금 상승 → 잉여 증가 → 더 많은 저축</b><br><br>
+        자본주의 사회가 부유해지는 이유는 이 순환이 <b>반복해서 돌기</b> 때문입니다. 착취로는 이 순환을 만들 수 없습니다 — 뺏는 것은 축적된 것을 옮길 뿐 새로 만들지 않고, 오히려 다음 회전을 멈춥니다(9강 강압의 진짜 비용).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">12.3</span>이윤과 손실 — 시장의 신경계</h2>
+      <p class="lead">Profit and loss as the nervous system of the economy</p>
+      <p>11강에서 가격이 <b>정보이자 유인</b>이라고 배웠습니다. 이윤과 손실은 그 정보가 <b>기업가에게 도달한 결과</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-4. 이윤과 손실이 전달하는 메시지</caption>
+          <thead>
+            <tr><th style="width:16%">신호</th><th style="width:34%">의미</th><th>따라오는 결과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>이윤</b></td>
+              <td>투입한 자원의 가치보다 <b>더 가치 있는 것</b>을 만들어냈다 — 소비자가 그렇게 판정했다</td>
+              <td>그 기업가에게 <b>더 많은 자원을 맡긴다</b></td>
+            </tr>
+            <tr>
+              <td><b>손실</b></td>
+              <td>투입한 자원을 <b>덜 가치 있는 것</b>으로 바꿨다 — 자원을 파괴했다</td>
+              <td>그 기업가에게서 <b>자원을 회수한다</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">손실이 더 중요하다</span>
+        직관과 달리 자본주의를 작동시키는 것은 이윤보다 <b>손실</b>입니다. 이윤은 "잘하고 있다"고 알려줄 뿐이지만, 손실은 <b>잘못된 곳에 묶인 자원을 강제로 풀어냅니다.</b> 손실이 없으면 실패한 배분이 영원히 유지되고, 자원이 계속 낭비되면서도 아무도 그것을 알아채지 못합니다. 7강의 "혁신은 시장이 판정한다"와 11강의 "시장은 틀린 답을 걸러내는 절차"가 여기서 하나로 만납니다.
+      </div>
+
+      <p>계획경제의 문제는 계획자가 무능해서가 아니라, <b>이 신호가 존재하지 않는다</b>는 것입니다(11강 계산 논쟁). 손실을 낼 수 없는 조직은 자기가 자원을 파괴하고 있다는 사실을 알 방법이 없습니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">같은 문제가 시장 안에서도 생긴다</span>
+        손실이 제도적으로 차단되면 — 구제금융, 독점적 보호, 손실을 사회가 떠안는 구조 — 시장 안에 있으면서도 계획경제와 <b>같은 병</b>에 걸립니다. 그래서 이 논지는 "정부 대 시장"의 문제이기 이전에 <b>손실이 실제로 작동하는가</b>의 문제입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">12.4</span>창조적 파괴와 경쟁</h2>
+      <p class="lead">Creative destruction: Schumpeter's insight</p>
+      <p>슘페터가 이름 붙인 <b>창조적 파괴(creative destruction)</b>는 자본주의의 불안정성이 결함이 아니라 <b>핵심 기능</b>이라는 통찰입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-5. 창조적 파괴의 두 얼굴</caption>
+          <thead>
+            <tr><th style="width:20%">관점</th><th style="width:32%">보이는 것</th><th>실제로 일어나는 것</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>도태되는 기업</b></td>
+              <td>파산, 해고, 공장 폐쇄</td>
+              <td>그 자원이 <b>더 가치 있는 용도로 풀려남</b></td>
+            </tr>
+            <tr>
+              <td><b>사회 전체</b></td>
+              <td>혼란과 불안정</td>
+              <td>정체가 방지되고 <b>혁신이 계속됨</b></td>
+            </tr>
+            <tr>
+              <td><b>소비자</b></td>
+              <td>—</td>
+              <td>더 좋고 싼 것을 얻음 — 이 과정의 <b>판정자이자 수혜자</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>경쟁의 진짜 의미</h3>
+      <p>일상어에서 경쟁은 "이기고 지는 싸움"으로 이해됩니다. 시장에서 경쟁은 다릅니다.</p>
+      <p class="quote">시장의 경쟁은 <b>누가 소비자를 더 잘 섬기는지를 겨루는 것</b>이며, 그 승부의 심판은 경쟁자가 아니라 <b>소비자</b>다.</p>
+      <p>그래서 시장 경쟁은 9강의 분류에서 <b>강압이 아니라 합의</b> 쪽에 속합니다. 경쟁에서 진 기업은 빼앗긴 것이 아니라, 소비자가 다른 쪽을 선택한 것뿐입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">전환 비용은 여기서도 실재한다</span>
+        7강(러다이트)과 9강(무역)에서 반복된 지점이 여기서도 그대로입니다. 창조적 파괴의 <b>총량 효과</b>가 긍정적이라는 것과, 그 과정에서 <b>특정 개인이 실제 고통을 겪는다</b>는 것은 서로 모순되지 않습니다. 이 강좌는 총량을 논증하고 개인의 조정 문제는 상대적으로 짧게 다루므로, 두 층위를 구분해 읽는 것이 좋습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">12.5</span>자본주의와 정실 자본주의</h2>
+      <p class="lead">Capitalism vs. cronyism</p>
+      <p>자본주의 비판에서 가장 자주 거론되는 현상들이 있습니다 — 정경유착, 규제를 통한 경쟁 차단, 로비, 대마불사 구제. 강의는 <b>이것들이 자본주의가 아니라 그 반대편</b>이라고 주장합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-6. 세 가지 질서의 구분</caption>
+          <thead>
+            <tr><th style="width:20%">항목</th><th style="width:26%">자본주의</th><th style="width:26%">정실 자본주의 · 중상주의</th><th>사회주의</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>재산권</td><td>사적 소유</td><td>사적 소유 <b>형식은 유지</b></td><td>국가 소유</td></tr>
+            <tr><td>이익의 원천</td><td>소비자를 잘 섬김</td><td><b>권력에 가까움</b></td><td>계획 목표 달성</td></tr>
+            <tr><td>손실</td><td>소유자가 감당</td><td><b>사회가 떠안음</b></td><td>존재하지 않음</td></tr>
+            <tr><td>진입</td><td>자유</td><td><b>규제로 차단</b></td><td>계획으로 결정</td></tr>
+            <tr><td>소비자 주권</td><td>작동</td><td><b>무력화</b></td><td>없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">핵심 구분선</span>
+        가운데 열이 겉보기에 자본주의처럼 보이는 이유는 <b>사적 소유의 형식이 남아 있기</b> 때문입니다. 그러나 결정적인 두 요소가 빠져 있습니다 — <b>자유로운 진입</b>과 <b>손실의 실재</b>. 이 둘이 없으면 11강의 소비자 주권이 무너지고, 자본가는 소비자가 아니라 <b>권력의 판정</b>을 받게 됩니다. 즉 정실 자본주의는 자본주의의 타락한 형태가 아니라 <b>다른 종류의 질서</b>입니다.
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">이 구분의 어려움</span>
+        이 구분은 이론적으로는 선명하지만 실무적으로는 어렵습니다. 어떤 규제가 안전을 위한 것인지 진입 차단을 위한 것인지, 어떤 지원이 공익을 위한 것인지 특혜인지를 가르는 명확한 기준이 없기 때문입니다. 또한 "그건 진짜 자본주의가 아니다"라는 논법은 <b>어떤 실패도 정의상 배제해버리는</b> 방식으로 남용될 수 있습니다. 이 구분을 쓸 때는 <b>구체적으로 진입이 막혔는가, 손실이 전가되었는가</b>라는 검증 가능한 질문으로 환원하는 것이 안전합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">12.6</span>경제적 자유와 생활수준</h2>
+      <p class="lead">The historical pattern</p>
+      <p>강의는 사유재산과 자유로운 교환이 넓게 보장된 사회일수록 장기적으로 생활수준이 높아져 왔다는 역사적 패턴을 지적합니다. 그리고 이것이 우연이 아니라 <b>앞 절들의 메커니즘이 함께 작동한 결과</b>라고 봅니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-7. 부를 만드는 연쇄와 그것을 끊는 지점</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:34%">작동</th><th>끊기는 경우</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>재산이 보호됨</td><td>몰수·인플레이션이 있으면 여기서 끊김</td></tr>
+            <tr><td>②</td><td>시간선호가 낮아져 저축이 생김</td><td>미래가 불안하면 끊김</td></tr>
+            <tr><td>③</td><td>저축이 우회생산에 투입됨</td><td>신용 배분이 왜곡되면 잘못된 곳으로 감(14강)</td></tr>
+            <tr><td>④</td><td>가격이 어느 배분이 나은지 알려줌</td><td>가격 통제·화폐 왜곡이 있으면 끊김(15강)</td></tr>
+            <tr><td>⑤</td><td>손실이 틀린 배분을 걷어냄</td><td>구제·특혜가 있으면 끊김</td></tr>
+            <tr><td>⑥</td><td>생산성·임금·생활수준 상승</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">상관관계에 대한 경계</span>
+        1강의 방법론이 여기서도 적용됩니다. 경제적 자유 지수와 소득의 상관관계는 뚜렷하지만, <b>상관관계는 그 자체로 인과를 증명하지 않습니다.</b> 부유해진 나라가 자유를 감당할 여유가 생긴 것일 수도 있고, 제3의 요인(법치의 역사, 지리, 인적 자본)이 둘 다를 낳았을 수도 있습니다. 이 강좌의 논증에 힘을 주는 것은 통계가 아니라 <b>표 12-7이 보여주는 인과 사슬의 구체성</b>입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">12.7</span>정리 — 12강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 12</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-8. 12강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>자본주의는 설계되지 않았다</td><td>강제를 걷어냈을 때 남는 질서</td><td>16강 폭력 · 18강 문명</td></tr>
+            <tr><td>우회생산이 엔진이다</td><td>저축 → 자본 → 생산성 → 임금 → 저축</td><td>13강 시간선호</td></tr>
+            <tr><td>손실이 이윤보다 중요하다</td><td>잘못된 곳에 묶인 자원을 풀어냄</td><td><b>14 · 15강의 핵심 논거</b></td></tr>
+            <tr><td>창조적 파괴는 기능이다</td><td>불안정성이 정체를 막는다</td><td>7강 기술의 확장</td></tr>
+            <tr><td>정실 자본주의는 다른 질서다</td><td>진입 자유와 손실의 실재가 구분선</td><td>15강 · 17강</td></tr>
+            <tr><td>부의 연쇄는 여러 지점에서 끊긴다</td><td>재산권 · 저축 · 신용 · 가격 · 손실</td><td><b>13~18강 전체의 지도</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        여기서 강좌의 후반부가 시작됩니다. 12강까지가 <b>제대로 작동할 때</b>의 그림이라면, 13강부터는 <b>무엇이 그것을 망가뜨리는가</b>를 다룹니다. 13강 <b>시간선호</b>는 표 12-7의 ②번 고리를 정면으로 파고듭니다 — 저축을 결정하는 것이 무엇이며, 그것이 왜 개인의 성향이 아니라 <b>제도의 산물</b>인가.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>자본주의란 무엇인가</h2>
@@ -85,26 +286,26 @@
 
     <div class="card">
       <h2><span class="num">2</span>자본축적과 우회생산</h2>
-      <p class="lead">Roundabout production and capital accumulation (Böhm-Bawerk)</p>
+      <p class="lead">Roundabout production and capital accumulation</p>
       <p>자본주의의 엔진은 <b>저축 → 투자 → 더 생산적인 우회생산 구조</b>로 이어지는 순환입니다. 즉시 소비를 일부 포기하고 미래를 위해 도구·기계·인프라(자본재, 6강)를 쌓으면, 나중에는 이전보다 훨씬 많은 산출을 얻을 수 있습니다. 이런 자본축적이 누적되면서 노동생산성이 오르고, 그 결과가 실질임금 상승과 생활수준 향상으로 이어집니다. 자본주의 사회가 부유해지는 이유는 착취가 아니라, 이 축적 과정이 반복되기 때문이라는 것이 강의의 논지입니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">3</span>이윤과 손실: 시장의 신호 체계</h2>
-      <p class="lead">Profit and loss as the market's feedback mechanism (Mises)</p>
+      <p class="lead">Profit and loss as the market's feedback mechanism</p>
       <p>자본주의에서 <b>이윤</b>은 기업가가 자원을 소비자가 원하는 방향으로 잘 배분했다는 신호이고, <b>손실</b>은 자원을 잘못 배분했다는 신호입니다. 미제스는 이를 "이윤과 손실의 체계"라 불렀는데, 이 체계가 있기 때문에 자원이 계속해서 더 가치 있는 용도로 재배치됩니다. 국가가 계획하는 경제에는 이런 손실 신호가 없거나 왜곡되기 때문에, 자원이 비효율적인 곳에 계속 묶여 있게 됩니다(경제계산 문제, 미제스·하이에크).</p>
     </div>
 
     <div class="card">
       <h2><span class="num">4</span>창조적 파괴와 경쟁</h2>
-      <p class="lead">Creative destruction and competition (Schumpeter)</p>
+      <p class="lead">Creative destruction and competition</p>
       <p>자본주의 시장에서 경쟁은 기존 기업을 끊임없이 위협합니다. 슘페터가 말한 <b>창조적 파괴</b>처럼, 더 나은 제품·기술·조직 방식이 등장하면 낡은 생산방식은 도태됩니다. 이 과정은 개별 기업 입장에서는 고통스럽지만, 사회 전체로 보면 자원이 계속 더 생산적인 곳으로 흘러가게 만드는 메커니즘입니다. 강의는 이 "불안정성"이 자본주의의 결함이 아니라, 정체를 막고 혁신을 유지하는 핵심 기능이라고 설명합니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">5</span>자본주의에 대한 흔한 오해</h2>
       <p class="lead">Capitalism vs. cronyism/mercantilism</p>
-      <p>강의는 자본주의를 비판할 때 흔히 겨냥되는 대상 — 정경유착, 독점적 특혜, 로비를 통한 규제 포획 — 이 실은 <b>중상주의(mercantilism)나 정실 자본주의(crony capitalism)</b>이지 자유로운 자발적 교환 체제로서의 자본주의가 아니라고 구분합니다. 국가 권력을 이용해 경쟁을 막고 특정 세력에 특혜를 주는 것은 자발적 교환의 논리와 정반대이며, 오히려 자본주의가 약속하는 소비자 주권(11강)을 무너뜨리는 행위라는 것입니다.</p>
+      <p>강의는 자본주의를 비판할 때 흔히 겨냥되는 대상 — 정경유착, 독점적 특혜, 로비를 통한 규제 포획 — 이 실은 <b>중상주의나 정실 자본주의</b>이지 자유로운 자발적 교환 체제로서의 자본주의가 아니라고 구분합니다. 국가 권력을 이용해 경쟁을 막고 특정 세력에 특혜를 주는 것은 자발적 교환의 논리와 정반대이며, 오히려 자본주의가 약속하는 소비자 주권(11강)을 무너뜨리는 행위라는 것입니다.</p>
     </div>
 
     <div class="card">
@@ -117,14 +318,38 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">자본주의 (Capitalism)</div><div class="d">사유재산과 자발적 교환, 자본축적이 결합되어 나타나는 사회 질서. 특정인이 설계한 체제가 아니라 강제를 배제했을 때 남는 결과.</div></div>
-        <div class="term"><div class="t">우회생산 (Roundabout Production)</div><div class="d">즉시 소비 대신 도구·자본재를 먼저 만들어 나중에 더 큰 산출을 얻는 생산 방식(뵘바베르크).</div></div>
-        <div class="term"><div class="t">이윤과 손실 체계 (Profit-and-Loss System)</div><div class="d">이윤은 올바른 자원 배분, 손실은 잘못된 자원 배분의 신호로 작동하는 시장의 피드백 메커니즘.</div></div>
-        <div class="term"><div class="t">창조적 파괴 (Creative Destruction)</div><div class="d">더 나은 혁신이 낡은 생산방식을 대체하며 경제를 계속 갱신시키는 슘페터의 개념.</div></div>
-        <div class="term"><div class="t">정실 자본주의 (Crony Capitalism)</div><div class="d">국가 권력을 이용해 경쟁을 막고 특정 세력에 특혜를 주는 체제. 자유시장 자본주의와 구분됨.</div></div>
-        <div class="term"><div class="t">경제계산 문제 (Economic Calculation Problem)</div><div class="d">가격·이윤·손실 신호가 없는 계획경제에서는 자원을 효율적으로 배분할 방법이 없다는 미제스·하이에크의 논증.</div></div>
+        <div class="term"><div class="t">자본주의 (Capitalism)</div><div class="d">사유재산·자발적 교환·자본축적·가격·이윤과 손실이 함께 작동하는 상태의 이름. 설계된 체제가 아니라 강제를 걷어냈을 때 남는 질서.</div></div>
+        <div class="term"><div class="t">자생적 질서 (Spontaneous Order)</div><div class="d">아무도 설계하지 않았는데 생겨나는 질서. 화폐·언어·가격 체계가 대표적 사례.</div></div>
+        <div class="term"><div class="t">우회생산 (Roundabout Production)</div><div class="d">목표에 직접 달려들지 않고 먼저 도구를 만들어 더 큰 산출에 도달하는 방식. 첫 산출까지는 길고 이후 생산성은 훨씬 높다.</div></div>
+        <div class="term"><div class="t">부의 축적 순환</div><div class="d">저축 → 우회생산 → 생산성 상승 → MRP 상승 → 실질임금 상승 → 잉여 증가 → 더 많은 저축.</div></div>
+        <div class="term"><div class="t">이윤 (Profit)</div><div class="d">투입한 자원보다 더 가치 있는 것을 만들어냈다는 소비자의 판정. 그 기업가에게 더 많은 자원을 맡기는 신호.</div></div>
+        <div class="term"><div class="t">손실 (Loss)</div><div class="d">자원을 덜 가치 있는 것으로 바꿨다는 신호. 잘못된 곳에 묶인 자원을 강제로 풀어내므로 이윤보다 중요하다.</div></div>
+        <div class="term"><div class="t">손실의 차단</div><div class="d">구제금융·독점 보호 등으로 손실이 발생하지 않게 되는 것. 시장 안에 있으면서 계획경제와 같은 병에 걸리게 만든다.</div></div>
+        <div class="term"><div class="t">창조적 파괴 (Creative Destruction)</div><div class="d">더 나은 혁신이 낡은 생산방식을 대체하며 자원을 풀어내는 과정. 불안정성이 결함이 아니라 기능이다.</div></div>
+        <div class="term"><div class="t">시장 경쟁 (Competition)</div><div class="d">누가 소비자를 더 잘 섬기는지를 겨루는 것. 심판은 경쟁자가 아니라 소비자이며, 진 쪽은 빼앗긴 것이 아니다.</div></div>
+        <div class="term"><div class="t">정실 자본주의 (Crony Capitalism)</div><div class="d">사적 소유의 형식은 남아 있으나 <b>자유로운 진입</b>과 <b>손실의 실재</b>가 빠진 질서. 이익의 원천이 소비자가 아니라 권력이다.</div></div>
+        <div class="term"><div class="t">중상주의 (Mercantilism)</div><div class="d">국가가 특정 상인·산업에 특권을 부여해 경쟁을 제한하는 체제. 정실 자본주의의 역사적 원형.</div></div>
+        <div class="term"><div class="t">경제계산 문제</div><div class="d">가격·이윤·손실 신호가 없으면 자원을 효율적으로 배분할 방법이 없다는 미제스·하이에크의 논증(11강).</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 12-9. 12강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>오이겐 폰 뵘바베르크</b><br>(Eugen von Böhm-Bawerk)</td><td>오스트리아학파 1세대</td><td><b>우회생산</b> 개념의 제창자. 자본이 왜 생산성을 높이는지에 대한 고전적 설명.</td></tr>
+            <tr><td><b>루트비히 폰 미제스</b><br>(Ludwig von Mises)</td><td>오스트리아학파 2세대</td><td><b>이윤과 손실의 체계</b>를 시장의 피드백 메커니즘으로 정식화. 계산 논쟁의 제기자.</td></tr>
+            <tr><td><b>요제프 슘페터</b><br>(Joseph Schumpeter)</td><td>오스트리아 출신 경제학자</td><td><b>창조적 파괴</b> 개념. 자본주의의 불안정성을 결함이 아닌 기능으로 재해석.</td></tr>
+            <tr><td><b>프리드리히 하이에크</b><br>(F. A. Hayek)</td><td>오스트리아학파 3세대</td><td>자생적 질서와 분산된 지식. "설계되지 않은 질서"라는 12강 논지의 이론적 배경.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -133,11 +358,81 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 강의가 자본주의를 "설계된 체제"가 아니라고 보는 이유는?</summary><div class="a"><b>정답:</b> 사유재산과 자발적 교환, 자본축적이 강제 없이 자연스럽게 결합될 때 나타나는 결과물이기 때문에, 누군가 발명한 이념이라기보다 강제를 배제했을 때 남는 디폴트 상태에 가깝다는 것.</div></details>
-      <details class="q"><summary>Q2. 우회생산이 생활수준을 높이는 원리는?</summary><div class="a"><b>정답:</b> 즉시 소비를 일부 포기해 자본재를 먼저 축적하면, 이후 생산성이 크게 높아져 더 많은 산출과 실질임금 상승으로 이어진다.</div></details>
-      <details class="q"><summary>Q3. 미제스가 말한 "이윤과 손실의 체계"가 하는 역할은?</summary><div class="a"><b>정답:</b> 이윤은 자원이 소비자가 원하는 방향으로 잘 배분됐다는 신호, 손실은 잘못 배분됐다는 신호로 작동해 자원이 계속 더 가치 있는 용도로 재배치되게 한다.</div></details>
-      <details class="q"><summary>Q4. 창조적 파괴가 개별 기업에는 고통스러워도 사회 전체에는 유익하다고 보는 이유는?</summary><div class="a"><b>정답:</b> 낡은 생산방식이 도태되는 대신 자원이 계속 더 생산적인 곳으로 재배치되어 혁신과 성장이 유지되기 때문.</div></details>
-      <details class="q"><summary>Q5. 강의가 자본주의와 정실 자본주의(crony capitalism)를 구분하는 이유는?</summary><div class="a"><b>정답:</b> 정경유착·특혜·규제 포획은 국가 권력으로 경쟁을 막는 것으로, 자발적 교환이라는 자본주의의 핵심 논리와 정반대이기 때문.</div></details>
+
+      <details class="q">
+        <summary>Q1. 자본주의를 이루는 다섯 요소와 각각의 출처는?</summary>
+        <div class="a"><b>정답:</b> ① <b>사유재산</b>(5강) ② <b>자발적 교환</b>(9·11강) ③ <b>자본 축적</b>(6강) ④ <b>가격과 경제계산</b>(10·11강) ⑤ <b>이윤과 손실</b>(11강). 자본주의란 이 다섯이 <b>함께 작동하고 있는 상태</b>에 붙은 이름이며, 이념이나 정책 묶음이 아니다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 자본주의가 "설계된 체제가 아니다"라는 주장의 근거는?</summary>
+        <div class="a"><b>정답:</b> 사회주의·중상주의·계획경제에는 저자와 설계 문서가 있고 실행에 권력이 필요하지만, 자본주의에는 그런 것이 없다. 사람들이 서로의 재산을 침해하지 않고 강제 없이 거래하며 일부를 저축해 도구를 만들기 시작하면, 아무도 지시하지 않아도 그 사회는 자본주의적으로 조직된다. 화폐(10강)나 언어와 같은 <b>자생적 질서</b>다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. "디폴트 상태"라는 표현이 실제로 주장하는 바는?</summary>
+        <div class="a"><b>정답:</b> 자본주의가 항상 좋다는 주장이 아니라 <b>무엇을 설명해야 하는지</b>에 대한 주장이다. 사람들이 자발적으로 거래하고 저축하는 것은 설명이 필요 없고, 그것을 <b>막는 쪽</b>이 설명을 요구받는다는 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. "강제 없는 사회가 존재한 적이 있는가"라는 반론에 어떻게 답해야 하는가?</summary>
+        <div class="a"><b>정답:</b> 현실의 모든 시장은 법·화폐·국방 같은 제도 위에 서 있고 그 제도는 대개 강제력을 동반하므로, 순수한 무강제 상태가 실재했다고 주장하기는 어렵다. 강의의 논지는 그런 상태가 존재했다는 것이 아니라, 강제가 <b>줄어드는 방향</b>으로 갈수록 자본주의적 관계가 두꺼워진다는 <b>경향에 대한 명제</b>로 읽는 것이 정확하다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 우회생산이란? 직접 생산과 비교해 무엇이 늘고 무엇이 줄어드는가?</summary>
+        <div class="a"><b>정답:</b> 목표에 직접 달려들지 않고 <b>먼저 도구를 만들어</b> 그 도구로 산출에 도달하는 방식이다. 첫 산출까지 걸리는 시간은 <b>길어지고</b>, 이후의 생산성은 <b>훨씬 높아진다</b>. 우회가 깊어질수록 산출은 커지지만 버텨야 할 기간도 길어지며, 그 기간을 버티게 하는 유일한 것이 <b>저축</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 부의 축적 순환을 순서대로 서술하라. 착취로는 왜 이 순환을 만들 수 없는가?</summary>
+        <div class="a"><b>정답:</b> 저축 → 우회생산(자본재) → 노동생산성 상승 → MRP 상승 → 실질임금 상승 → 잉여 증가 → 더 많은 저축. 착취는 이미 축적된 것을 <b>옮길 뿐 새로 만들지 않으며</b>, 오히려 뺏길 것을 알게 되어 다음 회전을 멈추게 한다(9강 강압의 진짜 비용).</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 이윤과 손실은 각각 무엇을 의미하며 어떤 결과를 낳는가?</summary>
+        <div class="a"><b>정답:</b> <b>이윤</b>은 투입한 자원의 가치보다 더 가치 있는 것을 만들어냈다는 소비자의 판정이며, 그 기업가에게 더 많은 자원을 맡기는 결과를 낳는다. <b>손실</b>은 투입 자원을 덜 가치 있는 것으로 바꿨다는 신호이며, 그 기업가에게서 자원을 회수하는 결과를 낳는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 왜 이윤보다 손실이 더 중요한가?</summary>
+        <div class="a"><b>정답:</b> 이윤은 "잘하고 있다"고 알려줄 뿐이지만, 손실은 <b>잘못된 곳에 묶인 자원을 강제로 풀어낸다.</b> 손실이 없으면 실패한 배분이 영원히 유지되고, 자원이 계속 낭비되면서도 아무도 알아채지 못한다. 7강의 "혁신은 시장이 판정한다"와 11강의 "시장은 틀린 답을 걸러내는 절차"가 여기서 만난다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 손실 신호가 시장 안에서도 차단될 수 있는가?</summary>
+        <div class="a"><b>정답:</b> 있다. 구제금융, 독점적 보호, 손실을 사회가 떠안는 구조가 그것이다. 그런 조직은 시장 안에 있으면서도 계획경제와 <b>같은 병</b>에 걸린다 — 자기가 자원을 파괴하고 있다는 사실을 알 방법이 없다. 그래서 이 논지는 "정부 대 시장"의 문제이기 이전에 <b>손실이 실제로 작동하는가</b>의 문제다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 창조적 파괴를 세 관점에서 서술하라.</summary>
+        <div class="a"><b>정답:</b> ① <b>도태되는 기업</b> — 파산·해고로 보이지만 실제로는 그 자원이 더 가치 있는 용도로 <b>풀려나는</b> 것이다. ② <b>사회 전체</b> — 혼란으로 보이지만 정체가 방지되고 혁신이 계속된다. ③ <b>소비자</b> — 더 좋고 싼 것을 얻으며, 이 과정의 <b>판정자이자 수혜자</b>다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 시장의 경쟁이 일상어의 "싸움"과 다른 점은?</summary>
+        <div class="a"><b>정답:</b> 시장의 경쟁은 <b>누가 소비자를 더 잘 섬기는지를 겨루는 것</b>이며, 심판은 경쟁자가 아니라 <b>소비자</b>다. 그래서 9강의 분류에서 <b>강압이 아니라 합의</b> 쪽에 속한다 — 경쟁에서 진 기업은 빼앗긴 것이 아니라 소비자가 다른 쪽을 선택한 것뿐이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 자본주의와 정실 자본주의를 가르는 두 가지 결정적 요소는?</summary>
+        <div class="a"><b>정답:</b> <b>자유로운 진입</b>과 <b>손실의 실재</b>다. 정실 자본주의는 사적 소유의 <b>형식</b>이 남아 있어 겉보기에 자본주의처럼 보이지만, 진입이 규제로 차단되고 손실을 사회가 떠안는다. 그 결과 자본가는 소비자가 아니라 <b>권력의 판정</b>을 받게 되어 소비자 주권이 무너진다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. "그건 진짜 자본주의가 아니다"라는 논법의 위험은? 어떻게 안전하게 쓸 수 있는가?</summary>
+        <div class="a"><b>정답:</b> 이 논법은 <b>어떤 실패도 정의상 배제해버리는</b> 방식으로 남용될 수 있다. 또 어떤 규제가 안전을 위한 것인지 진입 차단을 위한 것인지 가르는 명확한 기준도 없다. 안전하게 쓰려면 <b>구체적으로 진입이 막혔는가, 손실이 전가되었는가</b>라는 검증 가능한 질문으로 환원해야 한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. 부를 만드는 연쇄의 여섯 단계와 각 단계가 끊기는 지점은?</summary>
+        <div class="a"><b>정답:</b> ① 재산 보호 — 몰수·인플레이션이 있으면 끊김. ② 시간선호 하락과 저축 — 미래가 불안하면 끊김. ③ 저축이 우회생산에 투입 — 신용 배분이 왜곡되면 잘못된 곳으로 감(14강). ④ 가격이 배분을 알려줌 — 가격 통제·화폐 왜곡이 있으면 끊김(15강). ⑤ 손실이 틀린 배분을 걷어냄 — 구제·특혜가 있으면 끊김. ⑥ 생산성·임금·생활수준 상승.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 경제적 자유와 소득의 상관관계를 해석할 때 주의할 점은?</summary>
+        <div class="a"><b>정답:</b> 1강의 방법론대로 <b>상관관계는 그 자체로 인과를 증명하지 않는다.</b> 부유해진 나라가 자유를 감당할 여유가 생긴 것일 수도 있고, 제3의 요인(법치의 역사·지리·인적 자본)이 둘 다를 낳았을 수도 있다. 이 강좌의 논증에 힘을 주는 것은 통계가 아니라 <b>부의 연쇄가 보여주는 인과 사슬의 구체성</b>이다.</div>
+      </details>
     </div>
   </section>
 
@@ -145,12 +440,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>"자본주의는 설계된 체제가 아니라 디폴트 상태"라는 주장에 동의하는가? 역사적으로 완전히 강제 없는 사회가 존재한 적이 있었는지 생각해보자.</li>
-        <li>정실 자본주의를 자유시장 자본주의와 구분하는 것이 실제 정책 논쟁에서 왜 어려운지, 그 경계가 모호해지는 지점은 어디인지 논의해보자.</li>
-        <li>창조적 파괴로 일자리를 잃는 사람들에 대한 사회적 안전망은 이 강의의 논리와 어떻게 양립할 수 있을까?</li>
-        <li>경제계산 문제는 계획경제 전반에 대한 비판인데, 오늘날 일부 산업(의료·교육 등)에 대한 국가 개입에도 이 논증이 그대로 적용될 수 있을까?</li>
+        <li>"자본주의는 설계된 체제가 아니라 디폴트 상태"라는 주장에 동의하는가? 현실의 모든 시장이 법·화폐·국방이라는 강제력 위에 서 있다면, "강제의 부재"라는 규정은 어디까지 유효한가?</li>
+        <li>정실 자본주의와 자유시장 자본주의를 가르는 기준으로 "진입 자유"와 "손실의 실재"를 제시했다. 이 기준을 실제 사례(금융·통신·의료 규제) 하나에 적용해보면 어느 쪽으로 판정되는가? 판정이 애매하다면 그 이유는 무엇인가?</li>
+        <li>손실이 이윤보다 중요하다면, 대규모 구제금융은 시장의 어떤 기능을 정지시키는가? 그럼에도 구제하지 않았을 때의 연쇄 붕괴 위험은 이 논리 안에서 어떻게 다뤄야 할까?</li>
+        <li>창조적 파괴로 일자리를 잃는 사람들에 대한 안전망은 이 강의의 논리와 양립할 수 있을까? 어떤 형태의 안전망이 손실 신호를 훼손하지 않으면서 전환 비용을 줄일 수 있을까?</li>
+        <li>경제계산 문제는 완전한 계획경제를 겨냥한다. 오늘날 부분적으로 국가가 개입하는 영역(의료·교육·인프라)에도 같은 논증이 그대로 적용될까? 정도의 문제인가 종류의 문제인가?</li>
+        <li>"자본주의가 부를 만든다"는 인과 주장을 검증하려면 어떤 증거가 필요할까? 1강의 방법론(데이터는 이론을 검증할 수 없다)을 따른다면, 애초에 그런 검증이 가능한가?</li>
+        <li>표 12-7의 여섯 고리 중, 오늘날 가장 취약해 보이는 고리는 어디인가? 그 판단의 근거는 무엇인가?</li>
+        <li>자신이 일하는 산업에서 "소비자가 심판인가, 권력이 심판인가"를 물어보자. 답이 명확하지 않다면 그것이 무엇을 뜻하는가?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의는 6강(자본)과 11강(시장)의 개념을 하나로 묶어 "자본주의"라는 큰 그림을 그립니다. 이어지는 13~15강(시간선호·신용·통화팽창)은 이 축적 과정이 화폐 제도에 따라 어떻게 달라지는지를 다룹니다.</p>
+      <p class="quote">💡 학습 팁: 12강은 강좌의 <b>접힘 지점</b>입니다. 여기까지가 "제대로 작동할 때"의 그림이고, 13강부터는 "무엇이 그것을 망가뜨리는가"입니다. 표 12-7의 여섯 고리를 지도 삼아 읽으면 남은 여섯 강의가 어디를 겨냥하는지 한눈에 들어옵니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        13강 <b>시간선호</b>는 부의 연쇄에서 ②번 고리를 정면으로 파고듭니다. 저축을 결정하는 것이 무엇이며, 그것이 왜 개인의 도덕적 성향이 아니라 <b>제도의 산물</b>인가 — 그리고 시간선호가 경제뿐 아니라 문화·예술·가족의 모습까지 어떻게 바꾸는가를 다룹니다.
+      </div>
     </div>
   </section>
 

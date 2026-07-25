@@ -2,103 +2,328 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 8강 에너지와 권력</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 8강 · 에너지와 권력</h1>
-    <div class="sub">에너지는 풍부하고 권력(power)은 희소하다 · 탄화수소의 가치 · 에너지와 자유</div>
+    <div class="sub">에너지와 파워의 구분 · 에너지 밀도 · 간헐성 문제 · 동력의 역사 · 에너지와 빈곤 · 동력과 자유</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 8강(<a href="https://www.youtube.com/watch?v=lVDp7CTemBc" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">8.0</span>세 번째 조각 — 무엇이 자본과 기술을 움직이는가</h2>
+      <p class="lead">The third piece: what actually moves capital and technology</p>
+      <p>6강에서 자본을, 7강에서 기술을 다뤘습니다. 그런데 아무리 훌륭한 설계도(기술)와 아무리 정교한 기계(자본)가 있어도, 그것을 <b>움직일 힘</b>이 없으면 아무 일도 일어나지 않습니다. 8강은 그 힘을 다룹니다.</p>
+      <p>이 강의는 하나의 개념 구분에서 시작해 그 구분만으로 에너지 논쟁 전체를 재해석합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-1. 8강의 논증 구조</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:34%">명제</th><th>귀결</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td><b>에너지</b>와 <b>파워</b>는 다른 것이다</td><td>희소한 것은 에너지가 아니라 파워</td></tr>
+            <tr><td>②</td><td>인간은 총량이 아니라 <b>한계</b>에서 소비한다</td><td>2강 한계효용의 재적용</td></tr>
+            <tr><td>③</td><td>탄화수소가 비싼 이유는 <b>밀도와 제어 가능성</b></td><td>"공짜 에너지"가 싸지 않은 이유</td></tr>
+            <tr><td>④</td><td>인류가 지휘하는 순간 출력이 곧 생활수준</td><td>에너지 접근성 = 빈곤의 척도</td></tr>
+            <tr><td>⑤</td><td>동력의 확대는 인간의 예속을 줄인다</td><td>7강 노예제 논지의 확장</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">8.1</span>에너지와 파워 — 이 강의의 열쇠</h2>
+      <p class="lead">Energy is abundant; power is scarce</p>
+      <p>일상어에서 두 단어는 섞여 쓰이지만, 물리학에서는 엄격히 다릅니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-2. 에너지와 파워의 차이</caption>
+          <thead>
+            <tr><th style="width:16%">개념</th><th style="width:26%">정의</th><th style="width:16%">단위</th><th>비유</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>에너지</b><br>(energy)</td>
+              <td>일을 하거나 열을 전달하는 <b>총량</b></td>
+              <td>줄(J), 칼로리</td>
+              <td>저수지에 담긴 물의 <b>양</b></td>
+            </tr>
+            <tr>
+              <td><b>파워</b><br>(power)</td>
+              <td><b>시간당</b> 에너지 — 얼마나 빨리 쓸 수 있는가</td>
+              <td>와트(W) = 줄/초</td>
+              <td>수도꼭지에서 나오는 물의 <b>세기</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>이 구분이 왜 결정적일까요? 강의의 핵심 주장이 여기서 나옵니다.</p>
+      <p class="quote">지구에 존재하는 <b>에너지</b>는 인류 소비량을 압도적으로 초과한다. 태양광, 바람, 지하의 탄화수소, 우라늄 — 어느 것도 부족하지 않다. 정작 희소한 것은 <b>원하는 시간과 장소에 필요한 만큼 뿜어낼 수 있는 능력</b>, 즉 파워다.</p>
+
+      <h3>2강 한계효용의 재적용</h3>
+      <p>이 주장은 2강의 물-다이아몬드 역설과 정확히 같은 구조입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-3. 물-다이아몬드 역설과 에너지 역설의 평행 구조</caption>
+          <thead>
+            <tr><th style="width:24%">항목</th><th style="width:32%">물 (2강)</th><th>태양 에너지 (8강)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>총량</td><td>압도적으로 많음</td><td>인류 소비량의 수백 배</td></tr>
+            <tr><td>총효용</td><td>매우 높음(생존 필수)</td><td>매우 높음</td></tr>
+            <tr><td>한계 단위의 가치</td><td>낮음 — 세차에 쓰임</td><td>낮음 — <b>필요한 순간에 없음</b></td></tr>
+            <tr><td>가격</td><td>낮음</td><td>총량이 아무리 커도 가치가 크지 않음</td></tr>
+            <tr><td>결론</td><td colspan="2"><b>총량이 아니라 한계 단위가 가치를 결정한다</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">핵심 정리</span>
+        아무도 "1년치 에너지 총량"을 소비하지 않습니다. 우리는 <b>지금 이 순간</b> 난방을, <b>지금 이 순간</b> 조명을, <b>지금 이 순간</b> 기계 구동을 원합니다. 그러므로 에너지의 경제적 가치는 <b>총량이 아니라 필요한 순간의 가용성</b>으로 결정됩니다. 사막 한복판의 무한한 햇빛은, 밤에 수술실 조명을 켜야 하는 사람에게 아무 가치가 없습니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">8.2</span>탄화수소가 값진 이유</h2>
+      <p class="lead">Why hydrocarbons remain so valuable</p>
+      <p>§8.1의 구분을 적용하면 자연스러운 질문이 나옵니다 — <b>태양광과 바람은 공짜인데, 왜 인류는 여전히 막대한 자본을 들여 석유·가스·석탄 인프라를 짓는가?</b></p>
+      <p>강의의 답은 세 가지 성질입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-4. 탄화수소의 세 가지 경제적 강점</caption>
+          <thead>
+            <tr><th style="width:22%">성질</th><th style="width:32%">내용</th><th>경제적 의미</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 에너지 밀도</b></td>
+              <td>단위 질량·부피당 담긴 에너지가 매우 큼. 석탄은 나무보다 약 1.5배, 석유·가스는 그보다 더 높음</td>
+              <td>적은 양으로 큰 일을 함 → <b>운반·저장 비용 절감</b></td>
+            </tr>
+            <tr>
+              <td><b>② 저장·운반 가능성</b></td>
+              <td>탱크·파이프·선박으로 옮기고 오래 보관 가능</td>
+              <td><b>시간과 공간을 가로질러</b> 에너지를 옮길 수 있음</td>
+            </tr>
+            <tr>
+              <td><b>③ 제어 가능성(디스패치)</b></td>
+              <td>원할 때 켜고 원할 때 끔. 필요한 만큼 출력 조절</td>
+              <td><b>파워를 마음대로 만들 수 있음</b> — 가장 결정적</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>③이 핵심입니다. 탄화수소는 사실상 <b>저장된 파워</b>입니다. 필요할 때 꺼내 쓸 수 있는 형태로 에너지가 포장되어 있는 것입니다.</p>
+
+      <h3>인류가 다루는 순간 출력의 역사</h3>
+      <p>강의가 제시하는 가장 인상적인 데이터는 <b>한 사람 또는 한 장치가 낼 수 있는 순간 출력</b>의 변천입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-5. 인류가 지휘한 순간 출력의 변천 (개략치)</caption>
+          <thead>
+            <tr><th style="width:34%">동력원</th><th style="width:24%">출력</th><th>배수 (사람 기준)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>사람 한 명</td><td>약 200 W</td><td>1배</td></tr>
+            <tr><td>말 한 마리</td><td>약 750 W</td><td>약 4배 — "마력(horsepower)"의 어원</td></tr>
+            <tr><td>18세기 대형 풍차</td><td>약 12,000 W</td><td>약 60배</td></tr>
+            <tr><td><b>현대 대형 발전기</b></td><td><b>약 4억 W</b></td><td><b>약 200만 배</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">이 표가 뜻하는 것</span>
+        인간의 근육은 200와트에서 조금도 늘지 않았습니다. 인류가 부유해진 것은 인간이 강해져서가 아니라, <b>인간이 지휘할 수 있는 외부 동력이 수백만 배로 늘었기</b> 때문입니다. 6강의 자본, 7강의 기술, 8강의 파워 — 이 셋이 함께 4강의 한계수입생산(MRP)을 끌어올렸고, 그것이 임금과 생활수준을 끌어올렸습니다. 강좌의 앞부분이 여기서 하나로 모입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">8.3</span>간헐성 문제 — 왜 재생에너지 단독으로는 부족한가</h2>
+      <p class="lead">The intermittency problem</p>
+      <p>전력망에는 다른 어떤 시장에도 없는 요건이 있습니다. <b>수요와 공급이 매 순간 정확히 일치해야 한다</b>는 것입니다. 부족하면 정전이고, 남아도 망이 불안정해집니다. 그리고 망은 언제든 <b>최대부하(peak load)</b>를 감당할 수 있어야 합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-6. 디스패치 가능 발전 vs 간헐적 발전</caption>
+          <thead>
+            <tr><th style="width:24%">항목</th><th style="width:30%">화석연료 · 원자력 · 수력</th><th>태양광 · 풍력</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>출력 제어</td><td>가능 — 필요할 때 올리고 내림</td><td><b>불가능</b> — 날씨가 정함</td></tr>
+            <tr><td>야간·무풍 시</td><td>정상 가동</td><td><b>출력 0에 가까움</b></td></tr>
+            <tr><td>최대부하 대응</td><td>단독으로 가능</td><td><b>단독으로 불가능</b></td></tr>
+            <tr><td>필요한 추가 설비</td><td>없음</td><td>백업 발전 또는 대규모 저장</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>여기서 강의의 경제적 논점이 나옵니다. 태양광·풍력을 지어도 <b>백업 발전 설비를 없앨 수 없습니다.</b> 즉 사회는 발전 설비를 <b>두 벌</b> 갖게 되고, 그 중복 비용이 전체 시스템 비용에 들어갑니다. 강의는 이 때문에 재생에너지 인프라가 보조금 없이는 경제성을 갖기 어렵다고 봅니다.</p>
+
+      <h3>배터리로 해결할 수 있는가</h3>
+      <p>자연스러운 대안은 저장입니다. 그런데 여기서 <b>에너지 밀도</b>가 다시 등장합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-7. 저장 매체의 에너지 밀도 비교 (개략치)</caption>
+          <thead>
+            <tr><th style="width:34%">매체</th><th style="width:26%">질량당 에너지</th><th>상대 비교</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>석유</td><td>약 44 MJ/kg</td><td>기준</td></tr>
+            <tr><td><b>리튬이온 배터리</b></td><td><b>약 0.5 MJ/kg</b></td><td><b>약 1/90 수준</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>같은 에너지를 담으려면 배터리는 훨씬 무겁고 부피가 큽니다. 게다가 배터리는 에너지를 <b>담을 뿐 만들지 않으며</b>, 자체 수명과 손실이 있습니다. 강의는 이 격차 때문에 배터리가 그리드 규모의 간헐성 해법이 되기 어렵다고 봅니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">이 부분은 논쟁적이라는 점을 알아둘 것</span>
+        간헐성과 밀도 격차는 물리적 사실이지만, <b>그것이 재생에너지의 경제성을 영구히 배제하는가</b>는 다른 문제입니다. 배터리 밀도와 비용은 계속 개선되고 있고, 양수발전·계통 연계·수요 반응 등 저장 이외의 보완 수단도 있습니다. 또한 이 강의는 탄화수소의 <b>외부 비용</b>(배출·환경)을 계산에 넣지 않습니다. 강의의 논지를 "물리적 제약은 실재한다"까지로 받아들이되, "따라서 대안은 없다"는 결론은 별도로 검토하는 것이 합리적입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">8.4</span>에너지 접근성과 빈곤</h2>
+      <p class="lead">Energy access and living standards</p>
+      <p>현대 생활을 정의하는 것들의 목록을 만들어 보면, 거의 전부가 <b>대량의 파워</b>를 전제로 합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-8. 파워 없이는 존재할 수 없는 것들</caption>
+          <thead>
+            <tr><th style="width:24%">영역</th><th style="width:32%">파워가 하는 일</th><th>없을 때</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>상하수도</td><td>정수, 가압 급수, 하수 처리</td><td>수인성 질병, 높은 영아 사망률</td></tr>
+            <tr><td>냉장·냉동</td><td>식품 보존</td><td>식중독, 식량 손실, 영양 부족</td></tr>
+            <tr><td>난방·냉방</td><td>실내 온도 유지</td><td>혹한·혹서기 사망 급증</td></tr>
+            <tr><td>조명</td><td>야간 활동 가능</td><td>노동·학습 시간 급감</td></tr>
+            <tr><td>의료</td><td>수술 장비, 영상 진단, 멸균, 백신 냉장</td><td>현대 의료 자체가 성립 불가</td></tr>
+            <tr><td>운송</td><td>사람과 물자의 이동</td><td>기근의 국지화, 시장의 협소화</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>강의는 이 목록을 근거로 <b>인당 에너지 소비량이 낮은 나라일수록 극빈층 비율이 높다</b>는 뚜렷한 경향을 지적하며, "에너지 접근성 부족이 곧 빈곤"이라는 등식을 제시합니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">인과의 방향에 주의</span>
+        이 상관관계는 뚜렷하지만, 방향은 <b>양방향</b>일 가능성이 큽니다. 에너지가 있어서 부유해지기도 하고, 부유해서 에너지를 살 수 있기도 합니다. 1강에서 배운 방법론이 여기서도 적용됩니다 — <b>상관관계는 그 자체로 인과를 증명하지 않습니다.</b> 강의의 논증이 힘을 갖는 것은 통계 때문이 아니라, 표 8-8이 보여주는 <b>인과적 연결의 구체성</b> 때문입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">8.5</span>동력과 인간의 예속</h2>
+      <p class="lead">Power, freedom, and human bondage</p>
+      <p>7강에서 자본 축적이 강제 노동을 비경제적으로 만든다는 논지를 배웠습니다. 8강은 여기에 <b>정량적 논거</b>를 더합니다.</p>
+
+      <h3>노예제의 한계 계산</h3>
+      <p>산업화 이전의 세계에서, 한 사람이 쓸 수 있는 동력은 자기 근육(약 200W)과 가축이 전부였습니다. 이 조건에서 노예 한 명을 더 확보하는 것은 <b>가용 동력을 거의 두 배로 늘리는 일</b>이었습니다.</p>
+      <p>기계가 수백 명분의 동력을 대신하는 세계에서는 계산이 완전히 달라집니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-9. 노예 한 명을 추가할 때의 한계 동력 증가분</caption>
+          <thead>
+            <tr><th style="width:30%">상황</th><th style="width:26%">기존 가용 동력</th><th>한 명 추가 시 증가율</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>산업화 이전 (본인 근육만)</td><td>약 200 W</td><td><b>약 +100%</b> — 매우 큼</td></tr>
+            <tr><td>가축 몇 마리를 보유</td><td>수천 W</td><td>수 % — 이미 작아짐</td></tr>
+            <tr><td><b>현대 기계를 보유</b></td><td>수십만~수억 W</td><td><b>거의 0%</b> — 무의미</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>여기에 7강의 논지 — 비싼 자본을 다루는 데는 <b>협조와 신뢰</b>가 필수적이며 강제로는 얻을 수 없다 — 를 겹치면, 산업화가 노예제를 도덕적으로만이 아니라 <b>경제적으로도</b> 무너뜨렸다는 결론이 나옵니다.</p>
+
+      <h3>육체적 힘의 중요성 감소</h3>
+      <p>같은 논리가 다른 형태의 종속에도 적용됩니다. 산업화 이전에는 생산성이 <b>육체적 힘</b>에 크게 좌우되었고, 그 격차가 경제적 의존 관계를 만들어냈습니다. 기계가 육체노동을 대신하면서 생산성의 결정 요인이 <b>판단·숙련·주의 같은 인지 능력</b>으로 옮겨갔고, 이 영역에서는 근력에서와 같은 격차가 나타나지 않습니다.</p>
+      <p>강의는 이것을 산업화가 여성의 경제적 자립을 가능하게 한 요인 중 하나로 제시합니다.</p>
+
+      <div class="callout">
+        <span class="lbl">이 논지의 위치를 정확히 볼 것</span>
+        이것은 <b>필요조건에 대한 설명</b>이지 충분조건에 대한 설명이 아닙니다. 기계화가 육체적 힘의 경제적 프리미엄을 없앤 것은 사실이지만, 참정권·교육 기회·재산권·법적 지위의 변화 같은 <b>제도적·문화적 요인</b>이 함께 작동했습니다. 강의는 경제학 강좌이므로 경제적 조건에 초점을 맞추지만, 그것이 다른 요인들을 대체한다고 읽어서는 안 됩니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">8.6</span>정리 — 8강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 8</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-10. 8강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>에너지 ≠ 파워</td><td>희소한 것은 총량이 아니라 시간당 출력</td><td>한계분석의 물리적 적용</td></tr>
+            <tr><td>가치는 한계에서 결정된다</td><td>2강 물-다이아몬드의 에너지판</td><td>강좌 전체의 일관된 도구</td></tr>
+            <tr><td>탄화수소는 저장된 파워다</td><td>밀도 · 운반성 · 제어 가능성</td><td>자원 논쟁의 재해석</td></tr>
+            <tr><td>순간 출력이 생활수준이다</td><td>200W → 4억W, 약 200만 배</td><td>4강 MRP · 6강 자본과 결합</td></tr>
+            <tr><td>에너지 접근성 = 빈곤의 척도</td><td>상하수도·의료·냉장이 모두 파워 위에 있음</td><td>12강 자본주의 · 18강 문명</td></tr>
+            <tr><td>동력 확대는 예속을 줄인다</td><td>노예 한 명의 한계 기여가 0으로 수렴</td><td>16강 폭력 · 7강 노예제 논지 완성</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        9강 <b>무역</b>은 시야를 개인에서 사회로 넓힙니다. 지금까지는 한 사람이 시간·자본·기술·에너지를 어떻게 쓰는지를 봤다면, 이제 <b>여러 사람이 어떻게 협력하는가</b>를 봅니다. 핵심은 리카도의 <b>비교우위</b>입니다 — 모든 일을 남보다 잘하는 사람도 남과 거래하면 더 부유해진다는, 경제학에서 가장 반직관적이면서 가장 강력한 정리입니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>에너지 vs 권력(파워): 핵심 구분</h2>
       <p class="lead">Energy is abundant; power is scarce</p>
-      <p>물리학적으로 에너지는 일을 하거나 열을 전달하는 능력(줄, 칼로리)이고, <b>권력(power)은 시간당 에너지</b>(와트 = 줄/초)입니다. 강의의 핵심 주장은, <b>에너지 자체는 무한에 가깝게 풍부하지만(태양광·바람·지하 매장 탄화수소·우라늄 모두 인류 소비량을 압도적으로 초과), 정작 희소한 것은 "원하는 시간과 장소에 필요한 만큼 뿜어낼 수 있는 힘", 즉 권력</b>이라는 것입니다. 우리는 에너지를 총량으로 소비하는 게 아니라, 항상 한계적으로(마진에서) 필요한 순간에 쓰는 전력을 소비합니다(2강의 한계효용 논리와 동일).</p>
+      <p>물리학적으로 에너지는 일을 하거나 열을 전달하는 능력(줄, 칼로리)이고, <b>파워는 시간당 에너지</b>(와트 = 줄/초)입니다. 강의의 핵심 주장은, <b>에너지 자체는 무한에 가깝게 풍부하지만(태양광·바람·지하 매장 탄화수소·우라늄 모두 인류 소비량을 압도적으로 초과), 정작 희소한 것은 "원하는 시간과 장소에 필요한 만큼 뿜어낼 수 있는 힘", 즉 파워</b>라는 것입니다. 우리는 에너지를 총량으로 소비하는 게 아니라, 항상 한계적으로 필요한 순간에 쓰는 전력을 소비합니다(2강의 한계효용 논리와 동일).</p>
     </div>
 
     <div class="card">
       <h2><span class="num">2</span>탄화수소(석유·석탄·가스)가 그토록 가치 있는 이유</h2>
       <p class="lead">Why hydrocarbons are so valuable</p>
-      <p>태양광과 바람은 공짜지만, <b>원할 때 원하는 만큼 공급할 수 없다</b>는 한계가 있습니다. 반면 탄화수소는 에너지 밀도가 높고(나무 대비 석탄 50% 더 밀도 높음, 석유·가스는 그 이상), 운반이 쉬우며, <b>언제 어디서나 즉시 동력으로 전환</b>할 수 있습니다. 그래서 태양광 총에너지가 인류 소비량의 수백 배에 달함에도, 인류는 여전히 막대한 돈을 들여 탄화수소 인프라를 건설합니다. 사람 200와트, 말 750와트(마력의 기원), 1750년대 네덜란드 풍차 12,000와트에서 오늘날 대형 발전기 4억 와트까지, 인류가 다룰 수 있는 순간 최대 출력은 지난 두 세기 동안 <b>수백만 배</b> 커졌다는 것이 강의의 핵심 데이터입니다.</p>
+      <p>태양광과 바람은 공짜지만, <b>원할 때 원하는 만큼 공급할 수 없다</b>는 한계가 있습니다. 반면 탄화수소는 에너지 밀도가 높고(나무 대비 석탄이 더 높고, 석유·가스는 그 이상), 운반이 쉬우며, <b>언제 어디서나 즉시 동력으로 전환</b>할 수 있습니다. 그래서 태양광 총에너지가 인류 소비량의 수백 배에 달함에도, 인류는 여전히 막대한 돈을 들여 탄화수소 인프라를 건설합니다. 사람 200와트, 말 750와트(마력의 기원), 18세기 대형 풍차 12,000와트에서 오늘날 대형 발전기 4억 와트까지, 인류가 다룰 수 있는 순간 최대 출력은 지난 두 세기 동안 <b>수백만 배</b> 커졌다는 것이 강의의 핵심 데이터입니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">3</span>재생에너지의 한계: 안정 공급과 배터리 밀도 문제</h2>
       <p class="lead">The reliability problem of wind and solar</p>
-      <p>태양이 지지 않는 시간, 바람이 부는 시간에만 전력을 공급하는 재생에너지는 전력망의 "언제든 최대부하를 감당할 수 있어야 한다"는 요건을 홀로 충족할 수 없습니다. 그래서 항상 화석연료·원자력 같은 안정적 백업 발전이 필요하며, 강의는 이 때문에 태양광·풍력 인프라가 <b>정부 보조금 없이는 경제적으로 지어지지 않는다</b>고 지적합니다. 배터리로 이를 보완하려 해도, 배터리의 에너지 밀도(약 0.5메가줄/kg)는 석유(약 44메가줄/kg)의 100분의 1 수준에 불과해 비효율적이라는 것이 강의의 주장입니다.</p>
+      <p>태양이 떠 있는 시간, 바람이 부는 시간에만 전력을 공급하는 재생에너지는 전력망의 "언제든 최대부하를 감당할 수 있어야 한다"는 요건을 홀로 충족할 수 없습니다. 그래서 항상 화석연료·원자력 같은 안정적 백업 발전이 필요하며, 강의는 이 때문에 태양광·풍력 인프라가 <b>정부 보조금 없이는 경제적으로 지어지지 않는다</b>고 지적합니다. 배터리로 이를 보완하려 해도, 배터리의 에너지 밀도(약 0.5메가줄/kg)는 석유(약 44메가줄/kg)의 100분의 1에 가까운 수준이라 비효율적이라는 것이 강의의 주장입니다.</p>
     </div>
 
     <div class="card">
       <h2><span class="num">4</span>에너지 소비와 빈곤·수명의 관계</h2>
       <p class="lead">Energy access and living standards</p>
-      <p>강의는 하수 처리, 난방, 온수, 현대 의료 등 삶의 질을 바꾼 거의 모든 발전이 대규모 동력(권력) 확보 덕분에 가능했다고 설명합니다. 실제로 인당 에너지 소비량이 낮은 나라일수록 극빈층 비율이 높게 나타나는 뚜렷한 경향이 있다는 점을 근거로 들며, <b>에너지 접근성 부족이 곧 빈곤</b>이라는 등식을 제시합니다.</p>
+      <p>강의는 하수 처리, 난방, 온수, 현대 의료 등 삶의 질을 바꾼 거의 모든 발전이 대규모 동력 확보 덕분에 가능했다고 설명합니다. 실제로 인당 에너지 소비량이 낮은 나라일수록 극빈층 비율이 높게 나타나는 뚜렷한 경향이 있다는 점을 근거로 들며, <b>에너지 접근성 부족이 곧 빈곤</b>이라는 등식을 제시합니다.</p>
     </div>
 
     <div class="card">
@@ -112,13 +337,40 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">에너지 (Energy)</div><div class="d">일을 하거나 열을 전달하는 능력. 강의 관점에서 전 지구적으로 사실상 무한히 풍부함.</div></div>
-        <div class="term"><div class="t">권력/파워 (Power)</div><div class="d">시간당 에너지(와트=줄/초). 원하는 순간·장소에 쓸 수 있는 에너지로, 실제로 희소한 것.</div></div>
-        <div class="term"><div class="t">에너지 밀도</div><div class="d">단위 질량당 담긴 에너지의 양. 탄화수소가 나무·배터리보다 훨씬 높음.</div></div>
-        <div class="term"><div class="t">전력망 최대부하</div><div class="d">전력망이 언제든 감당해야 하는 최대 수요. 재생에너지 단독으로는 충족하기 어려움.</div></div>
-        <div class="term"><div class="t">배터리 에너지 밀도 문제</div><div class="d">배터리는 석유 대비 약 100분의 1의 에너지 밀도를 가져, 안정적 대안이 되기 어렵다는 지적.</div></div>
+        <div class="term"><div class="t">에너지 (Energy)</div><div class="d">일을 하거나 열을 전달하는 능력의 총량. 단위는 줄(J). 지구 전체로는 사실상 무한히 풍부하다.</div></div>
+        <div class="term"><div class="t">파워 (Power)</div><div class="d">시간당 에너지(와트 = 줄/초). 원하는 순간·장소에 쓸 수 있는 능력으로, 실제로 희소한 것.</div></div>
+        <div class="term"><div class="t">에너지 밀도 (Energy Density)</div><div class="d">단위 질량·부피당 담긴 에너지의 양. 탄화수소가 나무·배터리보다 훨씬 높다.</div></div>
+        <div class="term"><div class="t">저장된 파워</div><div class="d">탄화수소의 본질. 필요할 때 꺼내 쓸 수 있는 형태로 에너지가 포장되어 있다는 관점.</div></div>
+        <div class="term"><div class="t">디스패치 가능성 (Dispatchability)</div><div class="d">원할 때 켜고 끄고 출력을 조절할 수 있는 성질. 탄화수소·원자력·수력이 갖고 태양광·풍력이 갖지 못한 것.</div></div>
+        <div class="term"><div class="t">간헐성 (Intermittency)</div><div class="d">태양광·풍력의 출력이 날씨에 좌우되어 필요한 순간에 없을 수 있는 성질.</div></div>
+        <div class="term"><div class="t">최대부하 (Peak Load)</div><div class="d">전력망이 언제든 감당해야 하는 최대 수요. 간헐적 발전만으로는 충족할 수 없다.</div></div>
+        <div class="term"><div class="t">설비 중복 비용</div><div class="d">간헐적 발전을 지어도 백업 발전을 없앨 수 없어 발전 설비를 두 벌 갖게 되는 데서 오는 시스템 비용.</div></div>
+        <div class="term"><div class="t">순간 출력 (Instantaneous Power)</div><div class="d">한 사람 또는 장치가 낼 수 있는 와트 수. 사람 200W에서 현대 발전기 4억W까지 약 200만 배 증가했다.</div></div>
+        <div class="term"><div class="t">마력 (Horsepower)</div><div class="d">말 한 마리의 출력(약 750W)에서 유래한 단위. 인류가 자기 근육 밖의 동력을 쓰기 시작한 흔적.</div></div>
+        <div class="term"><div class="t">한계 동력 증가분</div><div class="d">동력원을 하나 더 추가할 때 늘어나는 출력. 기계 동력이 클수록 사람 한 명 추가의 기여가 0에 수렴한다.</div></div>
+        <div class="term"><div class="t">에너지 접근성 = 빈곤의 척도</div><div class="d">상하수도·냉장·의료·조명이 모두 파워 위에 서 있으므로, 파워가 없다는 것이 곧 빈곤이라는 관점.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의의 개념 계보</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 8-11. 8강이 앞 강의에서 가져온 도구들</caption>
+          <thead>
+            <tr><th style="width:22%">도구</th><th style="width:14%">출처</th><th>8강에서의 쓰임</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>한계효용</b></td><td>2강 (멩거)</td><td>에너지의 가치는 총량이 아니라 필요한 순간의 한계 단위가 결정한다</td></tr>
+            <tr><td><b>물-다이아몬드 역설</b></td><td>2강</td><td>태양 에너지가 총량은 막대해도 경제적 가치는 크지 않은 이유의 정확한 평행 사례</td></tr>
+            <tr><td><b>자원은 만들어진다</b></td><td>3강 (사이먼)</td><td>탄화수소가 자원이 된 것은 그것을 파워로 바꾸는 법을 알게 되었기 때문</td></tr>
+            <tr><td><b>한계수입생산</b></td><td>4강</td><td>파워 확대가 MRP를 올려 임금과 생활수준을 끌어올린다</td></tr>
+            <tr><td><b>강제 노동의 비경제성</b></td><td>7강</td><td>기계 동력이 커질수록 노예 한 명의 한계 기여가 0으로 수렴한다</td></tr>
+            <tr><td><b>상관관계 ≠ 인과</b></td><td>1강</td><td>에너지-빈곤 상관관계를 해석할 때의 경계</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -127,12 +379,81 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 강의가 "에너지는 풍부하지만 권력(power)은 희소하다"고 구분하는 이유는?</summary><div class="a"><b>정답:</b> 태양광·바람·탄화수소 등 에너지 총량은 인류 소비량을 압도적으로 초과하지만, 원하는 시간·장소에 즉시 필요한 만큼 뽑아 쓸 수 있는 능력(권력)은 제한적이기 때문.</div></details>
-      <details class="q"><summary>Q2. 태양광과 바람이 무료임에도 탄화수소가 여전히 가치 있는 이유는?</summary><div class="a"><b>정답:</b> 태양광과 바람은 원할 때 원하는 만큼 공급할 수 없지만, 탄화수소는 에너지 밀도가 높고 언제 어디서나 즉시 동력으로 전환할 수 있기 때문.</div></details>
-      <details class="q"><summary>Q3. 재생에너지 인프라가 정부 보조금 없이 경제적으로 지어지기 어려운 이유는?</summary><div class="a"><b>정답:</b> 전력망은 언제든 최대부하를 감당해야 하는데, 태양광·풍력은 그것을 홀로 충족하지 못해 항상 화석연료·원자력 같은 백업 발전을 별도로 지어야 하기 때문.</div></details>
-      <details class="q"><summary>Q4. 강의가 제시하는 에너지 소비와 빈곤의 관계는?</summary><div class="a"><b>정답:</b> 인당 에너지 소비량이 낮은 나라일수록 극빈층 비율이 높게 나타나는 뚜렷한 경향이 있다는 것.</div></details>
-      <details class="q"><summary>Q5. 산업화가 노예제를 경제적으로 무의미하게 만들었다는 논리는?</summary><div class="a"><b>정답:</b> 산업화 이전엔 노예 한 명이 동력을 거의 두 배로 늘렸지만, 기계가 수백 명분의 동력을 대신하는 오늘날에는 노예 한 명 추가의 한계 동력 증가분이 미미해졌기 때문.</div></details>
-      <details class="q"><summary>Q6. 산업화가 여성의 경제적 자립에 기여했다고 보는 근거는?</summary><div class="a"><b>정답:</b> 기계가 육체노동을 대신하면서 생산성이 인지 능력 중심으로 바뀌었고, 이 영역에서는 남녀 격차가 육체적 힘의 격차보다 훨씬 작기 때문.</div></details>
+
+      <details class="q">
+        <summary>Q1. 에너지와 파워의 물리학적 차이는? 비유로 설명하라.</summary>
+        <div class="a"><b>정답:</b> <b>에너지</b>는 일을 하거나 열을 전달하는 <b>총량</b>(줄, 칼로리)이고, <b>파워</b>는 <b>시간당</b> 에너지, 즉 얼마나 빨리 쓸 수 있는가(와트 = 줄/초)다. 비유하면 에너지는 저수지에 담긴 물의 <b>양</b>이고, 파워는 수도꼭지에서 나오는 물의 <b>세기</b>다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. "에너지는 풍부하고 파워는 희소하다"는 주장의 근거는?</summary>
+        <div class="a"><b>정답:</b> 태양광·바람·지하 탄화수소·우라늄 등 에너지 총량은 인류 소비량을 압도적으로 초과한다. 그러나 아무도 "1년치 에너지 총량"을 소비하지 않는다 — 우리는 <b>지금 이 순간</b> 난방·조명·기계 구동을 원한다. 그러므로 경제적으로 희소한 것은 총량이 아니라 <b>필요한 순간의 가용성</b>, 즉 파워다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. 이 구분이 2강의 물-다이아몬드 역설과 어떻게 같은 구조인가?</summary>
+        <div class="a"><b>정답:</b> 물은 총량과 총효용이 압도적이지만 한계 단위가 세차에 쓰이므로 값이 싸다. 태양 에너지도 총량이 인류 소비량의 수백 배지만 <b>필요한 순간에 없기 때문에</b> 한계 단위의 가치가 낮다. 둘 다 <b>총량이 아니라 한계 단위가 가치를 결정한다</b>는 같은 원리의 사례다. 사막의 무한한 햇빛은 밤에 수술실 조명을 켜야 하는 사람에게 아무 가치가 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. 태양광과 바람이 공짜인데도 탄화수소 인프라가 계속 지어지는 이유 세 가지는?</summary>
+        <div class="a"><b>정답:</b> ① <b>에너지 밀도</b> — 적은 양으로 큰 일을 하므로 운반·저장 비용이 적다. ② <b>저장·운반 가능성</b> — 시간과 공간을 가로질러 에너지를 옮길 수 있다. ③ <b>제어 가능성(디스패치)</b> — 원할 때 켜고 끄고 출력을 조절할 수 있다. 셋 중 ③이 가장 결정적이며, 탄화수소는 사실상 <b>저장된 파워</b>다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 인류가 지휘하는 순간 출력의 변천을 네 단계로 서술하라.</summary>
+        <div class="a"><b>정답:</b> 사람 한 명 약 <b>200W</b> → 말 한 마리 약 <b>750W</b>(약 4배, "마력"의 어원) → 18세기 대형 풍차 약 <b>12,000W</b>(약 60배) → 현대 대형 발전기 약 <b>4억 W</b>(약 200만 배).</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 이 표가 인류의 부에 대해 말해주는 것은?</summary>
+        <div class="a"><b>정답:</b> 인간의 근육은 200와트에서 조금도 늘지 않았다. 인류가 부유해진 것은 인간이 강해져서가 아니라 <b>인간이 지휘할 수 있는 외부 동력이 수백만 배로 늘었기</b> 때문이다. 6강의 자본, 7강의 기술, 8강의 파워가 함께 4강의 MRP를 끌어올렸고 그것이 임금과 생활수준을 끌어올렸다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 전력망에만 있는 특별한 요건은? 이것이 왜 간헐성을 문제로 만드는가?</summary>
+        <div class="a"><b>정답:</b> 전력망은 <b>수요와 공급이 매 순간 정확히 일치해야</b> 한다 — 부족하면 정전이고 남아도 불안정해진다. 게다가 언제든 <b>최대부하</b>를 감당할 수 있어야 한다. 태양광·풍력은 출력을 날씨가 정하므로 이 요건을 홀로 충족할 수 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 재생에너지의 "설비 중복 비용"이란?</summary>
+        <div class="a"><b>정답:</b> 태양광·풍력을 지어도 <b>백업 발전 설비를 없앨 수 없다.</b> 야간·무풍 시에도 전력이 필요하기 때문이다. 결국 사회는 발전 설비를 <b>두 벌</b> 갖게 되고, 그 중복이 전체 시스템 비용에 들어간다. 강의는 이 때문에 보조금 없이는 경제성을 갖기 어렵다고 본다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 배터리가 간헐성 해법이 되기 어렵다는 근거는?</summary>
+        <div class="a"><b>정답:</b> <b>에너지 밀도 격차</b>다. 석유는 약 44 MJ/kg인데 리튬이온 배터리는 약 0.5 MJ/kg로, 약 1/90 수준이다. 같은 에너지를 담으려면 훨씬 무겁고 부피가 크다. 게다가 배터리는 에너지를 <b>담을 뿐 만들지 않으며</b> 자체 수명과 손실이 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 이 강의의 에너지 논지에서 비판적으로 검토해야 할 지점은?</summary>
+        <div class="a"><b>정답:</b> 간헐성과 밀도 격차는 물리적 사실이지만, <b>그것이 재생에너지의 경제성을 영구히 배제하는가</b>는 별개 문제다. 배터리 밀도·비용은 계속 개선되고 있고, 양수발전·계통 연계·수요 반응 등 저장 외의 보완 수단도 있다. 또한 이 강의는 탄화수소의 <b>외부 비용</b>(배출·환경)을 계산에 넣지 않는다. "물리적 제약은 실재한다"까지 받아들이고 "따라서 대안은 없다"는 별도로 검토하는 것이 합리적이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 파워 없이는 존재할 수 없는 현대 생활의 요소를 다섯 가지 이상 들라.</summary>
+        <div class="a"><b>정답:</b> ① <b>상하수도</b>(정수·가압 급수·하수 처리 — 없으면 수인성 질병) ② <b>냉장·냉동</b>(식품 보존 — 없으면 식중독과 식량 손실) ③ <b>난방·냉방</b>(없으면 혹한·혹서기 사망 급증) ④ <b>조명</b>(없으면 노동·학습 시간 급감) ⑤ <b>의료</b>(수술 장비·영상 진단·멸균·백신 냉장 — 현대 의료 자체가 성립 불가) ⑥ <b>운송</b>(없으면 기근의 국지화와 시장의 협소화).</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 에너지 소비와 빈곤의 상관관계를 해석할 때 주의할 점은?</summary>
+        <div class="a"><b>정답:</b> 인과의 방향이 <b>양방향</b>일 가능성이 크다 — 에너지가 있어서 부유해지기도 하고, 부유해서 에너지를 살 수 있기도 하다. 1강의 방법론대로 <b>상관관계는 그 자체로 인과를 증명하지 않는다.</b> 강의의 논증에 힘을 주는 것은 통계가 아니라, 상하수도·의료·냉장이 파워 위에 서 있다는 <b>인과적 연결의 구체성</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. 노예제의 "한계 동력 증가분" 계산을 세 단계로 설명하라.</summary>
+        <div class="a"><b>정답:</b> ① 산업화 이전(본인 근육 약 200W만)에는 사람 한 명 추가가 가용 동력을 <b>약 두 배</b>로 늘렸다. ② 가축 몇 마리를 보유하면(수천 W) 그 증가율이 수 %로 떨어진다. ③ 현대 기계를 보유하면(수십만~수억 W) 한 명 추가의 증가율이 <b>거의 0</b>이 된다. 강제로 사람을 붙잡아둘 경제적 유인 자체가 사라진 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. 8강의 노예제 논지와 7강의 논지는 어떻게 결합되는가?</summary>
+        <div class="a"><b>정답:</b> 8강은 <b>얻는 것이 거의 없다</b>는 쪽(한계 동력 증가분이 0에 수렴)을, 7강은 <b>잃을 것이 매우 크다</b>는 쪽(비싼 자본을 다루는 데 협조와 신뢰가 필수인데 강제로는 얻을 수 없고, 불만은 설비 손상으로 이어짐)을 보여준다. 둘을 합치면 산업화가 노예제를 도덕적으로만이 아니라 경제적으로도 무너뜨렸다는 결론이 된다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. 기계화와 여성의 경제적 지위에 대한 강의의 논지는? 그 한계는?</summary>
+        <div class="a"><b>정답:</b> 산업화 이전에는 생산성이 <b>육체적 힘</b>에 크게 좌우되어 그 격차가 경제적 의존을 만들었으나, 기계가 육체노동을 대신하면서 생산성의 결정 요인이 <b>판단·숙련·주의</b>로 옮겨갔고 이 영역에서는 근력과 같은 격차가 없다는 것이다. 한계는 이것이 <b>필요조건에 대한 설명</b>이지 충분조건이 아니라는 점이다 — 참정권·교육 기회·재산권·법적 지위 같은 제도적·문화적 요인이 함께 작동했으며, 경제적 조건이 그것들을 대체하지 않는다.</div>
+      </details>
     </div>
   </section>
 
@@ -140,12 +461,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>배터리 기술(예: 리튬이온 밀도 개선, 그리드 스토리지)이 계속 발전한다면, 이 강의가 지적하는 재생에너지의 "안정 공급 한계"가 미래에는 해소될 수 있을까?</li>
-        <li>에너지 소비와 빈곤 감소의 상관관계는 명확하지만, 이것이 반드시 "탄화수소 중심 에너지"를 의미할 필요는 없다는 반론도 가능하다. 원자력·수력 등 다른 대안은 이 논리에서 어떤 위치를 차지할까?</li>
-        <li>기후변화 대응을 위한 탄소 배출 감축 정책과, 이 강의가 강조하는 "저렴하고 안정적인 동력 접근성" 사이의 트레이드오프는 어떻게 다뤄야 할까?</li>
-        <li>여성의 경제적 자립을 산업화·기계화로 설명하는 이 강의의 논리는, 문화적·법적 변화(참정권, 교육 기회 확대 등)의 역할을 어느 정도 반영하고 있을까?</li>
+        <li>배터리 밀도와 비용이 계속 개선된다면, 이 강의가 지적하는 간헐성 문제는 언젠가 해소될 수 있을까? 아니면 밀도 격차가 90배라는 것은 개선으로 좁히기 어려운 물리적 벽인가?</li>
+        <li>에너지 소비와 빈곤 감소의 관계가 강하다는 것과, 그것이 반드시 <b>탄화수소</b>여야 한다는 것은 다른 주장이다. 원자력은 밀도·디스패치 가능성 면에서 강의의 기준을 모두 충족하는데, 강의의 논리 안에서 원자력은 어떤 위치에 놓이는가?</li>
+        <li>이 강의는 탄화수소의 외부 비용(배출·환경)을 계산에 넣지 않는다. 기회비용 개념(3강)을 일관되게 적용한다면 그 비용은 어떻게 다뤄져야 할까? 그것을 넣으면 결론이 바뀌는가?</li>
+        <li>"에너지 접근성 부족이 곧 빈곤"이라는 등식에서 인과의 방향은 어느 쪽이 더 강할까? 두 방향이 서로를 강화하는 순환이라면, 개입은 어느 지점에서 하는 것이 효과적일까?</li>
+        <li>보조금 없이 지어지지 않는다는 것이 "경제성이 없다"는 뜻인가, 아니면 "현재 가격 체계가 어떤 비용을 반영하지 않고 있다"는 뜻일 수도 있는가? 두 해석을 어떻게 구분할 수 있을까?</li>
+        <li>노예제가 경제적으로 무의미해졌다는 논리가 옳다면, 오늘날에도 강제 노동이 남아 있는 영역은 어떤 공통점을 가질까? 그 영역에서 사용되는 자본의 성격은 어떠한가?</li>
+        <li>파워 접근성이 극도로 불균등한 세계에서, 9강의 무역 논리는 그 격차를 좁히는 방향으로 작동할까 넓히는 방향으로 작동할까?</li>
+        <li>자신이 하루에 지휘하는 총 파워를 대략 추정해보자(가전·이동·난방 등). 그것을 인간 근육 200W로 나누면 몇 명분인가? 그 숫자가 뜻하는 바는 무엇인가?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의는 오스트리아학파·비트코인 옹호 진영의 관점을 강하게 반영하고 있어, 주류 에너지·기후 경제학의 반대 논거도 함께 찾아보면 균형 잡힌 이해에 도움이 됩니다.</p>
+      <p class="quote">💡 학습 팁: 이 강의는 오스트리아학파 관점을 강하게 반영하고 있고, 특히 §8.3의 재생에너지 평가는 논쟁적인 영역입니다. 물리적 사실(밀도·간헐성)과 그로부터 도출한 정책적 결론을 <b>분리해서</b> 읽고, 주류 에너지·기후 경제학의 반대 논거도 함께 찾아보면 균형 잡힌 이해에 도움이 됩니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        9강 <b>무역</b>은 시야를 개인에서 사회로 넓힙니다. 지금까지는 한 사람이 시간·자본·기술·에너지를 어떻게 쓰는지를 봤다면, 이제 <b>여러 사람이 어떻게 협력하는가</b>를 봅니다. 핵심은 리카도의 <b>비교우위</b>입니다 — 모든 일을 남보다 잘하는 사람조차 남과 거래하면 더 부유해진다는, 경제학에서 가장 반직관적이면서 가장 강력한 정리입니다.
+      </div>
     </div>
   </section>
 

@@ -2,80 +2,313 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>경제학 학습노트 · 14강 신용과 은행업</title>
 <meta name="theme-color" content="#2a78d6" />
-
-<style>
-  :root {
-    --surface-1: #fcfcfb; --page: #f9f9f7; --card: #ffffff;
-    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
-    --grid: #e1e0d9; --series-1: #2a78d6; --series-1-soft: #cde2fb;
-    --good: #006300; --warning: #b06a00; --critical: #c0392b;
-    --border: rgba(11, 11, 11, 0.10); --accent: #2a78d6; --radius: 14px;
-    --shadow: 0 1px 2px rgba(11,11,11,.05), 0 8px 24px rgba(11,11,11,.05);
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --surface-1: #1a1a19; --page: #0d0d0d; --card: #1f1f1e;
-      --text-primary: #ffffff; --text-secondary: #c3c2b7; --muted: #898781;
-      --grid: #2c2c2a; --series-1: #3987e5; --series-1-soft: #16324f;
-      --good: #0ca30c; --warning: #fab219; --critical: #e66767;
-      --border: rgba(255, 255, 255, 0.10); --accent: #3987e5;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.4);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--text-primary); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
-  header.top { margin-bottom: 16px; }
-  header.top .back { font-size: 12.5px; color: var(--accent); text-decoration: none; }
-  header.top h1 { font-size: 21px; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  header.top .sub { color: var(--muted); font-size: 13px; }
-  header.top .src { margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-  header.top .src a { color: var(--accent); }
-  .tabs { display: flex; gap: 6px; margin: 16px -16px; flex-wrap: nowrap; overflow-x: auto; position: sticky; top: 0; z-index: 40; background: var(--page); padding: 10px 16px; border-bottom: 1px solid var(--border); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; color: var(--text-secondary); white-space: nowrap; flex: 0 0 auto; }
-  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  section.page { display: none; }
-  section.page.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .card h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .card h2 .num { color: var(--accent); margin-right: 6px; }
-  .card .lead { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .card p { font-size: 14.5px; color: var(--text-secondary); margin: 8px 0; }
-  .card ul { margin: 8px 0; padding-left: 20px; }
-  .card li { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-  .card b { color: var(--text-primary); }
-  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
-  .term { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .term .t { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-  .term .d { font-size: 13px; color: var(--text-secondary); }
-  details.q { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-  details.q summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-  details.q .a { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 8px; }
-  details.q .a b { color: var(--good); }
-  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; font-size: 13.5px; color: var(--text-secondary); font-style: italic; margin: 10px 0; }
-</style>
+<link rel="stylesheet" href="lecture.css" />
 
 <div class="wrap">
   <header class="top">
     <a class="back" href="index.html">← 강의 목록</a>
     <h1>📘 14강 · 신용과 은행업</h1>
-    <div class="sub">상품신용 대 순환신용 · 부분지급준비금제도 · 신용창조 · 오스트리아 경기변동이론의 씨앗</div>
+    <div class="sub">상품신용과 순환신용 · 보관과 중개 · 부분지급준비 · 만기 불일치 · 신용승수 · 경기변동이론</div>
     <div class="src">
       출처: 경제학 원론 온라인 강좌 14강(<a href="https://www.youtube.com/watch?v=sJcSjRcaefQ" target="_blank" rel="noopener">원본 영상</a>)을 바탕으로 핵심 개념을 재구성한 학습노트입니다. 원 강의를 그대로 옮긴 것이 아니라, 개념을 이해하기 쉽게 요약·재정리했습니다.
     </div>
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-page="concepts">🧩 핵심 개념</button>
-    <button class="tab" data-page="terms">📖 용어집</button>
+    <button class="tab active" data-page="deep">📖 심화 강의</button>
+    <button class="tab" data-page="concepts">🧩 요약 정리</button>
+    <button class="tab" data-page="terms">📚 용어집</button>
     <button class="tab" data-page="quiz">✅ 퀴즈</button>
     <button class="tab" data-page="discuss">💬 생각해보기</button>
   </nav>
 
-  <section class="page active" id="page-concepts">
+  <section class="page active" id="page-deep">
+
+    <div class="card">
+      <h2><span class="num">14.0</span>13강이 남긴 질문</h2>
+      <p class="lead">The question left by Lecture 13</p>
+      <p>13강은 하나의 위험한 가능성을 지적하고 끝났습니다. 이자율은 사회의 <b>실제 시간선호</b>를 반영해야 하는데, 만약 그것이 인위적으로 낮아진다면 기업가는 <b>존재하지 않는 저축</b>을 있다고 믿고 긴 프로젝트를 시작하게 된다는 것입니다.</p>
+      <p>14강의 질문은 단순합니다 — <b>그런 일이 어떻게 가능한가?</b> 저축이 없는데 대출이 나가는 것이 물리적으로 어떻게 성립하는가? 답은 은행업의 구조 안에 있습니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-1. 14강의 논증 구조</caption>
+          <thead>
+            <tr><th style="width:10%">단계</th><th style="width:34%">명제</th><th>귀결</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>①</td><td>신용은 <b>현재재와 미래재의 교환</b>이다</td><td>13강 시간선호의 직접 응용</td></tr>
+            <tr><td>②</td><td>신용에는 <b>두 종류</b>가 있다</td><td>상품신용 vs 순환신용</td></tr>
+            <tr><td>③</td><td>은행은 <b>두 가지 다른 일</b>을 한다</td><td>보관 vs 중개 — 섞이면 문제</td></tr>
+            <tr><td>④</td><td>부분지급준비는 <b>만기 불일치</b>를 낳는다</td><td>구조적 취약성</td></tr>
+            <tr><td>⑤</td><td>은행 시스템 전체가 <b>화폐를 창조</b>한다</td><td>신용승수</td></tr>
+            <tr><td>⑥</td><td>그 결과가 <b>경기순환</b>이다</td><td>미제스-하이에크 이론</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">14.1</span>신용이란 무엇인가</h2>
+      <p class="lead">Credit as an exchange across time</p>
+      <p>13강의 틀을 그대로 가져오면 신용의 정의가 나옵니다.</p>
+      <p class="quote">신용이란 <b>현재재</b>를 <b>미래재에 대한 청구권</b>과 교환하는 것이다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-2. 신용 거래의 구조</caption>
+          <thead>
+            <tr><th style="width:20%">당사자</th><th style="width:26%">내놓는 것</th><th style="width:26%">받는 것</th><th>왜 이득인가</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>대출자</b><br>(저축한 쪽)</td><td>현재재</td><td>미래재 청구권 + <b>이자</b></td>
+              <td>시간선호가 상대적으로 <b>낮음</b> — 기다릴 수 있고, 그 대가를 받는다</td>
+            </tr>
+            <tr>
+              <td><b>차입자</b><br>(빌리는 쪽)</td><td>미래재 청구권 + 이자 약속</td><td>현재재</td>
+              <td>시간선호가 상대적으로 <b>높거나</b>, 지금 자원을 쓰면 이자보다 큰 산출을 낼 수 있음</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>2강의 결론이 여기서도 그대로 적용됩니다 — <b>자발적 신용 거래는 양쪽 모두에게 이득</b>입니다. 신용은 저축을 저축한 사람이 직접 쓰지 않고 <b>더 생산적으로 쓸 수 있는 사람에게 옮기는 장치</b>이며, 12강의 부의 축적 순환에서 결정적인 고리입니다.</p>
+
+      <div class="callout">
+        <span class="lbl">이 강의가 문제 삼는 것</span>
+        강의는 신용 자체를 비판하지 않습니다. 문제는 <b>단 하나의 질문</b>으로 갈립니다 — <b>그 신용의 뒤에 실제로 유예된 소비가 있는가?</b> 이 질문의 답이 §14.2의 구분을 만듭니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">14.2</span>상품신용과 순환신용</h2>
+      <p class="lead">Commodity credit vs. circulation credit</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-3. 두 종류의 신용</caption>
+          <thead>
+            <tr><th style="width:20%">항목</th><th style="width:32%">상품신용 (commodity credit)</th><th>순환신용 (circulation credit)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>재원</td><td>누군가가 <b>실제로 소비를 미룬</b> 자원</td><td><b>없음</b> — 장부에 기입된 숫자</td></tr>
+            <tr><td>누가 대가를 치렀나</td><td>저축한 사람 — 그는 지금 소비하지 않았다</td><td><b>아무도 치르지 않았다</b></td></tr>
+            <tr><td>사회의 자원 총량</td><td>변화 없음 — <b>이전</b>될 뿐</td><td>변화 없음 — 그런데 <b>청구권만 늘어남</b></td></tr>
+            <tr><td>이자율에 주는 영향</td><td>실제 시간선호를 <b>정확히</b> 반영</td><td>실제 시간선호보다 <b>낮게</b> 만듦</td></tr>
+            <tr><td>기업가가 받는 신호</td><td>참인 신호</td><td><b>거짓 신호</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>왜 이 구분이 결정적인가</h3>
+      <p>핵심은 <b>자원과 청구권의 불일치</b>입니다. 상품신용에서는 저축한 사람이 자기 몫의 소비를 포기했으므로, 차입자가 그 자원을 쓸 때 <b>실제로 비어 있는 자리</b>가 있습니다. 순환신용에서는 아무도 자리를 비우지 않았는데 차입자가 그 자리에 앉으려 합니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">의자 뺏기 비유</span>
+        의자가 10개 있는 방에서, 상품신용은 <b>누군가 자기 의자를 양보한 것</b>입니다. 총 의자는 10개 그대로이고 앉을 사람도 10명입니다. 순환신용은 <b>의자표를 12장 발행한 것</b>입니다. 표를 받은 사람들은 각자 의자가 있다고 믿고 행동하지만, 실제 의자는 여전히 10개입니다. 음악이 멈추는 순간 두 사람은 앉을 곳이 없다는 사실이 드러납니다 — 그것이 §14.5의 불황입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">14.3</span>은행업의 두 가지 기능</h2>
+      <p class="lead">Two different businesses under one roof</p>
+      <p>순환신용이 어떻게 생겨나는지 이해하려면, 은행이 <b>서로 성격이 완전히 다른 두 가지 일</b>을 한 지붕 아래에서 하고 있다는 것을 봐야 합니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-4. 보관업과 중개업</caption>
+          <thead>
+            <tr><th style="width:20%">항목</th><th style="width:32%">① 보관 (custody)</th><th>② 중개 (intermediation)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>고객이 원하는 것</td><td>안전하게 맡아두고 <b>언제든 돌려주기</b></td><td>맡긴 돈을 <b>굴려서 이자 주기</b></td></tr>
+            <tr><td>고객의 인식</td><td>내 돈은 <b>여전히 내 것</b>이고 그대로 있다</td><td>일정 기간 <b>내주었다</b></td></tr>
+            <tr><td>은행의 의무</td><td>요구 즉시 전액 반환</td><td>약정 만기에 원리금 반환</td></tr>
+            <tr><td>대가</td><td>고객이 <b>보관료를 낸다</b></td><td>은행이 <b>이자를 준다</b></td></tr>
+            <tr><td>대출 재원 여부</td><td><b>불가</b> — 남의 물건이다</td><td><b>가능</b> — 그러라고 맡긴 것이다</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">두 기능이 섞이는 지점</span>
+        문제는 <b>요구불 예금</b>입니다. 고객은 "언제든 찾을 수 있다"고 생각하므로 ①로 인식하지만, 은행은 그 돈을 대출로 내보내며 ②처럼 씁니다. 같은 돈에 대해 <b>두 사람이 동시에 소유권을 주장</b>하는 상태가 됩니다 — 예금자는 자기 예금이 있다고 믿고, 차입자는 그 돈을 쓰고 있습니다. 창고에 맡긴 곡식을 창고업자가 남에게 빌려주고 "필요할 때 채워놓겠다"고 하는 것과 구조가 같습니다.
+      </div>
+
+      <p>바로 이 지점에서 <b>순환신용</b>이 태어납니다. 아무도 소비를 미루지 않았는데 지출 가능한 청구권이 늘어난 것입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">14.4</span>부분지급준비와 만기 불일치</h2>
+      <p class="lead">Fractional reserves and maturity mismatch</p>
+      <p>은행이 예금 전액을 보관하지 않고 <b>일부만 준비금으로 남기는</b> 제도가 <b>부분지급준비금제도</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-5. 은행 대차대조표의 시간 구조</caption>
+          <thead>
+            <tr><th style="width:20%">항목</th><th style="width:26%">성격</th><th style="width:20%">만기</th><th>문제</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>부채</b><br>(예금)</td><td>고객에게 갚아야 할 것</td><td><b>즉시</b> (요구불)</td>
+              <td rowspan="2"><b>만기 불일치</b> — 갚아야 할 시점은 지금인데 받을 시점은 몇 년 뒤</td>
+            </tr>
+            <tr>
+              <td><b>자산</b><br>(대출)</td><td>고객에게서 받을 것</td><td><b>수년 뒤</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>평상시에는 이 구조가 작동합니다. 모든 예금자가 동시에 돈을 찾지는 않기 때문입니다. 그러나 이것은 <b>안정성이 아니라 확률에 의존하는 상태</b>입니다.</p>
+
+      <div class="callout warn">
+        <span class="lbl">뱅크런의 구조</span>
+        예금자들이 "다른 사람들이 먼저 찾아가면 내 돈이 없을 수도 있다"고 생각하는 순간, <b>먼저 달려가는 것이 개인에게 합리적</b>이 됩니다. 그리고 모두가 그렇게 행동하면 실제로 돈이 부족해집니다. 즉 뱅크런은 <b>예상이 스스로를 실현시키는</b> 구조이며, 은행이 부실해서가 아니라 <b>구조 자체가 그런 상황을 허용하기 때문에</b> 발생할 수 있습니다.
+      </div>
+
+      <h3>신용승수 — 시스템 전체의 창조</h3>
+      <p>한 은행의 이야기가 아닙니다. 은행 시스템 전체로 보면 효과가 증폭됩니다.</p>
+
+      <ol class="steps">
+        <li>A가 100을 예금한다. 은행1은 준비금 10%(10)를 남기고 90을 대출한다</li>
+        <li>대출받은 90이 지출되어 결국 은행2에 예금된다</li>
+        <li>은행2는 9를 남기고 81을 대출한다</li>
+        <li>이 과정이 반복된다</li>
+      </ol>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-6. 준비율에 따른 신용승수 (이론적 상한)</caption>
+          <thead>
+            <tr><th style="width:26%">지급준비율</th><th style="width:26%">승수 (1 ÷ 준비율)</th><th>최초 예금 100이 만드는 총 예금</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>100% (전액 보관)</td><td>1배</td><td>100 — <b>창조 없음</b></td></tr>
+            <tr><td>20%</td><td>5배</td><td>500</td></tr>
+            <tr><td>10%</td><td>10배</td><td>1,000</td></tr>
+            <tr><td>2%</td><td>50배</td><td>5,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">무엇이 늘어났는가</span>
+        실제 재화는 <b>하나도 늘지 않았습니다.</b> 늘어난 것은 <b>그 재화에 대한 청구권</b>입니다. 10강의 결론이 여기서 되돌아옵니다 — 화폐를 더 만드는 것은 사회의 부를 늘리지 않으며, <b>새 화폐를 먼저 받는 사람에게 유리하게 재분배</b>할 뿐입니다. 다만 실무적으로 승수는 이론적 상한만큼 작동하지 않습니다 — 현금 보유, 대출 수요, 자본 규제가 제약으로 작용하기 때문입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">14.5</span>오스트리아 경기변동이론</h2>
+      <p class="lead">The Austrian theory of the business cycle</p>
+      <p>이제 13강의 괴리와 14강의 메커니즘이 만나 완전한 이론이 됩니다. 미제스가 세우고 하이에크가 정교화한 <b>오스트리아 경기변동이론(ABCT)</b>입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-7. 호황과 불황의 전개</caption>
+          <thead>
+            <tr><th style="width:8%">국면</th><th style="width:22%">단계</th><th>일어나는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="4"><b>호황</b></td>
+              <td>① 신용 팽창</td><td>순환신용이 늘어 시장이자율이 자연이자율 <b>아래로</b> 내려간다</td>
+            </tr>
+            <tr>
+              <td>② 거짓 신호</td><td>기업가들이 "사회가 저축을 늘렸다"고 <b>합리적으로 오인</b>한다 — 신호가 같기 때문이다</td>
+            </tr>
+            <tr>
+              <td>③ 생산구조 연장</td><td>먼 미래에 산출을 내는 <b>긴 프로젝트</b>에 투자가 몰린다(6강). 이자율에 가장 민감한 단계일수록 심하다</td>
+            </tr>
+            <tr>
+              <td>④ 자원 경쟁</td><td>여러 프로젝트가 <b>같은 실물 자원</b>을 두고 경쟁하며 원자재·인건비가 오른다</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><b>불황</b></td>
+              <td>⑤ 실체의 노출</td><td>완성에 필요한 자원이 <b>애초에 없었다</b>는 사실이 비용 상승과 자금 경색으로 드러난다</td>
+            </tr>
+            <tr>
+              <td>⑥ 청산</td><td>프로젝트가 중단되고 파산과 해고가 <b>동시에</b> 발생한다</td>
+            </tr>
+            <tr>
+              <td>⑦ 재조정</td><td>자원이 실제 시간선호에 맞는 배치로 돌아간다 — <b>고통스럽지만 필요한 교정</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">이 이론의 세 가지 특징적 주장</span>
+        <b>① 불황은 문제가 아니라 교정이다.</b> 문제는 호황기에 이미 저질러졌습니다. 불황은 잘못 배치된 자원이 제자리로 돌아가는 과정입니다.<br><br>
+        <b>② 실업이 업종별로 몰린다.</b> 무작위 충격이라면 실업이 고르게 분산되어야 하는데, 실제로는 <b>이자율에 민감한 특정 업종</b>(건설, 자본재, 장기 R&amp;D)에 집중됩니다. 4강에서 언급한 현상의 설명입니다.<br><br>
+        <b>③ 기업가는 무능하지 않았다.</b> 그들은 이자율이라는 신호를 정확히 읽고 합리적으로 행동했습니다. 신호 자체가 거짓이었을 뿐입니다.
+      </div>
+
+      <div class="callout warn">
+        <span class="lbl">반론도 알아둘 것</span>
+        주류 쪽에서는 몇 가지를 지적합니다 — ① 기업가가 반복되는 순환을 학습해 신용 팽창을 <b>예상</b>할 수 있지 않은가(합리적 기대). ② 실증적으로 생산구조의 길이 변화를 측정하기 어렵다. ③ 불황을 "필요한 교정"으로만 보면 그 사이의 실업과 파산이라는 실제 비용을 과소평가하게 된다. 이 이론을 <b>경기순환의 유력한 설명 중 하나</b>로 놓고, 대안 설명(수요 충격, 금융 마찰, 기술 충격)과 함께 검토하는 것이 균형 잡힌 접근입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">14.6</span>중앙은행 — 구조의 버팀목</h2>
+      <p class="lead">The central bank as the backstop</p>
+      <p>부분지급준비는 §14.4에서 본 대로 <b>구조적으로 뱅크런에 취약</b>합니다. 근대 금융 시스템은 이 취약성을 제거하는 대신 <b>떠받치는</b> 길을 택했습니다. 중앙은행을 <b>최종대출자(lender of last resort)</b>로 두는 것입니다.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-8. 최종대출자의 의도와 결과</caption>
+          <thead>
+            <tr><th style="width:26%">항목</th><th style="width:30%">의도한 효과</th><th>강의가 지적하는 부수 효과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>뱅크런</td><td>유동성 공급으로 <b>방지</b></td><td>—</td></tr>
+            <tr><td>은행의 준비금</td><td>—</td><td>안전망이 있으므로 <b>더 낮게 유지</b>할 유인</td></tr>
+            <tr><td>신용 팽창</td><td>—</td><td><b>더 적극적으로</b> 하게 됨</td></tr>
+            <tr><td>손실</td><td>—</td><td>이익은 사유화, 손실은 <b>사회화</b>되는 구조</td></tr>
+            <tr><td>경기순환</td><td>완화</td><td><b>제도화되고 반복됨</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">12강과의 연결</span>
+        12강에서 <b>손실이 이윤보다 중요하다</b>고 했습니다. 손실은 잘못된 곳에 묶인 자원을 강제로 풀어내는 장치입니다. 그런데 최종대출자 구조에서는 위험한 결정을 한 쪽이 손실을 온전히 감당하지 않습니다. 그러면 12강에서 정의한 <b>정실 자본주의</b>의 조건 — 진입 제한과 손실의 전가 — 이 성립합니다. 즉 이 논지는 은행가에 대한 도덕적 비난이 아니라, <b>손실이 작동하지 않는 구조에서는 누구든 그렇게 행동하게 된다</b>는 유인 구조에 대한 지적입니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">14.7</span>정리 — 14강이 세운 토대</h2>
+      <p class="lead">Summary of the foundations laid in Lecture 14</p>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-9. 14강의 명제와 그것이 뒤에서 하는 일</caption>
+          <thead>
+            <tr><th style="width:30%">명제</th><th style="width:34%">내용</th><th>이후 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>신용은 시간을 가로지르는 교환이다</td><td>현재재 ↔ 미래재 청구권</td><td>13강의 응용</td></tr>
+            <tr><td>상품신용과 순환신용은 다르다</td><td>뒤에 유예된 소비가 있는가</td><td><b>15강의 핵심 구분</b></td></tr>
+            <tr><td>은행은 두 가지 일을 섞는다</td><td>보관과 중개 — 같은 돈에 두 주인</td><td>제도 설계 논의</td></tr>
+            <tr><td>만기 불일치는 구조적이다</td><td>뱅크런은 예상이 자기실현되는 구조</td><td>금융 불안정의 근원</td></tr>
+            <tr><td>신용승수는 청구권만 늘린다</td><td>재화는 하나도 늘지 않는다</td><td><b>15강 통화팽창</b></td></tr>
+            <tr><td>경기순환은 거짓 신호의 산물이다</td><td>불황은 문제가 아니라 교정</td><td>4강 실업 논의의 완성</td></tr>
+            <tr><td>최종대출자는 순환을 제도화한다</td><td>손실이 사회화되는 구조</td><td>12강 정실 자본주의 · 15강</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        15강 <b>통화팽창</b>은 14강의 논의를 <b>통화량 전체</b>로 확장합니다. 은행이 신용을 창조하는 것을 넘어, 화폐 자체의 공급이 지속적으로 늘어날 때 무슨 일이 벌어지는가 — <b>칸티용 효과</b>(새 화폐를 먼저 받는 사람이 이득을 보는 구조)와, 그것이 저축·시간선호·문화 전반에 미치는 영향을 다룹니다.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="page" id="page-concepts">
 
     <div class="card">
       <h2><span class="num">1</span>신용이란 무엇인가</h2>
@@ -103,7 +336,7 @@
 
     <div class="card">
       <h2><span class="num">5</span>오스트리아 경기변동이론의 씨앗</h2>
-      <p class="lead">Seeds of the Austrian Business Cycle Theory (Mises–Hayek)</p>
+      <p class="lead">Seeds of the Austrian Business Cycle Theory</p>
       <p>순환신용이 팽창하면 시장이자율이 사회의 진짜 시간선호(13강)보다 인위적으로 낮아집니다. 기업가들은 이 낮은 이자율을 "저축이 늘어 자본이 풍부해졌다"는 신호로 오해하고 장기 투자 프로젝트를 시작하지만, 실제로는 그만큼의 저축이 뒷받침되지 않았습니다. 미제스와 하이에크는 이 괴리가 결국 <b>잘못된 투자(malinvestment)</b>로 이어지고, 신용 팽창이 멈추는 순간 그 투자들이 동시에 청산되며 경기 침체(불황)가 온다고 설명합니다.</p>
     </div>
 
@@ -117,14 +350,41 @@
 
   <section class="page" id="page-terms">
     <div class="card">
-      <h2>📖 핵심 용어집</h2>
+      <h2>📚 핵심 용어집</h2>
       <div class="term-grid">
-        <div class="term"><div class="t">상품신용 (Commodity Credit)</div><div class="d">실제로 유예된 소비(진짜 저축)에 기반한 신용. 사회의 진짜 시간선호를 반영.</div></div>
-        <div class="term"><div class="t">순환신용 (Circulation Credit)</div><div class="d">실제 저축 없이 은행이 장부상으로 새로 창출하는 신용. 시간선호 신호를 왜곡시킴.</div></div>
-        <div class="term"><div class="t">부분지급준비금제도 (Fractional Reserve Banking)</div><div class="d">예금의 일부만 준비금으로 두고 나머지는 대출로 운용하는 은행 제도.</div></div>
-        <div class="term"><div class="t">만기 불일치 (Maturity Mismatch)</div><div class="d">즉시 인출 가능한 예금(단기 부채)을 장기 대출(장기 자산)로 운용해 생기는 은행의 구조적 취약성.</div></div>
-        <div class="term"><div class="t">최종대출자 (Lender of Last Resort)</div><div class="d">위기 시 은행에 유동성을 공급해 뱅크런을 막는 중앙은행의 역할.</div></div>
-        <div class="term"><div class="t">잘못된 투자 (Malinvestment)</div><div class="d">왜곡된 저이자율 신호에 이끌려 실제 저축이 뒷받침되지 않은 채 이뤄지는 장기 투자.</div></div>
+        <div class="term"><div class="t">신용 (Credit)</div><div class="d">현재재를 미래재에 대한 청구권과 교환하는 것. 저축을 더 생산적으로 쓸 수 있는 사람에게 옮기는 장치.</div></div>
+        <div class="term"><div class="t">상품신용 (Commodity Credit)</div><div class="d">누군가가 실제로 소비를 미룬 자원에 기반한 신용. 실제 시간선호를 정확히 반영한다.</div></div>
+        <div class="term"><div class="t">순환신용 (Circulation Credit)</div><div class="d">아무도 소비를 미루지 않았는데 장부상으로 창출된 신용. 이자율을 실제 시간선호보다 낮게 만들어 거짓 신호를 보낸다.</div></div>
+        <div class="term"><div class="t">자원과 청구권의 불일치</div><div class="d">순환신용의 본질. 아무도 자리를 비우지 않았는데 그 자리에 앉으려는 사람만 늘어난 상태.</div></div>
+        <div class="term"><div class="t">보관 (Custody)</div><div class="d">언제든 전액 반환을 전제로 맡아두는 것. 고객이 보관료를 내며, 대출 재원이 될 수 없다.</div></div>
+        <div class="term"><div class="t">중개 (Intermediation)</div><div class="d">일정 기간 자금을 내주고 이자를 받는 것. 은행이 이자를 지급하며, 대출 재원이 될 수 있다.</div></div>
+        <div class="term"><div class="t">요구불 예금</div><div class="d">고객은 보관으로 인식하지만 은행은 중개처럼 운용하는 예금. 같은 돈에 두 사람이 소유권을 주장하게 되는 지점.</div></div>
+        <div class="term"><div class="t">부분지급준비금제도</div><div class="d">예금의 일부만 준비금으로 남기고 나머지를 대출로 운용하는 제도.</div></div>
+        <div class="term"><div class="t">만기 불일치 (Maturity Mismatch)</div><div class="d">부채(예금)는 즉시 만기이고 자산(대출)은 수년 뒤 만기인 구조. 은행의 구조적 취약성의 근원.</div></div>
+        <div class="term"><div class="t">뱅크런 (Bank Run)</div><div class="d">먼저 찾는 것이 개인에게 합리적이 되어 모두가 달려가고, 그 결과 실제로 돈이 부족해지는 자기실현적 현상.</div></div>
+        <div class="term"><div class="t">신용승수 (Credit Multiplier)</div><div class="d">대출이 다시 예금이 되는 과정이 반복되며 시스템 전체의 예금이 늘어나는 효과. 이론적 상한은 1 ÷ 지급준비율.</div></div>
+        <div class="term"><div class="t">잘못된 투자 (Malinvestment)</div><div class="d">거짓 이자율 신호에 이끌려 실제 저축이 뒷받침되지 않은 채 시작된 장기 투자.</div></div>
+        <div class="term"><div class="t">오스트리아 경기변동이론 (ABCT)</div><div class="d">신용 팽창 → 거짓 신호 → 생산구조 연장 → 자원 부족 노출 → 동시 청산으로 이어지는 호황과 불황의 이론.</div></div>
+        <div class="term"><div class="t">청산 (Liquidation)</div><div class="d">잘못 배치된 자원이 실제 시간선호에 맞는 배치로 돌아가는 과정. 고통스럽지만 교정에 해당한다.</div></div>
+        <div class="term"><div class="t">최종대출자 (Lender of Last Resort)</div><div class="d">위기 시 유동성을 공급해 뱅크런을 막는 중앙은행의 역할. 동시에 준비금을 낮게 유지할 유인을 만든다.</div></div>
+        <div class="term"><div class="t">손실의 사회화</div><div class="d">이익은 사유화되고 손실은 공적으로 흡수되는 구조. 12강의 정실 자본주의 조건이 성립하는 지점.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 이 강의에 등장하는 인물</h2>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 14-10. 14강의 주요 인물</caption>
+          <thead>
+            <tr><th style="width:26%">인물</th><th style="width:24%">위치</th><th>이 강의에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>루트비히 폰 미제스</b><br>(Ludwig von Mises)</td><td>오스트리아학파 2세대</td><td><b>상품신용/순환신용</b> 구분과 경기변동이론의 원형을 제시.</td></tr>
+            <tr><td><b>프리드리히 하이에크</b><br>(F. A. Hayek)</td><td>오스트리아학파 3세대</td><td>미제스의 이론을 <b>생산구조</b> 분석으로 정교화. 이자율에 민감한 단계가 먼저 무너지는 메커니즘.</td></tr>
+            <tr><td><b>오이겐 폰 뵘바베르크</b><br>(Eugen von Böhm-Bawerk)</td><td>오스트리아학파 1세대</td><td>우회생산과 생산구조 개념이 ABCT의 분석 틀을 제공.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -133,11 +393,96 @@
     <div class="card">
       <h2>✅ 이해도 확인 퀴즈</h2>
       <p class="lead">클릭하면 정답과 해설이 열립니다.</p>
-      <details class="q"><summary>Q1. 강의가 신용을 문제 삼는 기준은 무엇인가?</summary><div class="a"><b>정답:</b> 신용 자체가 아니라, 그 신용이 실제로 유예된 소비(진짜 저축)에 기반하는지 아닌지가 핵심 기준이다.</div></details>
-      <details class="q"><summary>Q2. 상품신용과 순환신용의 차이는?</summary><div class="a"><b>정답:</b> 상품신용은 실제 저축된 자원을 빌려주는 것이고, 순환신용은 실제 저축 없이 은행이 장부상으로 새로 만들어낸 신용이다.</div></details>
-      <details class="q"><summary>Q3. 부분지급준비금제도가 구조적으로 취약한 이유는?</summary><div class="a"><b>정답:</b> 즉시 인출 가능한 예금(단기)을 장기 대출로 바꿔 운용하는 만기 불일치 때문에, 모든 예금자가 동시에 인출을 요구하면 지급불능(뱅크런)에 빠질 수 있다.</div></details>
-      <details class="q"><summary>Q4. 순환신용 팽창이 오스트리아 경기변동이론에서 불황으로 이어지는 경로는?</summary><div class="a"><b>정답:</b> 인위적으로 낮아진 이자율을 보고 기업가들이 저축이 늘었다고 오인해 장기 투자를 시작하지만, 실제 저축이 뒷받침되지 않아 결국 잘못된 투자로 드러나며 청산 과정에서 불황이 온다.</div></details>
-      <details class="q"><summary>Q5. 중앙은행의 최종대출자 역할이 신용팽창에 미치는 영향은?</summary><div class="a"><b>정답:</b> 위기 시 유동성을 공급해준다는 안전망이 있기 때문에 은행들이 준비금을 낮게 유지하며 신용을 더 적극적으로 팽창시키는 유인을 갖게 되어, 신용팽창을 오히려 제도화하고 반복시킨다.</div></details>
+
+      <details class="q">
+        <summary>Q1. 신용의 정의는? 대출자와 차입자는 각각 왜 이득을 보는가?</summary>
+        <div class="a"><b>정답:</b> 신용은 <b>현재재를 미래재 청구권과 교환하는 것</b>이다. 대출자는 시간선호가 상대적으로 낮아 기다릴 수 있고 그 대가(이자)를 받는다. 차입자는 시간선호가 높거나, 지금 자원을 쓰면 이자보다 큰 산출을 낼 수 있다. 2강의 결론대로 <b>자발적 거래는 양쪽 모두에게 이득</b>이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q2. 강의가 신용을 문제 삼는 기준은 무엇인가?</summary>
+        <div class="a"><b>정답:</b> 신용 자체가 아니라 <b>단 하나의 질문</b>이다 — 그 신용의 뒤에 <b>실제로 유예된 소비가 있는가</b>. 있으면 상품신용, 없으면 순환신용이며, 문제는 후자에서만 발생한다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q3. 상품신용과 순환신용을 다섯 항목으로 비교하라.</summary>
+        <div class="a"><b>정답:</b> ① <b>재원</b> — 실제 유예된 자원 vs 장부상 숫자. ② <b>대가를 치른 사람</b> — 저축한 사람 vs <b>아무도 없음</b>. ③ <b>사회의 자원 총량</b> — 둘 다 변화 없으나 후자는 청구권만 늘어남. ④ <b>이자율</b> — 실제 시간선호 반영 vs 그보다 낮게 만듦. ⑤ <b>기업가가 받는 신호</b> — 참 vs <b>거짓</b>.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q4. 의자 뺏기 비유로 두 신용의 차이를 설명하라.</summary>
+        <div class="a"><b>정답:</b> 의자 10개인 방에서 <b>상품신용</b>은 누군가 자기 의자를 양보한 것이다 — 의자 10개, 앉을 사람 10명으로 균형이 맞는다. <b>순환신용</b>은 의자표를 12장 발행한 것이다 — 표를 받은 사람들은 각자 의자가 있다고 믿고 행동하지만 실제 의자는 10개다. 음악이 멈추면 두 사람이 앉을 곳이 없다는 사실이 드러나고, 그것이 불황이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q5. 은행이 하는 두 가지 다른 일은? 각각의 성격 차이는?</summary>
+        <div class="a"><b>정답:</b> ① <b>보관</b> — 언제든 전액 반환이 전제이고, 고객이 <b>보관료를 내며</b>, 남의 물건이므로 대출 재원이 될 수 <b>없다</b>. ② <b>중개</b> — 일정 기간 내주는 것이고, 은행이 <b>이자를 주며</b>, 그러라고 맡긴 것이므로 대출 재원이 될 수 <b>있다</b>. 완전히 성격이 다른 두 사업이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q6. 순환신용은 정확히 어느 지점에서 태어나는가?</summary>
+        <div class="a"><b>정답:</b> <b>요구불 예금</b>에서다. 고객은 "언제든 찾을 수 있다"고 생각해 <b>보관</b>으로 인식하지만, 은행은 그 돈을 대출로 내보내며 <b>중개</b>처럼 쓴다. 그 결과 같은 돈에 대해 예금자와 차입자 <b>두 사람이 동시에 소유권을 주장</b>하게 되고, 아무도 소비를 미루지 않았는데 지출 가능한 청구권이 늘어난다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q7. 은행 대차대조표의 만기 불일치를 설명하라.</summary>
+        <div class="a"><b>정답:</b> <b>부채</b>(예금)는 고객이 요구하면 <b>즉시</b> 갚아야 하는데, <b>자산</b>(대출)은 <b>수년 뒤</b>에야 회수된다. 갚아야 할 시점과 받을 시점이 어긋나 있으며, 평상시 작동하는 것은 안정성 때문이 아니라 <b>모두가 동시에 찾지는 않는다는 확률</b>에 의존하기 때문이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q8. 뱅크런이 "자기실현적"이라는 말의 뜻은?</summary>
+        <div class="a"><b>정답:</b> 예금자들이 "다른 사람이 먼저 찾아가면 내 돈이 없을 수도 있다"고 생각하는 순간 <b>먼저 달려가는 것이 개인에게 합리적</b>이 되고, 모두가 그렇게 행동하면 실제로 돈이 부족해진다. 즉 예상이 스스로를 실현시키며, 은행이 부실해서가 아니라 <b>구조 자체가 그런 상황을 허용하기 때문에</b> 발생할 수 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q9. 신용승수의 작동 과정과 준비율별 이론적 상한은?</summary>
+        <div class="a"><b>정답:</b> A가 100을 예금 → 은행1이 10%(10)를 남기고 90 대출 → 그 90이 은행2에 예금 → 은행2가 9를 남기고 81 대출 → 반복. 이론적 상한은 <b>1 ÷ 지급준비율</b>이므로 준비율 100%면 1배(창조 없음), 20%면 5배, 10%면 10배, 2%면 50배다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q10. 신용승수로 실제로 늘어난 것은 무엇인가? 실무적 제약은?</summary>
+        <div class="a"><b>정답:</b> 실제 재화는 <b>하나도 늘지 않았고</b>, 늘어난 것은 <b>그 재화에 대한 청구권</b>이다. 10강의 결론대로 화폐를 더 만드는 것은 부를 늘리지 않고 <b>새 화폐를 먼저 받는 사람에게 유리하게 재분배</b>할 뿐이다. 실무적으로는 현금 보유, 대출 수요 부족, 자본 규제 때문에 이론적 상한만큼 작동하지는 않는다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q11. 오스트리아 경기변동이론의 호황 국면 네 단계는?</summary>
+        <div class="a"><b>정답:</b> ① <b>신용 팽창</b> — 시장이자율이 자연이자율 아래로 내려간다. ② <b>거짓 신호</b> — 기업가들이 "저축이 늘었다"고 합리적으로 오인한다(신호가 같으므로). ③ <b>생산구조 연장</b> — 먼 미래에 산출을 내는 긴 프로젝트에 투자가 몰린다. ④ <b>자원 경쟁</b> — 여러 프로젝트가 같은 실물 자원을 두고 다투며 원자재·인건비가 오른다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q12. 불황 국면의 세 단계는?</summary>
+        <div class="a"><b>정답:</b> ⑤ <b>실체의 노출</b> — 완성에 필요한 자원이 애초에 없었다는 사실이 비용 상승과 자금 경색으로 드러난다. ⑥ <b>청산</b> — 프로젝트가 중단되고 파산과 해고가 동시에 발생한다. ⑦ <b>재조정</b> — 자원이 실제 시간선호에 맞는 배치로 돌아간다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q13. "불황은 문제가 아니라 교정"이라는 주장의 의미는?</summary>
+        <div class="a"><b>정답:</b> 문제는 <b>호황기에 이미 저질러졌다</b>는 것이다. 자원이 잘못 배치된 것은 신용 팽창 시점이며, 불황은 그 잘못 배치된 자원이 제자리로 돌아가는 과정이다. 따라서 불황을 막으려는 시도는 잘못된 배치를 유지시키는 결과가 될 수 있다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q14. ABCT가 실업이 "업종별로 몰린다"고 예측하는 이유는?</summary>
+        <div class="a"><b>정답:</b> 무작위 충격이라면 실업이 고르게 분산되어야 하는데, 신용 팽창은 <b>이자율에 가장 민감한 단계</b>에 투자를 몰아넣기 때문이다. 그래서 건설·자본재·장기 R&amp;D 같은 특정 업종에 실업이 집중된다. 4강에서 언급했던 "업종 단위로 몰려 터지는 실업"의 설명이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q15. ABCT는 기업가를 무능하다고 보는가?</summary>
+        <div class="a"><b>정답:</b> 아니다. 기업가들은 이자율이라는 신호를 <b>정확히 읽고 합리적으로 행동했다</b>. 문제는 신호 자체가 거짓이었다는 것이다. 기업가는 이자율이 <b>왜</b> 낮은지 — 실제 저축 때문인지 신용 창조 때문인지 — 구분할 방법이 없다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q16. ABCT에 대한 주요 반론 세 가지는?</summary>
+        <div class="a"><b>정답:</b> ① <b>합리적 기대</b> — 기업가가 반복되는 순환을 학습해 신용 팽창을 예상할 수 있지 않은가. ② <b>측정 문제</b> — 생산구조의 길이 변화를 실증적으로 측정하기 어렵다. ③ <b>비용 과소평가</b> — 불황을 "필요한 교정"으로만 보면 그 사이의 실업과 파산이라는 실제 비용을 가볍게 다루게 된다. 이 이론을 유력한 설명 중 하나로 놓고 대안 설명들과 함께 검토하는 것이 균형 잡힌 접근이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q17. 최종대출자 제도의 의도와 부수 효과는?</summary>
+        <div class="a"><b>정답:</b> 의도는 유동성 공급으로 <b>뱅크런을 방지</b>하는 것이다. 부수 효과는 ① 안전망이 있으므로 은행이 준비금을 <b>더 낮게</b> 유지할 유인을 갖고, ② 신용을 <b>더 적극적으로</b> 팽창시키며, ③ 이익은 사유화되고 손실은 <b>사회화</b>되어, ④ 결과적으로 경기순환이 완화되기보다 <b>제도화되고 반복된다</b>는 것이다.</div>
+      </details>
+
+      <details class="q">
+        <summary>Q18. 최종대출자 논의가 12강과 어떻게 연결되는가?</summary>
+        <div class="a"><b>정답:</b> 12강은 <b>손실이 이윤보다 중요하다</b>고 했다 — 손실은 잘못된 곳에 묶인 자원을 강제로 풀어내는 장치다. 최종대출자 구조에서는 위험한 결정을 한 쪽이 손실을 온전히 감당하지 않으므로, 12강이 정의한 <b>정실 자본주의</b>의 조건(진입 제한과 손실 전가)이 성립한다. 이것은 은행가에 대한 도덕적 비난이 아니라, <b>손실이 작동하지 않는 구조에서는 누구든 그렇게 행동하게 된다</b>는 유인 구조에 대한 지적이다.</div>
+      </details>
     </div>
   </section>
 
@@ -145,12 +490,20 @@
     <div class="card">
       <h2>💬 더 생각해볼 질문</h2>
       <ul>
-        <li>부분지급준비금제도가 없다면(100% 준비금제도) 신용 공급은 지금보다 훨씬 줄어들 것이다. 그것이 경제성장에 미치는 순영향은 긍정적일까 부정적일까?</li>
-        <li>예금자들은 대부분 자신의 예금이 만기 불일치 구조로 운용되고 있다는 사실을 잘 모른다. 이것이 정보 비대칭의 문제라면, 어떤 제도적 해법이 가능할까?</li>
-        <li>중앙은행이 최종대출자 역할을 그만둔다면 개별 은행의 행동은 어떻게 달라질까? 도덕적 해이(moral hazard) 관점에서 논의해보자.</li>
-        <li>순환신용과 상품신용을 실제 금융 시스템에서 명확히 구분하는 것이 가능할까, 아니면 이는 이론적 구분에 가까울까?</li>
+        <li>보관과 중개를 제도적으로 완전히 분리한다면(요구불 예금은 100% 준비, 투자 계좌는 만기 약정) 어떤 일이 벌어질까? 신용 공급 감소의 비용과 안정성 이득 중 어느 쪽이 클까?</li>
+        <li>예금자 대부분은 자기 예금이 만기 불일치 구조로 운용된다는 것을 잘 모른다. 이것이 정보 비대칭의 문제라면, 예금보험은 그 문제를 해결한 것인가 은폐한 것인가?</li>
+        <li>중앙은행이 최종대출자 역할을 그만둔다면 개별 은행의 행동은 어떻게 달라질까? 도덕적 해이 관점에서, 그리고 위기 시 연쇄 붕괴 위험 관점에서 각각 논해보자.</li>
+        <li>실제 금융 시스템에서 상품신용과 순환신용을 명확히 구분하는 것이 가능할까? 구분할 수 없다면 이 이론의 실증적 검증은 어떻게 이뤄져야 하는가?</li>
+        <li>ABCT는 기업가가 신호를 구분할 수 없다고 전제한다. 그런데 경기순환이 반복적으로 관찰된다면 기업가는 그것을 학습할 수 있지 않을까? 학습해도 여전히 참여하는 것이 개인에게 합리적일 수 있는 이유는 무엇일까?</li>
+        <li>"불황은 필요한 교정"이라는 명제와, 그 과정에서 일자리를 잃는 사람들의 실제 고통은 어떻게 함께 다뤄야 할까? 청산을 막지 않으면서 전환 비용을 줄이는 방법이 있을까?</li>
+        <li>13강에서 "적정 이자율을 아는 주체는 없다"고 했다. 그렇다면 중앙은행이 금리를 정하는 행위는 11강의 계산 논쟁과 어떻게 연결되는가?</li>
+        <li>자기 나라의 최근 경기 사이클 하나를 골라, 표 14-7의 일곱 단계에 대입해보자. 잘 맞는 부분과 맞지 않는 부분은 각각 무엇인가?</li>
       </ul>
-      <p class="quote">💡 학습 팁: 이 강의의 "이자율 왜곡 → 잘못된 투자 → 청산"이라는 흐름은 15강(통화팽창)에서 통화량 전체 차원으로 확장됩니다. 14강과 15강을 이어서 복습하면 오스트리아 경기변동이론의 전체 그림이 완성됩니다.</p>
+      <p class="quote">💡 학습 팁: 14강의 핵심은 <b>"자원과 청구권의 불일치"</b> 한 문장입니다. 의자 뺏기 비유를 기억해두면 15강의 통화팽창도 같은 구조의 확장판으로 바로 읽힙니다.</p>
+      <div class="callout">
+        <span class="lbl">다음 강의 예고</span>
+        15강 <b>통화팽창</b>은 14강의 논의를 <b>통화량 전체</b>로 확장합니다. 은행의 신용 창조를 넘어 화폐 공급 자체가 지속적으로 늘어날 때 무슨 일이 벌어지는가 — <b>칸티용 효과</b>(새 화폐를 먼저 받는 사람이 이득을 보는 구조)와, 그것이 저축·시간선호·문화 전반에 미치는 영향을 다룹니다.
+      </div>
     </div>
   </section>
 
